@@ -1,0 +1,163 @@
+{
+  "experience": [
+    {
+      "id": "exp-fmipa-unnes",
+      "role": "Student Staff",
+      "organization": "FMIPA Universitas Negeri Semarang",
+      "period": "2026",
+      "location": "Semarang",
+      "summary": "Mengelola produksi konten visual dan komunikasi publik harian untuk akun Instagram resmi FMIPA UNNES.",
+      "bullets": [
+        "Menangani jadwal publikasi dan respons Direct Message pada akun Instagram dengan jangkauan lebih dari 250.000 pengunjung per bulan.",
+        "Menyiapkan materi publikasi fakultas seperti flyer kegiatan, spanduk, dan media informasi resmi lainnya."
+      ]
+    },
+    {
+      "id": "exp-workshop-speaker",
+      "role": "Pemateri Public Relations & Desain Grafis",
+      "organization": "Narasumber Workshop",
+      "period": "Undangan",
+      "location": "Independen",
+      "summary": "Berbagi materi seputar komunikasi publik dan dasar desain grafis dalam beberapa sesi pelatihan atas undangan.",
+      "bullets": [
+        "Menjangkau lebih dari 100 peserta dari berbagai rangkaian sesi workshop."
+      ]
+    },
+    {
+      "id": "exp-freelance",
+      "role": "Freelance Graphic Designer & Video Editor",
+      "organization": "Independen",
+      "period": "2022 - Sekarang",
+      "location": "Kudus",
+      "summary": "Menangani kebutuhan desain grafis, fotografi, dan produksi video secara mandiri untuk klien rintisan, kampus, akademisi, dan keperluan komersial.",
+      "bullets": [
+        "Merancang identitas visual dan materi media sosial untuk 3 perusahaan start-up serta 3 acara kampus.",
+        "Berkolaborasi dengan akademisi untuk membuat infografis ilmiah kebutuhan edukasi dan kompetisi.",
+        "Menggarap video iklan merek dari tahap konsep hingga penyuntingan akhir, termasuk touch-up video promosi dan lomba."
+      ]
+    },
+    {
+      "id": "exp-pilar-transport",
+      "role": "Digital Marketing & Blog Writer",
+      "organization": "PT. Pilar Transport",
+      "period": "2024",
+      "location": "Semarang",
+      "summary": "Menjalankan operasional media sosial sekaligus penulisan artikel situs web untuk memperluas jangkauan promosi perusahaan.",
+      "bullets": [
+        "Mengoperasikan 6 akun media sosial secara paralel hingga meraih 500 pengikut dan 10.000 tayangan dalam 3 bulan.",
+        "Menulis dan menerbitkan konten mandiri di 10 situs web berbasis WordPress hingga mencapai 5.000 pengunjung per bulan."
+      ]
+    },
+    {
+      "id": "exp-qirthos-printing",
+      "role": "Print & Identity Graphic Designer",
+      "organization": "Qirthos Printing",
+      "period": "2020 - 2024",
+      "location": "Kudus",
+      "summary": "Menangani desain identitas perusahaan, tata letak cetak harian, dan pemindahan arsip dokumen fisik ke format digital.",
+      "bullets": [
+        "Menyusun identitas visual resmi Qirthos Printing.",
+        "Memproduksi tata letak cetak untuk buku, majalah, kalender, dan dokumen perusahaan.",
+        "Mendigitalisasi lebih dari 250 arsip dokumen resmi dalam kurun waktu 2 tahun."
+      ]
+    },
+    {
+      "id": "exp-tatarupa-nusantara",
+      "role": "Brand Designer Program UMKM",
+      "organization": "Tatarupa Nusantara",
+      "period": "2023",
+      "location": "Malang",
+      "summary": "Terlibat dalam program pengembangan identitas merek UMKM yang digagas bersama Kementerian Sosial Republik Indonesia.",
+      "bullets": [
+        "Merancang identitas visual untuk 2 UMKM melalui koordinasi langsung dengan pelaku usaha dan perwakilan Kemensos RI.",
+        "Menyiapkan aset pemasaran berupa kemasan boks, spanduk, dan label gelas.",
+        "Menerima Penghargaan Desainer Terpilih pada program inisiatif Tatarupa Nusantara Kemensos RI (2023)."
+      ]
+    },
+    {
+      "id": "exp-youneeda-kitchen",
+      "role": "Content Manager",
+      "organization": "Youneeda Kitchen",
+      "period": "2023",
+      "location": "Kudus",
+      "summary": "Memperbarui tampilan visual merek serta mengurus produksi foto produk dan konten promosi media sosial.",
+      "bullets": [
+        "Memproduksi food photography untuk katalog promosi makanan dan minuman.",
+        "Menerapkan identitas visual baru ke kemasan produk dan materi media sosial."
+      ]
+    }
+  ],
+  "otherExperience": [
+    {
+      "id": "comm-pkkmb-unnes",
+      "role": "Koordinator Divisi Desain",
+      "organization": "PKKMB UNNES 2026",
+      "period": "2026",
+      "location": "Semarang",
+      "summary": "Memimpin tim desain di Divisi Media untuk mengawal tampilan visual utama dan publikasi PKKMB UNNES 2026.",
+      "bullets": [
+        "Membagi tugas anggota tim desain berdasarkan kekuatan dan spesialisasi masing-masing.",
+        "Mengoordinasikan operasional akun Instagram PKKMB UNNES 2026 yang menjangkau lebih dari 50.000 pengikut dan 1 juta tayangan.",
+        "Mengatur alur kerja tim dokumentasi lapangan selama hari pelaksanaan."
+      ]
+    },
+    {
+      "id": "comm-codelines-unnes",
+      "role": "Social Media Staff",
+      "organization": "Codelines UNNES",
+      "period": "2026",
+      "location": "Semarang",
+      "summary": "Mengoperasikan akun Instagram resmi Codelines UNNES untuk publikasi kegiatan, program kerja, dan konten edukasi mahasiswa.",
+      "bullets": [
+        "Menjadwalkan unggahan rutin dan menjaga konsistensi tampilan feed serta story.",
+        "Menyesuaikan gaya grafis tiap publikasi agar tetap sejalan dengan karakter visual komunitas."
+      ]
+    },
+    {
+      "id": "comm-hima-ilkom",
+      "role": "Head of Media Division",
+      "organization": "HIMA ILKOM UNNES",
+      "period": "2024 - 2026",
+      "location": "Semarang",
+      "summary": "Memulai dari staf divisi media hingga dipercaya memimpin alur kerja desain, pelatihan internal, dan konsistensi visual himpunan.",
+      "bullets": [
+        "Menyutradarai video profil Kabinet Arcadia 2025 serta merancang identitas kabinet (logo, jaket himpunan, lanyard, ID card) dan logo angkatan 2024.",
+        "Menjadi Multimedia Coordinator di CSS 2025, Event Graphic Designer & Documenter di Interface 2025 dan Technofest 2024, serta Sponsorship Officer di CICS 2025 dengan capaian 12 media partner.",
+        "Terpilih sebagai Staf Terbaik Technofest 2024, Staf Terbaik Bulan Maret 2025, serta bertugas sebagai MC pada rangkaian kegiatan Ilkom Mengajar 2025."
+      ]
+    },
+    {
+      "id": "comm-al-enka",
+      "role": "Event Graphic Designer",
+      "organization": "AL-ENKA",
+      "period": "2024",
+      "location": "Kudus",
+      "summary": "Merancang identitas visual dan materi cetak untuk kegiatan penggalangan donasi Santunan Kasih Muharram.",
+      "bullets": []
+    },
+    {
+      "id": "comm-jurnalistik-rus",
+      "role": "Lead Editorial Graphic Design",
+      "organization": "Jurnalistik SMK Raden Umar Said Kudus",
+      "period": "2021 - 2023",
+      "location": "Kudus",
+      "summary": "Mengawal tata letak publikasi cetak sekolah sekaligus memimpin penyegaran identitas visual saat organisasi kembali aktif pasca pandemi COVID-19.",
+      "bullets": [
+        "Memproduksi rata-rata 3 tata letak editorial per bulan untuk media cetak sekolah.",
+        "Mengatur jadwal publikasi cetak dan media sosial serta membagi penugasan anggota editorial."
+      ]
+    },
+    {
+      "id": "comm-osis-rus",
+      "role": "Collaborator Graphic Designer",
+      "organization": "OSIS SMK Raden Umar Said Kudus",
+      "period": "2022 - 2024",
+      "location": "Kudus",
+      "summary": "Berkolaborasi dengan pengurus OSIS untuk menggarap visual dan materi publikasi sejumlah acara sekolah.",
+      "bullets": [
+        "Merancang identitas visual dan dekorasi panggung untuk perlombaan antarkelas serta festival akhir tahun Harmonia (2022).",
+        "Memproduksi publikasi Instagram dan perangkat dekorasi panggung untuk kegiatan Art Prints for Palestine (2024)."
+      ]
+    }
+  ]
+}

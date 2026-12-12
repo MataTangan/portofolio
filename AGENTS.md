@@ -7,3 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## UI & Visual Design Rules
+
+- **NEVER use rounded containers** (no `border-radius` / `rounded-*` classes on containers, cards, panels, buttons, inputs, modals, etc.) unless explicitly stated by the user.
+- Follow a sharp, utilitarian aesthetic inspired by the **Zed IDE** UI (0px corners, crisp borders, high-utility layout).
