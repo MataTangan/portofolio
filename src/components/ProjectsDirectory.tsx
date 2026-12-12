@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { CanvasSticker, ProjectCategory } from "@/data/portfolio";
+import {
+  PROJECT_CATEGORIES,
+  type CanvasSticker,
+  type ProjectCategory,
+} from "@/data/portfolio";
 import { isSvgUrl } from "@/lib/inlineSvg";
 import { SHAPE_LABELS } from "@/lib/stickerShapes";
 import InlineSvgSticker from "./InlineSvgSticker";
@@ -12,13 +16,7 @@ interface ProjectsDirectoryProps {
   stickers: CanvasSticker[];
 }
 
-const CATEGORIES: ("All" | ProjectCategory)[] = [
-  "All",
-  "Brand",
-  "Editorial",
-  "Interface",
-  "Archive",
-];
+const CATEGORIES: ("All" | ProjectCategory)[] = ["All", ...PROJECT_CATEGORIES];
 
 function SpecimenPreview({ item }: { item: CanvasSticker }) {
   if (item.imageUrl) {
@@ -30,6 +28,8 @@ function SpecimenPreview({ item }: { item: CanvasSticker }) {
               url={item.imageUrl}
               width={220}
               alt={item.title}
+              whiteOutline={Boolean(item.whiteOutline)}
+              outlineWidth={item.whiteOutlineWidth}
               className="max-w-full drop-shadow-[0_6px_14px_rgba(27,25,23,0.12)]"
             />
           ) : (

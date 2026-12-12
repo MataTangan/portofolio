@@ -12,7 +12,9 @@ export type StickerShape =
 
 export type StickerTone = "cream" | "manila" | "charcoal" | "terracotta";
 
-export type ProjectCategory = "Brand" | "Editorial" | "Interface" | "Archive";
+export const PROJECT_CATEGORIES = ["Branding", "UI", "Event"] as const;
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
 export interface CanvasSticker {
   id: string;
@@ -28,6 +30,8 @@ export interface CanvasSticker {
   rotation: number;
   width?: number;
   dieCutBorder?: boolean;
+  whiteOutline?: boolean;
+  whiteOutlineWidth?: number;
   imageUrl?: string;
   customPath?: string;
   summary: string;

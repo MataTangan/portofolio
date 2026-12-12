@@ -3,16 +3,20 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Desktop, FolderOpen } from "kubai-icons-react/duotone";
-import type { CanvasSticker, ProjectCategory } from "@/data/portfolio";
+import {
+  PROJECT_CATEGORIES,
+  type CanvasSticker,
+  type ProjectCategory,
+} from "@/data/portfolio";
+import {
+  DEFAULT_WHITE_OUTLINE_WIDTH,
+  MAX_WHITE_OUTLINE_WIDTH,
+  MIN_WHITE_OUTLINE_WIDTH,
+} from "@/lib/inlineSvg";
 import { VECTOR_SHAPES } from "@/lib/stickerShapes";
 import StickerItem from "@/components/StickerItem";
 
-const CATEGORIES: ProjectCategory[] = [
-  "Brand",
-  "Editorial",
-  "Interface",
-  "Archive",
-];
+const CATEGORIES: readonly ProjectCategory[] = PROJECT_CATEGORIES;
 
 type PendingAction =
   | { type: "select"; id: string }
@@ -53,6 +57,9 @@ function toEditableCopy(sticker: CanvasSticker): CanvasSticker {
   return {
     ...sticker,
     width: getInitialStickerWidth(sticker),
+    whiteOutline: Boolean(sticker.whiteOutline),
+    whiteOutlineWidth:
+      sticker.whiteOutlineWidth ?? DEFAULT_WHITE_OUTLINE_WIDTH,
   };
 }
 
@@ -111,7 +118,7 @@ function createDraftSticker(existingCount: number): CanvasSticker {
     id: `draft-${Date.now().toString(36)}`,
     index: String(existingCount + 1).padStart(2, "0"),
     title: "",
-    category: "Brand",
+    category: "Branding",
     year: String(new Date().getFullYear()),
     shape: "cutout",
     tone: "cream",
@@ -120,6 +127,8 @@ function createDraftSticker(existingCount: number): CanvasSticker {
     rotation: 0,
     width: 220,
     dieCutBorder: true,
+    whiteOutline: false,
+    whiteOutlineWidth: DEFAULT_WHITE_OUTLINE_WIDTH,
     summary: "",
     role: "",
     deliverables: [],
@@ -543,12 +552,19 @@ function DeskAuthoringEditorContent() {
       ? buildUniqueSlug(trimmedTitle, savedStickers)
       : activeDraft.id;
 
+    const isCutout = activeDraft.shape === "cutout";
     const committedSticker: CanvasSticker = {
       ...activeDraft,
       id: finalId,
       title: trimmedTitle,
       year: trimmedYear,
       width: getInitialStickerWidth(activeDraft),
+      whiteOutline: isCutout ? Boolean(activeDraft.whiteOutline) : undefined,
+      whiteOutlineWidth: isCutout
+        ? activeDraft.whiteOutline
+          ? activeDraft.whiteOutlineWidth ?? DEFAULT_WHITE_OUTLINE_WIDTH
+          : activeDraft.whiteOutlineWidth
+        : undefined,
     };
 
     const nextStickers = isNew
@@ -776,7 +792,84 @@ function DeskAuthoringEditorContent() {
                 />
               </div>
 
-              {/* 6. Save & Delete Actions */}
+              {/* 6. White Outline Toggle & Thickness Slider */}
+              {(isNew || activeDraft.shape === "cutout") && (
+                <div className="rounded-none border border-[#1B1917]/20 bg-[#FFFDF9] p-3 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <label
+                      htmlFor="sticker-white-outline"
+                      className="text-[13px] font-medium text-[#57534E] cursor-pointer select-none"
+                    >
+                      White Outline
+                    </label>
+                    <button
+                      id="sticker-white-outline"
+                      type="button"
+                      role="switch"
+                      aria-checked={Boolean(activeDraft.whiteOutline)}
+                      onClick={() =>
+                        updateDraft({
+                          whiteOutline: !activeDraft.whiteOutline,
+                          whiteOutlineWidth:
+                            activeDraft.whiteOutlineWidth ??
+                            DEFAULT_WHITE_OUTLINE_WIDTH,
+                        })
+                      }
+                      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-none border transition-colors cursor-pointer ${
+                        activeDraft.whiteOutline
+                          ? "bg-[#B83B22] border-[#B83B22]"
+                          : "bg-[#EFE8DA] border-[#1B1917]/25"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`inline-block h-4 w-4 rounded-none bg-[#FFFDF9] border border-[#1B1917]/20 transition-transform ${
+                          activeDraft.whiteOutline
+                            ? "translate-x-[24px]"
+                            : "translate-x-[2px]"
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {activeDraft.whiteOutline && (
+                    <div className="pt-3 border-t border-[#1B1917]/10 space-y-2">
+                      <div className="flex items-center justify-between text-[13px]">
+                        <label
+                          htmlFor="sticker-outline-thickness"
+                          className="font-medium text-[#57534E]"
+                        >
+                          Outline Thickness
+                        </label>
+                        <span className="font-medium text-[#1B1917] tabular-nums">
+                          {activeDraft.whiteOutlineWidth ??
+                            DEFAULT_WHITE_OUTLINE_WIDTH}
+                          px
+                        </span>
+                      </div>
+                      <input
+                        id="sticker-outline-thickness"
+                        type="range"
+                        min={MIN_WHITE_OUTLINE_WIDTH}
+                        max={MAX_WHITE_OUTLINE_WIDTH}
+                        step={1}
+                        value={
+                          activeDraft.whiteOutlineWidth ??
+                          DEFAULT_WHITE_OUTLINE_WIDTH
+                        }
+                        onChange={(e) =>
+                          updateDraft({
+                            whiteOutlineWidth: Number(e.target.value),
+                          })
+                        }
+                        className="desk-zoom-slider w-full cursor-pointer"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* 7. Save & Delete Actions */}
               <div className="space-y-2.5 pt-1">
                 {editorError && (
                   <p role="alert" className="text-[13px] text-[#9A2E18]">

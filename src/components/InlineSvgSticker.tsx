@@ -2,10 +2,11 @@
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
-  fitSvgViewBoxToVisualBounds,
+  DEFAULT_WHITE_OUTLINE_WIDTH,
   getCachedSvgMarkup,
   loadSvgMarkup,
   prepareInlineSvg,
+  syncSvgStickerOutline,
 } from "@/lib/inlineSvg";
 
 export const ACTIVE_CONTOUR_FILTER =
@@ -17,6 +18,8 @@ interface InlineSvgStickerProps {
   alt: string;
   isActive?: boolean;
   shapeHitbox?: boolean;
+  whiteOutline?: boolean;
+  outlineWidth?: number;
   className?: string;
 }
 
@@ -26,6 +29,8 @@ export default function InlineSvgSticker({
   alt,
   isActive = false,
   shapeHitbox = false,
+  whiteOutline = false,
+  outlineWidth = DEFAULT_WHITE_OUTLINE_WIDTH,
   className = "",
 }: InlineSvgStickerProps) {
   const rawId = useId();
@@ -71,12 +76,22 @@ export default function InlineSvgSticker({
     return prepareInlineSvg(rawSvg, scopeId);
   }, [rawSvg, scopeId]);
 
+  const clampedOutline = whiteOutline
+    ? Math.max(0, Math.min(64, outlineWidth))
+    : 0;
+  const renderedWidth =
+    clampedOutline > 0 ? Math.round(width + clampedOutline * 2 + 4) : width;
+
   useLayoutEffect(() => {
     if (!preparedMarkup) return;
     const svgEl = containerRef.current?.querySelector("svg");
     if (!svgEl) return;
-    fitSvgViewBoxToVisualBounds(svgEl);
-  }, [preparedMarkup]);
+    syncSvgStickerOutline(svgEl, {
+      displayWidth: width,
+      whiteOutline,
+      outlineWidth: clampedOutline,
+    });
+  }, [preparedMarkup, width, whiteOutline, clampedOutline]);
 
   if (preparedMarkup) {
     return (
@@ -89,7 +104,7 @@ export default function InlineSvgSticker({
           shapeHitbox ? "svg-shape-hitbox" : ""
         } ${className}`.trim()}
         style={{
-          width,
+          width: renderedWidth,
           filter: isActive ? ACTIVE_CONTOUR_FILTER : undefined,
         }}
         dangerouslySetInnerHTML={{ __html: preparedMarkup }}

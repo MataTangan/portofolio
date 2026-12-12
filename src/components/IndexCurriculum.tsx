@@ -6,11 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   AppWindow,
-  Archive,
-  BookOpen,
   Briefcase,
-  ClipboardCheck,
-  Copy,
+  Calendar,
   Desktop,
   ExternalLink,
   Folder,
@@ -18,9 +15,7 @@ import {
   Home,
   Layers,
   LayoutGrid,
-  Mail,
   Pencil,
-  Printer,
   Sidebar,
   Trash,
   UserRound,
@@ -46,7 +41,6 @@ interface IndexCurriculumProps {
 type FolderId = "works" | "experience" | "community";
 
 type ArchiveNode =
-  | { kind: "home" }
   | { kind: "folder"; folderId: FolderId }
   | { kind: "work"; id: string }
   | { kind: "experience"; id: string }
@@ -74,14 +68,12 @@ function WorkCategoryIcon({
   size?: number;
 }) {
   switch (category) {
-    case "Brand":
+    case "Branding":
       return <Layers size={size} color="#B83B22" trigger="parent" />;
-    case "Editorial":
-      return <BookOpen size={size} color="#B83B22" trigger="parent" />;
-    case "Interface":
+    case "UI":
       return <AppWindow size={size} color="#B83B22" trigger="parent" />;
-    case "Archive":
-      return <Archive size={size} color="#B83B22" trigger="parent" />;
+    case "Event":
+      return <Calendar size={size} color="#B83B22" trigger="parent" />;
   }
 }
 
@@ -195,9 +187,10 @@ export default function IndexCurriculum({
     setArchivePages(initialWorkPages);
   }
 
-  const [nonEntryNode, setNonEntryNode] = useState<
-    { kind: "home" } | { kind: "folder"; folderId: FolderId }
-  >({ kind: "home" });
+  const [nonEntryNode, setNonEntryNode] = useState<{
+    kind: "folder";
+    folderId: FolderId;
+  }>({ kind: "folder", folderId: "works" });
 
   const currentNode: ArchiveNode = workParam
     ? { kind: "work", id: workParam }
@@ -254,20 +247,8 @@ export default function IndexCurriculum({
     : { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const };
 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
-    "idle"
-  );
 
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mobileOpenBtnRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) {
-        clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
 
   useEffect(() => {
     if (!mobileSidebarOpen) return;
@@ -450,19 +431,6 @@ export default function IndexCurriculum({
     }
   };
 
-  const handleCopyEmail = async () => {
-    if (copyTimerRef.current) {
-      clearTimeout(copyTimerRef.current);
-    }
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopyStatus("copied");
-      copyTimerRef.current = setTimeout(() => setCopyStatus("idle"), 2400);
-    } catch {
-      setCopyStatus("error");
-    }
-  };
-
   const getFolderEntriesCount = (folderId: FolderId): number => {
     if (folderId === "works") return works.length;
     if (folderId === "experience") return experiences.length;
@@ -507,15 +475,20 @@ export default function IndexCurriculum({
           isMobileDrawer ? "pt-2" : "pt-5"
         }`}
       >
-        <button
-          type="button"
-          onClick={() => navigate({ kind: "home" })}
-          aria-current={currentNode.kind === "home" ? "page" : undefined}
-          className={`${rowClass(currentNode.kind === "home")} relative z-10`}
+        <Link
+          href="/"
+          onClick={(event) => {
+            if (!confirmLeaveEditor()) {
+              event.preventDefault();
+              return;
+            }
+            setMobileSidebarOpen(false);
+          }}
+          className={`${rowClass(false)} relative z-10`}
         >
           <Home size={18} color="#B83B22" trigger="parent" />
           <span className="truncate min-w-0">Home</span>
-        </button>
+        </Link>
 
         {FOLDER_ORDER.map((folderId) => {
           const isOpen = expandedFolder === folderId;
@@ -745,10 +718,10 @@ export default function IndexCurriculum({
       </p>
       <button
         type="button"
-        onClick={() => navigate({ kind: "home" })}
-        className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer"
+        onClick={() => navigate({ kind: "folder", folderId: "works" })}
+        className="min-h-[44px] px-4 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer"
       >
-        Return to Home
+        Return to Works
       </button>
     </div>
   );
@@ -877,71 +850,6 @@ export default function IndexCurriculum({
   };
 
   const renderReadingPane = () => {
-    if (currentNode.kind === "home") {
-      return (
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#1B1917] leading-snug">
-              {profile.brandName}
-            </h1>
-            <p className="text-[16px] text-[#1B1917] leading-[1.7]">
-              {profile.headline}
-            </p>
-            <p className="text-[15px] sm:text-[16px] text-[#57534E] leading-[1.7]">
-              {profile.bio}
-            </p>
-          </div>
-
-          <div className="space-y-1.5 text-[15px] text-[#57534E] leading-[1.7]">
-            <p>{profile.location}</p>
-            <p className="text-[#1B1917] break-all">{profile.email}</p>
-            <p>{profile.availability}</p>
-            <p>{profile.capabilities.join(", ")}</p>
-          </div>
-
-          <div className="space-y-3 pt-2">
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="min-h-[44px] px-4 rounded-[8px] bg-[#B83B22] hover:bg-[#9A2E18] text-[#FFFDF9] inline-flex items-center gap-2 text-[14px] font-medium transition-colors"
-              >
-                <Mail size={17} color="#FFFDF9" trigger="parent" />
-                <span>Write Email</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[#1B1917] inline-flex items-center gap-2 text-[14px] font-medium transition-colors cursor-pointer"
-              >
-                {copyStatus === "copied" ? (
-                  <ClipboardCheck size={17} color="#9A2E18" trigger="parent" />
-                ) : (
-                  <Copy size={17} color="#1B1917" trigger="parent" />
-                )}
-                <span>{copyStatus === "copied" ? "Copied" : "Copy Email"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[#1B1917] inline-flex items-center gap-2 text-[14px] font-medium transition-colors cursor-pointer"
-              >
-                <Printer size={17} color="#1B1917" trigger="parent" />
-                <span>Print PDF</span>
-              </button>
-            </div>
-
-            {copyStatus === "error" && (
-              <p role="status" className="text-[14px] text-[#9A2E18]">
-                Could not copy automatically. Email: {profile.email}
-              </p>
-            )}
-          </div>
-        </div>
-      );
-    }
-
     if (currentNode.kind === "folder") {
       const folderId = currentNode.folderId;
       const folderTitle = FOLDER_LABELS[folderId];
@@ -976,13 +884,19 @@ export default function IndexCurriculum({
               <p className="text-[15px] sm:text-[16px] text-[#57534E] leading-[1.7]">
                 No entries in this folder yet.
               </p>
-              <button
-                type="button"
-                onClick={() => navigate({ kind: "home" })}
-                className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer"
+              <Link
+                href="/"
+                onClick={(event) => {
+                  if (!confirmLeaveEditor()) {
+                    event.preventDefault();
+                    return;
+                  }
+                  setMobileSidebarOpen(false);
+                }}
+                className="inline-flex items-center min-h-[44px] px-4 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors"
               >
                 Return to Home
-              </button>
+              </Link>
             </div>
           ) : (
             <ul className="divide-y divide-[#1B1917]/10 border-t border-[#1B1917]/10">

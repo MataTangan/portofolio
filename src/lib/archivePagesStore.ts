@@ -230,7 +230,7 @@ export async function createArchiveEntry(section: ArchiveSection): Promise<{
       index,
       title: "Untitled Project",
       subtitle: "",
-      category: "Brand",
+      category: "Branding",
       year: currentYear,
       shape: "ticket",
       tone: "cream",

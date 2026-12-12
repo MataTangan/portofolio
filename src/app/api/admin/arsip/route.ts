@@ -1,7 +1,10 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import type { ProjectCategory } from "@/data/portfolio";
+import {
+  PROJECT_CATEGORIES,
+  type ProjectCategory,
+} from "@/data/portfolio";
 import { sanitizeArchiveBlocks } from "@/lib/archiveBlocks";
 import {
   createArchiveEntry,
@@ -18,12 +21,7 @@ const VALID_SECTIONS = new Set<ArchiveSection>([
   "community",
 ]);
 
-const VALID_CATEGORIES = new Set<ProjectCategory>([
-  "Brand",
-  "Editorial",
-  "Interface",
-  "Archive",
-]);
+const VALID_CATEGORIES = new Set<ProjectCategory>(PROJECT_CATEGORIES);
 
 function revalidatePortfolioRoutes() {
   revalidatePath("/");

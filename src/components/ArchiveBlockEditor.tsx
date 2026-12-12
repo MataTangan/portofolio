@@ -18,10 +18,11 @@ import {
   Type,
   Upload,
 } from "kubai-icons-react/duotone";
-import type {
-  CanvasSticker,
-  ExperienceEntry,
-  ProjectCategory,
+import {
+  PROJECT_CATEGORIES,
+  type CanvasSticker,
+  type ExperienceEntry,
+  type ProjectCategory,
 } from "@/data/portfolio";
 import {
   FOCAL_POINT_OPTIONS,
@@ -55,12 +56,7 @@ interface ArchiveBlockEditorProps {
   onDirtyChange?: (dirty: boolean) => void;
 }
 
-const WORK_CATEGORIES: ProjectCategory[] = [
-  "Brand",
-  "Editorial",
-  "Interface",
-  "Archive",
-];
+const WORK_CATEGORIES: readonly ProjectCategory[] = PROJECT_CATEGORIES;
 
 const BLOCK_TYPE_LABELS: Record<ArchiveBlock["type"], string> = {
   heading: "Heading",
@@ -334,7 +330,7 @@ export default function ArchiveBlockEditor({
     isWork ? (target.entry.subtitle ?? "") : ""
   );
   const [workCategory, setWorkCategory] = useState<ProjectCategory>(
-    isWork ? target.entry.category : "Brand"
+    isWork ? target.entry.category : "Branding"
   );
   const [workYear, setWorkYear] = useState(isWork ? target.entry.year : "");
   const [workRole, setWorkRole] = useState(isWork ? target.entry.role : "");

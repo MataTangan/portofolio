@@ -22,6 +22,10 @@ import {
   SITE_PROFILE,
   type CanvasSticker,
 } from "@/data/portfolio";
+import {
+  generateDeskLayout,
+  type StickerPlacement,
+} from "@/lib/deskLayout";
 import DeskHeader from "./DeskHeader";
 import StickerItem, { StickerGraphic } from "./StickerItem";
 
@@ -66,42 +70,31 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-const EMPTY_ROTATIONS: Record<string, number> = {};
 const MAX_RESTING_ROTATION = 24;
 const MIN_DROP_FLUTTER = 2.5;
 const MAX_DROP_FLUTTER = 7.5;
-let cachedClientRotations: Record<string, number> = {};
-let cachedRotationKey = "";
+let cachedClientLayout: Record<string, StickerPlacement> | null = null;
+let cachedLayoutKey = "";
 let activeDeskMounts = 0;
 const subscribeNoop = () => () => {};
-const getServerRotations = () => EMPTY_ROTATIONS;
+const getServerLayout = (): Record<string, StickerPlacement> | null => null;
 
-function randomRestingRotation(): number {
-  return (
-    Math.round(
-      (Math.random() * (MAX_RESTING_ROTATION * 2) - MAX_RESTING_ROTATION) * 10
-    ) / 10
-  );
-}
-
-function getClientRotationsFor(
+function getClientLayoutFor(
   stickers: CanvasSticker[],
   key: string
-): Record<string, number> {
-  if (cachedRotationKey !== key) {
-    const next: Record<string, number> = {};
-    stickers.forEach((sticker) => {
-      if (sticker.id in cachedClientRotations) {
-        next[sticker.id] = cachedClientRotations[sticker.id];
-      } else {
-        next[sticker.id] = randomRestingRotation();
-      }
+): Record<string, StickerPlacement> {
+  if (cachedLayoutKey !== key || cachedClientLayout === null) {
+    const viewportWidth =
+      typeof window !== "undefined" ? window.innerWidth : undefined;
+    const viewportHeight =
+      typeof window !== "undefined" ? window.innerHeight : undefined;
+    cachedClientLayout = generateDeskLayout(stickers, {
+      viewportWidth,
+      viewportHeight,
     });
-
-    cachedClientRotations = next;
-    cachedRotationKey = key;
+    cachedLayoutKey = key;
   }
-  return cachedClientRotations;
+  return cachedClientLayout;
 }
 
 function computeDropRotation(
@@ -185,11 +178,11 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
     originY: number;
     samples: Array<{ x: number; y: number; t: number }>;
   } | null>(null);
-  const stickerRotationKey = stickers.map((s) => s.id).join("|");
-  const initialRotations = useSyncExternalStore(
+  const stickerLayoutKey = stickers.map((s) => s.id).join("|");
+  const initialLayout = useSyncExternalStore(
     subscribeNoop,
-    () => getClientRotationsFor(stickers, stickerRotationKey),
-    getServerRotations
+    () => getClientLayoutFor(stickers, stickerLayoutKey),
+    getServerLayout
   );
   const [dropRotations, setDropRotations] = useState<Record<string, number>>(
     {}
@@ -479,8 +472,8 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
       activeDeskMounts -= 1;
       queueMicrotask(() => {
         if (activeDeskMounts === 0) {
-          cachedClientRotations = {};
-          cachedRotationKey = "";
+          cachedClientLayout = null;
+          cachedLayoutKey = "";
         }
       });
     };
@@ -498,7 +491,7 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
 
   const handleDropSticker = (id: string, releaseAngle: number) => {
     setDropRotations((prev) => {
-      const current = prev[id] ?? initialRotations[id] ?? 0;
+      const current = prev[id] ?? initialLayout?.[id]?.rotation ?? 0;
       return {
         ...prev,
         [id]: computeDropRotation(current, releaseAngle),
@@ -718,26 +711,33 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
             </div>
 
             {/* Draggable Die-Cut Sticker Layer anchored in world space */}
-            {stickers.map((sticker, index) => (
-              <StickerItem
-                key={sticker.id}
-                sticker={{
-                  ...sticker,
-                  rotation:
-                    dropRotations[sticker.id] ??
-                    initialRotations[sticker.id] ??
-                    sticker.rotation,
-                }}
-                constraintsRef={canvasRef}
-                zIndex={zOrder[sticker.id] ?? 10 + index}
-                canvasZoom={zoom}
-                showTooltip
-                onBringToFront={bringToFront}
-                onOpen={handleOpenSticker}
-                onDrop={handleDropSticker}
-                onFocusElement={handleFocusStickerElement}
-              />
-            ))}
+            {initialLayout &&
+              stickers.map((sticker, index) => {
+                const placement = initialLayout[sticker.id];
+                return (
+                  <StickerItem
+                    key={sticker.id}
+                    sticker={{
+                      ...sticker,
+                      leftPercent:
+                        placement?.leftPercent ?? sticker.leftPercent,
+                      topPercent: placement?.topPercent ?? sticker.topPercent,
+                      rotation:
+                        dropRotations[sticker.id] ??
+                        placement?.rotation ??
+                        sticker.rotation,
+                    }}
+                    constraintsRef={canvasRef}
+                    zIndex={zOrder[sticker.id] ?? 10 + index}
+                    canvasZoom={zoom}
+                    showTooltip
+                    onBringToFront={bringToFront}
+                    onOpen={handleOpenSticker}
+                    onDrop={handleDropSticker}
+                    onFocusElement={handleFocusStickerElement}
+                  />
+                );
+              })}
           </motion.div>
         </div>
 
@@ -849,7 +849,7 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
               {stickers.map((sticker) => {
                 const rotation =
                   dropRotations[sticker.id] ??
-                  initialRotations[sticker.id] ??
+                  initialLayout?.[sticker.id]?.rotation ??
                   sticker.rotation;
                 return (
                   <Link

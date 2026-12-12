@@ -1,23 +1,19 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import type {
-  CanvasSticker,
-  ProjectCategory,
-  StickerShape,
-  StickerTone,
+import {
+  PROJECT_CATEGORIES,
+  type CanvasSticker,
+  type ProjectCategory,
+  type StickerShape,
+  type StickerTone,
 } from "@/data/portfolio";
 import {
   readStickers,
   syncStickersWithArchivePages,
 } from "@/lib/archivePagesStore";
 
-const VALID_CATEGORIES = new Set<ProjectCategory>([
-  "Brand",
-  "Editorial",
-  "Interface",
-  "Archive",
-]);
+const VALID_CATEGORIES = new Set<ProjectCategory>(PROJECT_CATEGORIES);
 
 const VALID_SHAPES = new Set<StickerShape>([
   "cutout",
@@ -80,6 +76,17 @@ function validateSticker(entry: unknown, index: number): string | null {
   }
   if (s.width !== undefined && !isFiniteNumber(s.width)) {
     return `Sticker "${s.id}" has an invalid width.`;
+  }
+  if (s.whiteOutline !== undefined && typeof s.whiteOutline !== "boolean") {
+    return `Sticker "${s.id}" has an invalid whiteOutline value.`;
+  }
+  if (
+    s.whiteOutlineWidth !== undefined &&
+    (!isFiniteNumber(s.whiteOutlineWidth) ||
+      s.whiteOutlineWidth < 0 ||
+      s.whiteOutlineWidth > 64)
+  ) {
+    return `Sticker "${s.id}" has an invalid whiteOutlineWidth.`;
   }
 
   return null;

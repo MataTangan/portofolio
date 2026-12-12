@@ -1,6 +1,23 @@
 const svgTextCache = new Map<string, string>();
 const svgPromiseCache = new Map<string, Promise<string>>();
 
+export const DEFAULT_WHITE_OUTLINE_WIDTH = 10;
+export const MIN_WHITE_OUTLINE_WIDTH = 2;
+export const MAX_WHITE_OUTLINE_WIDTH = 32;
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const GRAPHIC_ELEMENTS_SELECTOR =
+  "path, circle, ellipse, rect, polygon, polyline, line, text, image";
+const SKIP_ANCESTOR_SELECTOR =
+  'defs, clipPath, mask, pattern, symbol, [data-sticker-outline="true"]';
+const METADATA_TAG_NAMES = new Set([
+  "defs",
+  "style",
+  "title",
+  "desc",
+  "metadata",
+]);
+
 const PRESENTATION_URL_ATTRS = [
   "fill",
   "stroke",
@@ -311,7 +328,14 @@ export function fitSvgViewBoxToVisualBounds(svgEl: SVGSVGElement): void {
   if (graphics.length === 0) return;
 
   const rootScreenCtm = svgEl.getScreenCTM();
-  const rootInverse = rootScreenCtm ? rootScreenCtm.inverse() : null;
+  let rootInverse: DOMMatrix | null = null;
+  if (rootScreenCtm) {
+    try {
+      rootInverse = rootScreenCtm.inverse();
+    } catch {
+      rootInverse = null;
+    }
+  }
 
   let minX = Number.POSITIVE_INFINITY;
   let minY = Number.POSITIVE_INFINITY;
@@ -406,6 +430,287 @@ export function fitSvgViewBoxToVisualBounds(svgEl: SVGSVGElement): void {
   const vy = minY - margin;
   const vw = maxX - minX + margin * 2;
   const vh = maxY - minY + margin * 2;
+
+  svgEl.setAttribute(
+    "viewBox",
+    `${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`
+  );
+}
+
+function isHiddenInHierarchy(el: Element, stopAt: SVGSVGElement): boolean {
+  let current: Element | null = el;
+  while (current && current !== stopAt) {
+    const computed = window.getComputedStyle(current);
+    if (
+      computed.display === "none" ||
+      computed.visibility === "hidden" ||
+      Number.parseFloat(computed.opacity) === 0
+    ) {
+      return true;
+    }
+    current = current.parentElement;
+  }
+  return false;
+}
+
+function isPaintedColor(color: string | null | undefined): boolean {
+  if (!color) return false;
+  const normalized = color.trim().toLowerCase();
+  return (
+    normalized !== "none" &&
+    normalized !== "transparent" &&
+    normalized !== "rgba(0, 0, 0, 0)"
+  );
+}
+
+export interface SyncSvgOutlineOptions {
+  displayWidth: number;
+  whiteOutline: boolean;
+  outlineWidth?: number;
+}
+
+/**
+ * Injects or removes a crisp vector white die-cut outline behind visible painted
+ * artwork elements and fits the SVG viewBox so the artwork stays at displayWidth.
+ */
+export function syncSvgStickerOutline(
+  svgEl: SVGSVGElement,
+  options: SyncSvgOutlineOptions
+): void {
+  if (typeof window === "undefined") return;
+
+  for (const existing of Array.from(
+    svgEl.querySelectorAll('[data-sticker-outline="true"]')
+  )) {
+    existing.remove();
+  }
+
+  const clampedOutline = Math.max(
+    0,
+    Math.min(64, options.outlineWidth ?? DEFAULT_WHITE_OUTLINE_WIDTH)
+  );
+
+  if (!options.whiteOutline || clampedOutline <= 0) {
+    fitSvgViewBoxToVisualBounds(svgEl);
+    return;
+  }
+
+  const graphics = svgEl.querySelectorAll<SVGGraphicsElement>(
+    GRAPHIC_ELEMENTS_SELECTOR
+  );
+  if (graphics.length === 0) return;
+
+  const rootScreenCtm = svgEl.getScreenCTM();
+  let rootInverse: DOMMatrix | null = null;
+  if (rootScreenCtm) {
+    try {
+      rootInverse = rootScreenCtm.inverse();
+    } catch {
+      rootInverse = null;
+    }
+  }
+
+  interface PaintedElementInfo {
+    el: SVGGraphicsElement;
+    matrix: DOMMatrix | null;
+    hasVisibleFill: boolean;
+    origStrokeWidth: number;
+    computed: CSSStyleDeclaration;
+    bbox: DOMRect;
+  }
+
+  const collected: PaintedElementInfo[] = [];
+  let minX = Number.POSITIVE_INFINITY;
+  let minY = Number.POSITIVE_INFINITY;
+  let maxX = Number.NEGATIVE_INFINITY;
+  let maxY = Number.NEGATIVE_INFINITY;
+
+  for (const el of graphics) {
+    if (el.closest(SKIP_ANCESTOR_SELECTOR)) {
+      continue;
+    }
+    if (isHiddenInHierarchy(el, svgEl)) {
+      continue;
+    }
+
+    const computed = window.getComputedStyle(el);
+    const tag = el.tagName.toLowerCase();
+    const isImage = tag === "image";
+    const hasVisibleFill =
+      isImage ||
+      (isPaintedColor(computed.fill) &&
+        Number.parseFloat(computed.fillOpacity) !== 0);
+    const origStrokeWidth =
+      isPaintedColor(computed.stroke) &&
+      Number.parseFloat(computed.strokeOpacity) !== 0
+        ? Number.parseFloat(computed.strokeWidth) || 0
+        : 0;
+    const hasVisibleStroke = origStrokeWidth > 0;
+
+    if (!hasVisibleFill && !hasVisibleStroke) {
+      continue;
+    }
+
+    let bbox: DOMRect;
+    try {
+      bbox = el.getBBox();
+    } catch {
+      continue;
+    }
+
+    if (
+      !Number.isFinite(bbox.x) ||
+      !Number.isFinite(bbox.y) ||
+      !Number.isFinite(bbox.width) ||
+      !Number.isFinite(bbox.height)
+    ) {
+      continue;
+    }
+
+    if (bbox.width === 0 && bbox.height === 0 && origStrokeWidth === 0) {
+      continue;
+    }
+
+    const pad =
+      origStrokeWidth > 0
+        ? computed.strokeLinejoin === "miter"
+          ? origStrokeWidth * 0.65
+          : origStrokeWidth * 0.55
+        : 0;
+
+    const x0 = bbox.x - pad;
+    const y0 = bbox.y - pad;
+    const x1 = bbox.x + bbox.width + pad;
+    const y1 = bbox.y + bbox.height + pad;
+
+    const elScreenCtm = el.getScreenCTM();
+    const matrix =
+      rootInverse && elScreenCtm ? rootInverse.multiply(elScreenCtm) : null;
+
+    const corners = [
+      new DOMPoint(x0, y0),
+      new DOMPoint(x1, y0),
+      new DOMPoint(x0, y1),
+      new DOMPoint(x1, y1),
+    ];
+
+    for (const pt of corners) {
+      const mapped = matrix ? pt.matrixTransform(matrix) : pt;
+      if (Number.isFinite(mapped.x) && Number.isFinite(mapped.y)) {
+        if (mapped.x < minX) minX = mapped.x;
+        if (mapped.y < minY) minY = mapped.y;
+        if (mapped.x > maxX) maxX = mapped.x;
+        if (mapped.y > maxY) maxY = mapped.y;
+      }
+    }
+
+    collected.push({
+      el,
+      matrix,
+      hasVisibleFill,
+      origStrokeWidth,
+      computed,
+      bbox,
+    });
+  }
+
+  if (
+    collected.length === 0 ||
+    !Number.isFinite(minX) ||
+    !Number.isFinite(minY) ||
+    !Number.isFinite(maxX) ||
+    !Number.isFinite(maxY) ||
+    maxX <= minX ||
+    maxY <= minY
+  ) {
+    fitSvgViewBoxToVisualBounds(svgEl);
+    return;
+  }
+
+  const artWidth = maxX - minX;
+  const artHeight = maxY - minY;
+  const unitPerPx = artWidth / Math.max(options.displayWidth, 1);
+  const padSvg = clampedOutline * unitPerPx;
+
+  const outlineGroup = document.createElementNS(SVG_NS, "g");
+  outlineGroup.setAttribute("data-sticker-outline", "true");
+  outlineGroup.setAttribute("aria-hidden", "true");
+
+  for (const item of collected) {
+    const { el, matrix, hasVisibleFill, origStrokeWidth, computed, bbox } = item;
+    const det = matrix ? Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) : 1;
+    const localScale = det > 1e-6 ? Math.sqrt(det) : 1;
+    const strokeW = origStrokeWidth + (2 * padSvg) / localScale;
+
+    let outlineEl: SVGGraphicsElement;
+    if (el.tagName.toLowerCase() === "image") {
+      const rect = document.createElementNS(SVG_NS, "rect");
+      rect.setAttribute("x", String(bbox.x));
+      rect.setAttribute("y", String(bbox.y));
+      rect.setAttribute("width", String(bbox.width));
+      rect.setAttribute("height", String(bbox.height));
+      outlineEl = rect;
+    } else {
+      outlineEl = el.cloneNode(true) as SVGGraphicsElement;
+      outlineEl.removeAttribute("id");
+      outlineEl.removeAttribute("class");
+      outlineEl.removeAttribute("clip-path");
+      outlineEl.removeAttribute("mask");
+      outlineEl.removeAttribute("filter");
+      outlineEl.removeAttribute("style");
+
+      for (const desc of Array.from(outlineEl.querySelectorAll("*"))) {
+        desc.removeAttribute("id");
+        desc.removeAttribute("class");
+        desc.removeAttribute("style");
+      }
+
+      if (el.tagName.toLowerCase() === "text") {
+        outlineEl.style.fontFamily = computed.fontFamily;
+        outlineEl.style.fontSize = computed.fontSize;
+        outlineEl.style.fontWeight = computed.fontWeight;
+        outlineEl.style.fontStyle = computed.fontStyle;
+        outlineEl.style.letterSpacing = computed.letterSpacing;
+        outlineEl.style.textAnchor = computed.textAnchor;
+        outlineEl.style.dominantBaseline = computed.dominantBaseline;
+      }
+    }
+
+    if (matrix) {
+      outlineEl.setAttribute(
+        "transform",
+        `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`
+      );
+    } else {
+      outlineEl.removeAttribute("transform");
+    }
+
+    outlineEl.style.fill = hasVisibleFill ? "#FFFFFF" : "none";
+    outlineEl.style.fillOpacity = "1";
+    outlineEl.style.stroke = "#FFFFFF";
+    outlineEl.style.strokeOpacity = "1";
+    outlineEl.style.strokeWidth = strokeW.toFixed(3);
+    outlineEl.style.strokeLinejoin = "round";
+    outlineEl.style.strokeLinecap = "round";
+    outlineEl.style.opacity = "1";
+
+    outlineGroup.appendChild(outlineEl);
+  }
+
+  const firstArtworkChild = Array.from(svgEl.children).find(
+    (child) => !METADATA_TAG_NAMES.has(child.tagName.toLowerCase())
+  );
+  if (firstArtworkChild) {
+    svgEl.insertBefore(outlineGroup, firstArtworkChild);
+  } else {
+    svgEl.appendChild(outlineGroup);
+  }
+
+  const margin = 2 * unitPerPx;
+  const vx = minX - padSvg - margin;
+  const vy = minY - padSvg - margin;
+  const vw = artWidth + (padSvg + margin) * 2;
+  const vh = artHeight + (padSvg + margin) * 2;
 
   svgEl.setAttribute(
     "viewBox",

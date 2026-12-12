@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 import {
   animate,
@@ -13,8 +21,14 @@ import {
   type MotionValue,
 } from "framer-motion";
 import type { CanvasSticker } from "@/data/portfolio";
-import { isSvgUrl } from "@/lib/inlineSvg";
+import { DEFAULT_WHITE_OUTLINE_WIDTH, isSvgUrl } from "@/lib/inlineSvg";
 import { STICKER_TONES, VECTOR_SHAPES } from "@/lib/stickerShapes";
+import {
+  extractStickerTooltipColor,
+  getCachedStickerTooltipColor,
+  getToneTooltipColor,
+  type StickerTooltipColor,
+} from "@/lib/stickerTooltipColor";
 import InlineSvgSticker, { ACTIVE_CONTOUR_FILTER } from "./InlineSvgSticker";
 
 export interface StickerGraphicProps {
@@ -45,7 +59,15 @@ export function StickerGraphic({
   if (sticker.shape === "cutout") {
     const showImage = Boolean(sticker.imageUrl) && !imgFailed;
     const displayWidth = sticker.width ?? 220;
-    const useDieCutRim = sticker.dieCutBorder !== false;
+    const useWhiteOutline = Boolean(sticker.whiteOutline);
+    const outlineWidth = sticker.whiteOutlineWidth ?? DEFAULT_WHITE_OUTLINE_WIDTH;
+    const useRasterRim =
+      sticker.whiteOutline !== undefined
+        ? sticker.whiteOutline
+        : sticker.dieCutBorder !== false;
+    const rasterStdDev = useWhiteOutline
+      ? Math.max(1.5, outlineWidth * 0.45)
+      : 3.5;
 
     if (showImage && isSvgUrl(sticker.imageUrl) && sticker.imageUrl) {
       return (
@@ -55,6 +77,8 @@ export function StickerGraphic({
           alt={sticker.title}
           isActive={isActive}
           shapeHitbox={shapeHitbox}
+          whiteOutline={useWhiteOutline}
+          outlineWidth={outlineWidth}
         />
       );
     }
@@ -67,9 +91,16 @@ export function StickerGraphic({
               ? "outline-2 outline-dashed outline-[#B83B22]/80 outline-offset-4 rounded-[8px]"
               : ""
           }`}
-          style={{ width: displayWidth, padding: useDieCutRim ? 6 : 0 }}
+          style={{
+            width: displayWidth,
+            padding: useWhiteOutline
+              ? Math.ceil(outlineWidth + 2)
+              : useRasterRim
+                ? 6
+                : 0,
+          }}
         >
-          {useDieCutRim && (
+          {useRasterRim && (
             <svg
               width="0"
               height="0"
@@ -79,21 +110,25 @@ export function StickerGraphic({
               <defs>
                 <filter
                   id={filterId}
-                  x="-20%"
-                  y="-20%"
-                  width="140%"
-                  height="140%"
+                  x="-50%"
+                  y="-50%"
+                  width="200%"
+                  height="200%"
                   colorInterpolationFilters="sRGB"
                 >
                   <feGaussianBlur
                     in="SourceAlpha"
-                    stdDeviation="3.5"
+                    stdDeviation={rasterStdDev}
                     result="blurred"
                   />
                   <feComponentTransfer in="blurred" result="expanded">
                     <feFuncA type="linear" slope="18" intercept="-2.2" />
                   </feComponentTransfer>
-                  <feFlood floodColor="#FFFDF9" floodOpacity="1" result="rimColor" />
+                  <feFlood
+                    floodColor={useWhiteOutline ? "#FFFFFF" : "#FFFDF9"}
+                    floodOpacity="1"
+                    result="rimColor"
+                  />
                   <feComposite
                     in="rimColor"
                     in2="expanded"
@@ -129,7 +164,7 @@ export function StickerGraphic({
             draggable={false}
             onError={() => setFailedUrl(sticker.imageUrl ?? null)}
             className="w-full h-auto block select-none pointer-events-none"
-            style={useDieCutRim ? { filter: `url(#${filterId})` } : undefined}
+            style={useRasterRim ? { filter: `url(#${filterId})` } : undefined}
           />
         </div>
       );
@@ -538,6 +573,10 @@ export default function StickerItem({
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusVisible, setIsFocusVisible] = useState(false);
   const [hoverRotate, setHoverRotate] = useState<number | null>(null);
+  const [extractedColor, setExtractedColor] = useState<{
+    url: string;
+    color: StickerTooltipColor;
+  } | null>(null);
 
   const stickerElRef = useRef<HTMLDivElement>(null);
   const dropTooltipTimerRef = useRef<number | null>(null);
@@ -966,6 +1005,7 @@ export default function StickerItem({
     sticker.shape === "custom-svg";
 
   const tooltipTitle = sticker.title.trim();
+  const tooltipCategory = sticker.category.trim();
   const hasTooltip = showTooltip && Boolean(tooltipTitle);
   const tooltipId = `sticker-tooltip-${sticker.id}`;
   const isTooltipVisible =
@@ -974,6 +1014,37 @@ export default function StickerItem({
     !isHeld &&
     !isDragging &&
     !isDropCooldown;
+
+  const colorSourceUrl =
+    hasTooltip &&
+    (sticker.shape === "cutout" || sticker.shape === "polaroid") &&
+    sticker.imageUrl
+      ? sticker.imageUrl
+      : undefined;
+  const cachedTooltipColor = colorSourceUrl
+    ? getCachedStickerTooltipColor(colorSourceUrl)
+    : undefined;
+
+  useEffect(() => {
+    if (!colorSourceUrl || cachedTooltipColor) return;
+    let cancelled = false;
+    extractStickerTooltipColor(colorSourceUrl, sticker.tone).then((color) => {
+      if (!cancelled) {
+        setExtractedColor({ url: colorSourceUrl, color });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [colorSourceUrl, cachedTooltipColor, sticker.tone]);
+
+  const tooltipColor = useMemo(() => {
+    if (cachedTooltipColor) return cachedTooltipColor;
+    if (colorSourceUrl && extractedColor?.url === colorSourceUrl) {
+      return extractedColor.color;
+    }
+    return getToneTooltipColor(sticker.tone);
+  }, [cachedTooltipColor, colorSourceUrl, extractedColor, sticker.tone]);
 
   return (
     <motion.div
@@ -1071,7 +1142,7 @@ export default function StickerItem({
               id={tooltipId}
               role="tooltip"
               aria-hidden={!isTooltipVisible}
-              className={`pointer-events-none absolute bottom-5 left-0 -translate-x-1/2 whitespace-nowrap select-none font-round font-bold text-[20px] sm:text-[22px] tracking-[-0.01em] leading-none transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`pointer-events-none absolute bottom-8 left-0 -translate-x-1/2 whitespace-nowrap select-none font-round font-bold transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isTooltipVisible
                   ? "opacity-100 translate-y-0 scale-100"
                   : "opacity-0 translate-y-1.5 scale-95"
@@ -1083,11 +1154,37 @@ export default function StickerItem({
                 }`.trim()}
                 style={{ rotate: tooltipTilt }}
               >
-                <span aria-hidden="true" className="katagami-tooltip-stroke">
-                  {tooltipTitle}
+                <span
+                  aria-hidden="true"
+                  className="flex flex-col items-center gap-1"
+                >
+                  <span className="katagami-tooltip-stroke text-[20px] sm:text-[22px] tracking-[-0.01em] leading-[1.08]">
+                    {tooltipTitle}
+                  </span>
+                  {tooltipCategory && (
+                    <span className="katagami-tooltip-stroke text-[13px] sm:text-[14px] tracking-[0.01em] leading-none">
+                      {tooltipCategory}
+                    </span>
+                  )}
                 </span>
-                <span className="absolute inset-0 text-[#1B1917]">
-                  {tooltipTitle}
+                <span className="absolute inset-0 flex flex-col items-center gap-1">
+                  <span
+                    className="text-[20px] sm:text-[22px] tracking-[-0.01em] leading-[1.08]"
+                    style={{
+                      color: tooltipColor.solid,
+                      backgroundImage: tooltipColor.gradient,
+                      WebkitBackgroundClip: "text",
+                      backgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                    }}
+                  >
+                    {tooltipTitle}
+                  </span>
+                  {tooltipCategory && (
+                    <span className="text-[13px] sm:text-[14px] tracking-[0.01em] leading-none text-[#1B1917]">
+                      {tooltipCategory}
+                    </span>
+                  )}
                 </span>
               </motion.span>
             </span>
