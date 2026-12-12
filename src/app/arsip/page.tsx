@@ -6,6 +6,7 @@ import {
   readArchivePages,
   readExperiences,
   readStickers,
+  readWorks,
 } from "@/lib/archivePagesStore";
 
 export const metadata: Metadata = {
@@ -15,11 +16,12 @@ export const metadata: Metadata = {
 };
 
 export default async function ArsipPage() {
-  const [initialWorkPages, initialStickers, initialExperiences] =
+  const [initialWorkPages, initialWorks, initialExperiences, initialStickers] =
     await Promise.all([
       readArchivePages(),
-      readStickers(),
+      readWorks(),
       readExperiences(),
+      readStickers(),
     ]);
 
   const profile: SiteProfile = {
@@ -35,6 +37,7 @@ export default async function ArsipPage() {
       <Suspense fallback={<div className="min-h-[100dvh] bg-[#FFFDF9]" />}>
         <IndexCurriculum
           profile={profile}
+          works={initialWorks}
           stickers={initialStickers}
           initialWorkPages={initialWorkPages}
           isDev={isDev}

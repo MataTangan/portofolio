@@ -26,6 +26,7 @@ import type {
   ExperienceEntry,
   ProjectCategory,
   SiteProfile,
+  WorkEntry,
 } from "@/data/portfolio";
 import type { ArchivePagesMap, WorkArchivePage } from "@/lib/archiveBlocks";
 import ArchiveBlockEditor from "./ArchiveBlockEditor";
@@ -33,6 +34,7 @@ import ArchiveBlockRenderer from "./ArchiveBlockRenderer";
 
 interface IndexCurriculumProps {
   profile: SiteProfile;
+  works: WorkEntry[];
   stickers: CanvasSticker[];
   initialWorkPages: ArchivePagesMap;
   isDev?: boolean;
@@ -145,6 +147,7 @@ function TreeBranchLine({ isLast }: { isLast: boolean }) {
 
 export default function IndexCurriculum({
   profile,
+  works: initialWorks,
   stickers,
   initialWorkPages,
   isDev = false,
@@ -155,7 +158,7 @@ export default function IndexCurriculum({
   const expParam = searchParams.get("experience");
   const commParam = searchParams.get("community");
 
-  const [works, setWorks] = useState<CanvasSticker[]>(stickers);
+  const [works, setWorks] = useState<WorkEntry[]>(initialWorks);
   const [experiences, setExperiences] = useState<ExperienceEntry[]>(
     profile.experience
   );
@@ -165,14 +168,14 @@ export default function IndexCurriculum({
   const [archivePages, setArchivePages] =
     useState<ArchivePagesMap>(initialWorkPages);
 
-  const [prevStickersProp, setPrevStickersProp] = useState(stickers);
+  const [prevWorksProp, setPrevWorksProp] = useState(initialWorks);
   const [prevExpProp, setPrevExpProp] = useState(profile.experience);
   const [prevCommProp, setPrevCommProp] = useState(profile.otherExperience);
   const [prevPagesProp, setPrevPagesProp] = useState(initialWorkPages);
 
-  if (stickers !== prevStickersProp) {
-    setPrevStickersProp(stickers);
-    setWorks(stickers);
+  if (initialWorks !== prevWorksProp) {
+    setPrevWorksProp(initialWorks);
+    setWorks(initialWorks);
   }
   if (profile.experience !== prevExpProp) {
     setPrevExpProp(profile.experience);
@@ -323,7 +326,7 @@ export default function IndexCurriculum({
       });
       const payload = (await res.json()) as {
         ok?: boolean;
-        entry?: CanvasSticker | ExperienceEntry;
+        entry?: WorkEntry | ExperienceEntry;
         page?: WorkArchivePage;
         error?: string;
       };
@@ -337,7 +340,7 @@ export default function IndexCurriculum({
       const createdPage = payload.page;
 
       if (folderId === "works") {
-        setWorks((prev) => [...prev, createdEntry as CanvasSticker]);
+        setWorks((prev) => [...prev, createdEntry as WorkEntry]);
       } else if (folderId === "experience") {
         setExperiences((prev) => [...prev, createdEntry as ExperienceEntry]);
       } else {
@@ -726,6 +729,14 @@ export default function IndexCurriculum({
     </div>
   );
 
+  const findLinkedSticker = (
+    section: FolderId,
+    id: string
+  ): CanvasSticker | undefined =>
+    stickers.find(
+      (s) => s.linkedEntry?.section === section && s.linkedEntry.id === id
+    );
+
   const renderExperienceFile = (
     section: "experience" | "community",
     entry: ExperienceEntry | undefined
@@ -736,6 +747,7 @@ export default function IndexCurriculum({
       .filter(Boolean)
       .join(", ");
     const entryBlocks = archivePages[entry.id]?.blocks ?? [];
+    const linkedSticker = findLinkedSticker(section, entry.id);
 
     return (
       <div className="space-y-8">
@@ -753,6 +765,15 @@ export default function IndexCurriculum({
 
           {isDev && !isEditingCurrent && (
             <div className="print:hidden flex items-center gap-2 shrink-0">
+              {linkedSticker && (
+                <Link
+                  href={`/admin/editor?sticker=${encodeURIComponent(linkedSticker.id)}`}
+                  className="min-h-[40px] px-3.5 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors"
+                >
+                  <Layers size={15} color="#B83B22" trigger="parent" />
+                  <span>Edit Sticker</span>
+                </Link>
+              )}
               <button
                 type="button"
                 onClick={() => {
@@ -1030,6 +1051,7 @@ export default function IndexCurriculum({
       if (!item) return renderMissingState();
 
       const workBlocks = archivePages[item.id]?.blocks ?? [];
+      const linkedSticker = findLinkedSticker("works", item.id);
 
       return (
         <div className="space-y-8">
@@ -1047,13 +1069,15 @@ export default function IndexCurriculum({
 
             {isDev && !isEditingCurrent && (
               <div className="print:hidden flex items-center gap-2 shrink-0">
-                <Link
-                  href={`/admin/editor?sticker=${encodeURIComponent(item.id)}`}
-                  className="min-h-[40px] px-3.5 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors"
-                >
-                  <Layers size={15} color="#B83B22" trigger="parent" />
-                  <span>Edit Sticker</span>
-                </Link>
+                {linkedSticker && (
+                  <Link
+                    href={`/admin/editor?sticker=${encodeURIComponent(linkedSticker.id)}`}
+                    className="min-h-[40px] px-3.5 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors"
+                  >
+                    <Layers size={15} color="#B83B22" trigger="parent" />
+                    <span>Edit Sticker</span>
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -1087,7 +1111,7 @@ export default function IndexCurriculum({
               target={{ section: "works", entry: item }}
               initialBlocks={workBlocks}
               onSaved={({ entry: savedEntry, page }) => {
-                const updated = savedEntry as CanvasSticker;
+                const updated = savedEntry as WorkEntry;
                 setWorks((prev) =>
                   prev.map((w) => (w.id === updated.id ? updated : w))
                 );

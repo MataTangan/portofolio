@@ -20,9 +20,9 @@ import {
 } from "kubai-icons-react/duotone";
 import {
   PROJECT_CATEGORIES,
-  type CanvasSticker,
   type ExperienceEntry,
   type ProjectCategory,
+  type WorkEntry,
 } from "@/data/portfolio";
 import {
   FOCAL_POINT_OPTIONS,
@@ -41,14 +41,14 @@ import {
 import ArchiveBlockRenderer from "./ArchiveBlockRenderer";
 
 export type EditableEntry =
-  | { section: "works"; entry: CanvasSticker }
+  | { section: "works"; entry: WorkEntry }
   | { section: "experience" | "community"; entry: ExperienceEntry };
 
 interface ArchiveBlockEditorProps {
   target: EditableEntry;
   initialBlocks: ArchiveBlock[];
   onSaved: (result: {
-    entry: CanvasSticker | ExperienceEntry;
+    entry: WorkEntry | ExperienceEntry;
     page: WorkArchivePage;
   }) => void;
   onDelete: () => Promise<void> | void;
@@ -442,7 +442,7 @@ export default function ArchiveBlockEditor({
       });
       const payload = (await res.json()) as {
         ok?: boolean;
-        entry?: CanvasSticker | ExperienceEntry;
+        entry?: WorkEntry | ExperienceEntry;
         page?: WorkArchivePage;
         error?: string;
       };

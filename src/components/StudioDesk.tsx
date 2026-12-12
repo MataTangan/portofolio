@@ -148,9 +148,13 @@ function computeDropRotation(
 
 interface StudioDeskProps {
   stickers: CanvasSticker[];
+  stickerHrefs: Record<string, string>;
 }
 
-export default function StudioDesk({ stickers }: StudioDeskProps) {
+export default function StudioDesk({
+  stickers,
+  stickerHrefs,
+}: StudioDeskProps) {
   const router = useRouter();
   const viewportRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -486,7 +490,10 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
   };
 
   const handleOpenSticker = (sticker: CanvasSticker) => {
-    router.push(`/arsip?work=${encodeURIComponent(sticker.id)}`);
+    const href = stickerHrefs[sticker.id];
+    if (href) {
+      router.push(href);
+    }
   };
 
   const handleDropSticker = (id: string, releaseAngle: number) => {
@@ -731,6 +738,11 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
                     zIndex={zOrder[sticker.id] ?? 10 + index}
                     canvasZoom={zoom}
                     showTooltip
+                    actionLabel={
+                      stickerHrefs[sticker.id]
+                        ? "open archive entry"
+                        : "move sticker"
+                    }
                     onBringToFront={bringToFront}
                     onOpen={handleOpenSticker}
                     onDrop={handleDropSticker}
@@ -851,24 +863,33 @@ export default function StudioDesk({ stickers }: StudioDeskProps) {
                   dropRotations[sticker.id] ??
                   initialLayout?.[sticker.id]?.rotation ??
                   sticker.rotation;
-                return (
+                const href = stickerHrefs[sticker.id];
+                const graphic = (
+                  <motion.div
+                    animate={{ rotate: rotation * 0.5 }}
+                    whileTap={{ scale: 1.04 }}
+                    transition={{ type: "spring", stiffness: 480, damping: 30 }}
+                    style={{
+                      filter:
+                        "drop-shadow(0 2px 0 rgba(27,25,23,0.12)) drop-shadow(0 8px 16px rgba(27,25,23,0.08))",
+                    }}
+                  >
+                    <StickerGraphic sticker={sticker} />
+                  </motion.div>
+                );
+
+                return href ? (
                   <Link
                     key={sticker.id}
-                    href={`/arsip?work=${encodeURIComponent(sticker.id)}`}
+                    href={href}
                     className="block text-left rounded-2xl p-1 focus-visible:outline-2 focus-visible:outline-[#B83B22]"
                   >
-                    <motion.div
-                      animate={{ rotate: rotation * 0.5 }}
-                      whileTap={{ scale: 1.04 }}
-                      transition={{ type: "spring", stiffness: 480, damping: 30 }}
-                      style={{
-                        filter:
-                          "drop-shadow(0 2px 0 rgba(27,25,23,0.12)) drop-shadow(0 8px 16px rgba(27,25,23,0.08))",
-                      }}
-                    >
-                      <StickerGraphic sticker={sticker} />
-                    </motion.div>
+                    {graphic}
                   </Link>
+                ) : (
+                  <div key={sticker.id} className="block text-left p-1">
+                    {graphic}
+                  </div>
                 );
               })}
             </section>

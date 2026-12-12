@@ -3,16 +3,16 @@ import Link from "next/link";
 import SiteSubHeader from "@/components/SiteSubHeader";
 import ProjectsDirectory from "@/components/ProjectsDirectory";
 import { SITE_PROFILE } from "@/data/portfolio";
-import { readStickers } from "@/lib/archivePagesStore";
+import { readStickers, readWorks } from "@/lib/archivePagesStore";
 
 export const metadata: Metadata = {
   title: `Projects | ${SITE_PROFILE.deskLabel}`,
   description:
-    "Browse every project sticker from the Studio Desk in an organized archive.",
+    "Browse every project in the portfolio archive in an organized directory.",
 };
 
 export default async function ProjectsPage() {
-  const stickers = await readStickers();
+  const [works, stickers] = await Promise.all([readWorks(), readStickers()]);
 
   return (
     <div className="min-h-[100dvh] bg-[#F4F0E8] text-[#1B1917]">
@@ -28,9 +28,8 @@ export default async function ProjectsPage() {
               Project Archive
             </h1>
             <p className="text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
-              All {stickers.length} pieces currently arranged on the
-              desk. Select any card to read its full project brief, deliverables,
-              and tools.
+              All {works.length} selected works in the portfolio archive. Select
+              any card to read its full project brief, deliverables, and tools.
             </p>
           </div>
 
@@ -44,7 +43,7 @@ export default async function ProjectsPage() {
           </div>
         </header>
 
-        <ProjectsDirectory stickers={stickers} />
+        <ProjectsDirectory works={works} stickers={stickers} />
       </main>
     </div>
   );

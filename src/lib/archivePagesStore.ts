@@ -3,10 +3,14 @@ import path from "node:path";
 import staticArchivePages from "@/data/archive-pages.json";
 import {
   INITIAL_STICKERS,
+  INITIAL_WORKS,
   SITE_PROFILE,
+  type ArchiveSection,
   type CanvasSticker,
   type ExperienceEntry,
   type ProjectCategory,
+  type StickerLink,
+  type WorkEntry,
 } from "@/data/portfolio";
 import type {
   ArchiveBlock,
@@ -14,7 +18,7 @@ import type {
   WorkArchivePage,
 } from "@/lib/archiveBlocks";
 
-export type ArchiveSection = "works" | "experience" | "community";
+export type { ArchiveSection };
 
 export interface ExperiencesData {
   experience: ExperienceEntry[];
@@ -45,6 +49,7 @@ export interface ExperienceMetaPatch {
 const DATA_DIR = path.resolve(process.cwd(), "src", "data");
 const ARCHIVE_DATA_PATH = path.resolve(DATA_DIR, "archive-pages.json");
 const STICKERS_DATA_PATH = path.resolve(DATA_DIR, "stickers.json");
+const WORKS_DATA_PATH = path.resolve(DATA_DIR, "works.json");
 const EXPERIENCES_DATA_PATH = path.resolve(DATA_DIR, "experiences.json");
 
 export async function readArchivePages(): Promise<ArchivePagesMap> {
@@ -75,6 +80,20 @@ export async function readStickers(): Promise<CanvasSticker[]> {
     return Array.isArray(parsed) ? (parsed as CanvasSticker[]) : INITIAL_STICKERS;
   } catch {
     return INITIAL_STICKERS;
+  }
+}
+
+export async function readWorks(): Promise<WorkEntry[]> {
+  if (process.env.NODE_ENV !== "development") {
+    return INITIAL_WORKS;
+  }
+
+  try {
+    const raw = await readFile(WORKS_DATA_PATH, "utf8");
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as WorkEntry[]) : INITIAL_WORKS;
+  } catch {
+    return INITIAL_WORKS;
   }
 }
 
@@ -119,6 +138,14 @@ export async function writeStickers(stickers: CanvasSticker[]): Promise<void> {
   );
 }
 
+export async function writeWorks(works: WorkEntry[]): Promise<void> {
+  await writeFile(
+    WORKS_DATA_PATH,
+    `${JSON.stringify(works, null, 2)}\n`,
+    "utf8"
+  );
+}
+
 export async function writeExperiences(data: ExperiencesData): Promise<void> {
   await writeFile(
     EXPERIENCES_DATA_PATH,
@@ -153,62 +180,67 @@ export async function writeWorkArchivePage(
   return nextPage;
 }
 
-const DEFAULT_VISIBLE_SPOTS: Array<[number, number]> = [
-  [23, 24],
-  [64, 24],
-  [23, 66],
-  [64, 66],
-  [43, 20],
-  [43, 70],
-];
+const VALID_SECTIONS = new Set<ArchiveSection>([
+  "works",
+  "experience",
+  "community",
+]);
 
-export async function syncStickersWithArchivePages(
+function normalizeStickerLink(raw: unknown): StickerLink | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return undefined;
+  }
+  const candidate = raw as Partial<StickerLink>;
+  if (
+    typeof candidate.section === "string" &&
+    VALID_SECTIONS.has(candidate.section as ArchiveSection) &&
+    typeof candidate.id === "string" &&
+    candidate.id.trim().length > 0
+  ) {
+    return {
+      section: candidate.section as ArchiveSection,
+      id: candidate.id.trim(),
+    };
+  }
+  return undefined;
+}
+
+export async function saveStickers(
   stickers: CanvasSticker[]
 ): Promise<CanvasSticker[]> {
-  const prevStickers = await readStickers();
-  const currentPages = await readArchivePages();
-
-  const normalized: CanvasSticker[] = stickers.map((s, i) => ({
-    ...s,
-    index: String(i + 1).padStart(2, "0"),
-    summary: s.summary ?? "",
-    role: s.role ?? "",
-    deliverables: Array.isArray(s.deliverables) ? s.deliverables : [],
-    tools: Array.isArray(s.tools) ? s.tools : [],
-    highlights: Array.isArray(s.highlights) ? s.highlights : [],
-  }));
+  const normalized: CanvasSticker[] = stickers.map((s, i) => {
+    const linkedEntry = normalizeStickerLink(s.linkedEntry);
+    const cleaned: CanvasSticker = {
+      id: s.id,
+      index: String(i + 1).padStart(2, "0"),
+      title: s.title,
+      ...(s.subtitle !== undefined ? { subtitle: s.subtitle } : {}),
+      category: s.category,
+      year: s.year,
+      shape: s.shape,
+      tone: s.tone,
+      leftPercent: s.leftPercent,
+      topPercent: s.topPercent,
+      rotation: s.rotation,
+      ...(s.width !== undefined ? { width: s.width } : {}),
+      ...(s.dieCutBorder !== undefined ? { dieCutBorder: s.dieCutBorder } : {}),
+      ...(s.whiteOutline !== undefined ? { whiteOutline: s.whiteOutline } : {}),
+      ...(s.whiteOutlineWidth !== undefined
+        ? { whiteOutlineWidth: s.whiteOutlineWidth }
+        : {}),
+      ...(s.imageUrl !== undefined ? { imageUrl: s.imageUrl } : {}),
+      ...(s.customPath !== undefined ? { customPath: s.customPath } : {}),
+      ...(linkedEntry ? { linkedEntry } : {}),
+    };
+    return cleaned;
+  });
 
   await writeStickers(normalized);
-
-  const prevIds = new Set(prevStickers.map((s) => s.id));
-  const nextIds = new Set(normalized.map((s) => s.id));
-  const nextPages: ArchivePagesMap = { ...currentPages };
-  let pagesChanged = false;
-  const now = new Date().toISOString();
-
-  for (const sticker of normalized) {
-    if (!(sticker.id in nextPages)) {
-      nextPages[sticker.id] = { blocks: [], updatedAt: now };
-      pagesChanged = true;
-    }
-  }
-
-  for (const prevId of prevIds) {
-    if (!nextIds.has(prevId) && prevId in nextPages) {
-      delete nextPages[prevId];
-      pagesChanged = true;
-    }
-  }
-
-  if (pagesChanged) {
-    await writeArchivePagesMap(nextPages);
-  }
-
   return normalized;
 }
 
 export async function createArchiveEntry(section: ArchiveSection): Promise<{
-  entry: CanvasSticker | ExperienceEntry;
+  entry: WorkEntry | ExperienceEntry;
   page: WorkArchivePage;
 }> {
   const nowSuffix = Date.now().toString(36);
@@ -220,34 +252,26 @@ export async function createArchiveEntry(section: ArchiveSection): Promise<{
   const currentPages = await readArchivePages();
 
   if (section === "works") {
-    const stickers = await readStickers();
+    const works = await readWorks();
     const id = `work-${nowSuffix}`;
-    const index = String(stickers.length + 1).padStart(2, "0");
-    const [leftPercent, topPercent] =
-      DEFAULT_VISIBLE_SPOTS[stickers.length % DEFAULT_VISIBLE_SPOTS.length];
-    const newSticker: CanvasSticker = {
+    const index = String(works.length + 1).padStart(2, "0");
+    const newWork: WorkEntry = {
       id,
       index,
       title: "Untitled Project",
       subtitle: "",
       category: "Branding",
       year: currentYear,
-      shape: "ticket",
-      tone: "cream",
-      leftPercent,
-      topPercent,
-      rotation: -2,
-      width: 238,
-      summary: "",
       role: "",
+      summary: "",
       deliverables: [],
       tools: [],
       highlights: [],
     };
 
-    await writeStickers([...stickers, newSticker]);
+    await writeWorks([...works, newWork]);
     await writeArchivePagesMap({ ...currentPages, [id]: emptyPage });
-    return { entry: newSticker, page: emptyPage };
+    return { entry: newWork, page: emptyPage };
   }
 
   const experiences = await readExperiences();
@@ -287,7 +311,7 @@ export async function updateArchiveEntry(
   meta: WorkMetaPatch | ExperienceMetaPatch | undefined,
   blocks: ArchiveBlock[]
 ): Promise<{
-  entry: CanvasSticker | ExperienceEntry;
+  entry: WorkEntry | ExperienceEntry;
   page: WorkArchivePage;
 } | null> {
   const currentPages = await readArchivePages();
@@ -297,13 +321,13 @@ export async function updateArchiveEntry(
   };
 
   if (section === "works") {
-    const stickers = await readStickers();
-    const idx = stickers.findIndex((s) => s.id === id);
+    const works = await readWorks();
+    const idx = works.findIndex((w) => w.id === id);
     if (idx === -1) return null;
 
-    const existing = stickers[idx];
+    const existing = works[idx];
     const patch = (meta ?? {}) as WorkMetaPatch;
-    const updated: CanvasSticker = {
+    const updated: WorkEntry = {
       ...existing,
       title:
         typeof patch.title === "string" && patch.title.trim().length > 0
@@ -333,8 +357,8 @@ export async function updateArchiveEntry(
           : existing.externalUrl,
     };
 
-    const nextStickers = stickers.map((s) => (s.id === id ? updated : s));
-    await writeStickers(nextStickers);
+    const nextWorks = works.map((w) => (w.id === id ? updated : w));
+    await writeWorks(nextWorks);
     await writeArchivePagesMap({ ...currentPages, [id]: nextPage });
     return { entry: updated, page: nextPage };
   }
@@ -392,14 +416,14 @@ export async function deleteArchiveEntry(
   let removed = false;
 
   if (section === "works") {
-    const stickers = await readStickers();
-    const filtered = stickers.filter((s) => s.id !== id);
-    if (filtered.length === stickers.length) return false;
-    const nextStickers = filtered.map((s, i) => ({
-      ...s,
+    const works = await readWorks();
+    const filtered = works.filter((w) => w.id !== id);
+    if (filtered.length === works.length) return false;
+    const nextWorks = filtered.map((w, i) => ({
+      ...w,
       index: String(i + 1).padStart(2, "0"),
     }));
-    await writeStickers(nextStickers);
+    await writeWorks(nextWorks);
     removed = true;
   } else {
     const experiences = await readExperiences();

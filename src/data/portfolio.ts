@@ -1,5 +1,6 @@
 import experiencesData from "./experiences.json";
 import stickersData from "./stickers.json";
+import worksData from "./works.json";
 
 export type StickerShape =
   | "cutout"
@@ -15,6 +16,28 @@ export type StickerTone = "cream" | "manila" | "charcoal" | "terracotta";
 export const PROJECT_CATEGORIES = ["Branding", "UI", "Event"] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
+export type ArchiveSection = "works" | "experience" | "community";
+
+export interface StickerLink {
+  section: ArchiveSection;
+  id: string;
+}
+
+export interface WorkEntry {
+  id: string;
+  index: string;
+  title: string;
+  subtitle?: string;
+  category: ProjectCategory;
+  year: string;
+  role: string;
+  summary: string;
+  deliverables: string[];
+  tools: string[];
+  highlights: string[];
+  externalUrl?: string;
+}
 
 export interface CanvasSticker {
   id: string;
@@ -34,12 +57,7 @@ export interface CanvasSticker {
   whiteOutlineWidth?: number;
   imageUrl?: string;
   customPath?: string;
-  summary: string;
-  role: string;
-  deliverables: string[];
-  tools: string[];
-  highlights: string[];
-  externalUrl?: string;
+  linkedEntry?: StickerLink;
 }
 
 export interface ExperienceEntry {
@@ -149,6 +167,22 @@ export const SITE_PROFILE: SiteProfile = {
 export const INITIAL_STICKERS: CanvasSticker[] =
   stickersData as CanvasSticker[];
 
+export const INITIAL_WORKS: WorkEntry[] = worksData as WorkEntry[];
+
 export function getStickerById(id: string): CanvasSticker | undefined {
   return INITIAL_STICKERS.find((item) => item.id === id);
+}
+
+export function getWorkById(id: string): WorkEntry | undefined {
+  return INITIAL_WORKS.find((item) => item.id === id);
+}
+
+export const ARCHIVE_SECTION_PARAM: Record<ArchiveSection, string> = {
+  works: "work",
+  experience: "experience",
+  community: "community",
+};
+
+export function getArchiveEntryHref(link: StickerLink): string {
+  return `/arsip?${ARCHIVE_SECTION_PARAM[link.section]}=${encodeURIComponent(link.id)}`;
 }

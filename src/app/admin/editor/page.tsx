@@ -5,8 +5,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Desktop, FolderOpen } from "kubai-icons-react/duotone";
 import {
   PROJECT_CATEGORIES,
+  getArchiveEntryHref,
+  type ArchiveSection,
   type CanvasSticker,
   type ProjectCategory,
+  type StickerLink,
 } from "@/data/portfolio";
 import {
   DEFAULT_WHITE_OUTLINE_WIDTH,
@@ -22,9 +25,23 @@ type PendingAction =
   | { type: "select"; id: string }
   | { type: "new" }
   | { type: "leave" }
-  | { type: "open-project"; id: string }
+  | { type: "open-project"; link: StickerLink }
   | { type: "open-arsip" }
   | { type: "delete" };
+
+interface ArchiveEntryOption {
+  id: string;
+  label: string;
+  meta: string;
+}
+
+type ArchiveEntriesMap = Record<ArchiveSection, ArchiveEntryOption[]>;
+
+const EMPTY_ARCHIVE_ENTRIES: ArchiveEntriesMap = {
+  works: [],
+  experience: [],
+  community: [],
+};
 
 function clampPercent(value: number, min = 0, max = 86): number {
   return Math.round(Math.min(max, Math.max(min, value)) * 10) / 10;
@@ -96,6 +113,7 @@ function buildUniqueSlug(title: string, existing: CanvasSticker[]): string {
 
 async function requestStickers(signal?: AbortSignal): Promise<{
   stickers?: CanvasSticker[];
+  entries?: ArchiveEntriesMap;
   error?: string;
 }> {
   const res = await fetch("/api/admin/stickers", {
@@ -104,12 +122,16 @@ async function requestStickers(signal?: AbortSignal): Promise<{
   });
   const payload = (await res.json()) as {
     stickers?: CanvasSticker[];
+    entries?: ArchiveEntriesMap;
     error?: string;
   };
   if (!res.ok || !Array.isArray(payload.stickers)) {
     return { error: payload.error || "Could not load stickers." };
   }
-  return { stickers: payload.stickers };
+  return {
+    stickers: payload.stickers,
+    entries: payload.entries ?? EMPTY_ARCHIVE_ENTRIES,
+  };
 }
 
 function createDraftSticker(existingCount: number): CanvasSticker {
@@ -129,12 +151,29 @@ function createDraftSticker(existingCount: number): CanvasSticker {
     dieCutBorder: true,
     whiteOutline: false,
     whiteOutlineWidth: DEFAULT_WHITE_OUTLINE_WIDTH,
-    summary: "",
-    role: "",
-    deliverables: [],
-    tools: [],
-    highlights: [],
+    linkedEntry: undefined,
   };
+}
+
+function serializeLink(link: StickerLink): string {
+  return `${link.section}::${link.id}`;
+}
+
+function parseLink(value: string): StickerLink | undefined {
+  if (!value) return undefined;
+  const sepIdx = value.indexOf("::");
+  if (sepIdx === -1) return undefined;
+  const section = value.slice(0, sepIdx) as ArchiveSection;
+  const id = value.slice(sepIdx + 2);
+  if (
+    (section === "works" ||
+      section === "experience" ||
+      section === "community") &&
+    id.length > 0
+  ) {
+    return { section, id };
+  }
+  return undefined;
 }
 
 function DeskAuthoringEditorContent() {
@@ -143,6 +182,9 @@ function DeskAuthoringEditorContent() {
   const initialStickerId = searchParams.get("sticker");
 
   const [savedStickers, setSavedStickers] = useState<CanvasSticker[]>([]);
+  const [archiveEntries, setArchiveEntries] = useState<ArchiveEntriesMap>(
+    EMPTY_ARCHIVE_ENTRIES
+  );
   const [activeDraft, setActiveDraft] = useState<CanvasSticker | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
@@ -211,6 +253,7 @@ function DeskAuthoringEditorContent() {
       .then((result) => {
         if (controller.signal.aborted) return;
         if (result.stickers) {
+          setArchiveEntries(result.entries ?? EMPTY_ARCHIVE_ENTRIES);
           applyLoadedStickers(result.stickers);
         } else {
           setLoadError(result.error || "Could not load stickers.");
@@ -234,6 +277,7 @@ function DeskAuthoringEditorContent() {
     try {
       const result = await requestStickers();
       if (result.stickers) {
+        setArchiveEntries(result.entries ?? EMPTY_ARCHIVE_ENTRIES);
         applyLoadedStickers(result.stickers);
       } else {
         setLoadError(result.error || "Could not load stickers.");
@@ -326,12 +370,12 @@ function DeskAuthoringEditorContent() {
     router.push("/");
   };
 
-  const requestOpenProjectPage = (id: string) => {
+  const requestOpenLinkedEntry = (link: StickerLink) => {
     if (hasUnsavedChanges) {
-      setPendingAction({ type: "open-project", id });
+      setPendingAction({ type: "open-project", link });
       return;
     }
-    router.push(`/arsip?work=${encodeURIComponent(id)}`);
+    router.push(getArchiveEntryHref(link));
   };
 
   const requestOpenArsip = () => {
@@ -422,7 +466,7 @@ function DeskAuthoringEditorContent() {
     } else if (action.type === "new") {
       applyAddNewSticker();
     } else if (action.type === "open-project") {
-      router.push(`/arsip?work=${encodeURIComponent(action.id)}`);
+      router.push(getArchiveEntryHref(action.link));
     } else if (action.type === "open-arsip") {
       router.push("/arsip");
     } else if (action.type === "leave") {
@@ -601,12 +645,11 @@ function DeskAuthoringEditorContent() {
         }));
       }
 
-      const wasNew = isNew;
       setSavedStickers(persisted);
       setActiveDraft(toEditableCopy(savedCopy));
       setIsNew(false);
       setIsDirty(false);
-      showStatusMessage(wasNew ? "Saved — project page ready" : "Saved");
+      showStatusMessage("Saved");
       router.refresh();
     } catch {
       setEditorError("Network error while saving stickers.");
@@ -629,6 +672,19 @@ function DeskAuthoringEditorContent() {
       : undefined;
 
   const activeDraftName = activeDraft?.title.trim() || "Untitled sticker";
+
+  const activeLinkedEntry = activeDraft?.linkedEntry;
+  const activeLinkExists = Boolean(
+    activeLinkedEntry &&
+      archiveEntries[activeLinkedEntry.section].some(
+        (entry) => entry.id === activeLinkedEntry.id
+      )
+  );
+  const hasMissingLinkedEntry = Boolean(activeLinkedEntry && !activeLinkExists);
+  const linkedSelectValue =
+    activeLinkedEntry && activeLinkExists
+      ? serializeLink(activeLinkedEntry)
+      : "";
 
   return (
     <div className="min-h-[100dvh] md:h-[100dvh] w-full flex flex-col md:flex-row md:overflow-hidden bg-[#FFFDF9] text-[#1B1917]">
@@ -765,6 +821,69 @@ function DeskAuthoringEditorContent() {
                 </div>
               </div>
 
+              {/* 4b. Linked Archive Entry */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="sticker-linked-entry"
+                  className="block text-[13px] font-medium text-[#57534E]"
+                >
+                  Linked Entry
+                </label>
+                <select
+                  id="sticker-linked-entry"
+                  value={linkedSelectValue}
+                  onChange={(e) =>
+                    updateDraft({ linkedEntry: parseLink(e.target.value) })
+                  }
+                  className="w-full min-h-[44px] rounded-none border border-[#1B1917]/20 focus:border-[#1B1917] bg-[#FFFDF9] px-3 text-[14px] text-[#1B1917]"
+                >
+                  <option value="">None (Desk sticker only)</option>
+                  {archiveEntries.works.length > 0 && (
+                    <optgroup label="Works">
+                      {archiveEntries.works.map((entry) => (
+                        <option
+                          key={`works::${entry.id}`}
+                          value={`works::${entry.id}`}
+                        >
+                          {entry.label} ({entry.meta})
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {archiveEntries.experience.length > 0 && (
+                    <optgroup label="Experience">
+                      {archiveEntries.experience.map((entry) => (
+                        <option
+                          key={`experience::${entry.id}`}
+                          value={`experience::${entry.id}`}
+                        >
+                          {entry.label}
+                          {entry.meta ? ` — ${entry.meta}` : ""}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {archiveEntries.community.length > 0 && (
+                    <optgroup label="Community">
+                      {archiveEntries.community.map((entry) => (
+                        <option
+                          key={`community::${entry.id}`}
+                          value={`community::${entry.id}`}
+                        >
+                          {entry.label}
+                          {entry.meta ? ` — ${entry.meta}` : ""}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                </select>
+                {hasMissingLinkedEntry && (
+                  <p className="text-[12px] text-[#57534E]">
+                    Previously linked entry was removed from archive.
+                  </p>
+                )}
+              </div>
+
               {/* 5. Size Adjustment Slider */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[13px]">
@@ -890,14 +1009,14 @@ function DeskAuthoringEditorContent() {
                   {saving ? "Saving..." : "Save"}
                 </button>
 
-                {!isNew && (
+                {!isNew && activeLinkedEntry && activeLinkExists && (
                   <button
                     type="button"
-                    onClick={() => requestOpenProjectPage(activeDraft.id)}
+                    onClick={() => requestOpenLinkedEntry(activeLinkedEntry)}
                     disabled={saving || uploading || deleting}
                     className="w-full min-h-[44px] px-4 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[#1B1917] text-[14px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    Open Project Page
+                    Open Linked Entry
                   </button>
                 )}
 
@@ -1006,9 +1125,9 @@ function DeskAuthoringEditorContent() {
               {pendingAction.type === "delete"
                 ? isNew
                   ? `Discard "${activeDraftName}"?`
-                  : `Delete "${activeDraftName}"?`
+                  : `Delete "${activeDraftName}" from the desk?`
                 : pendingAction.type === "open-project"
-                  ? "Discard unsaved changes and open project page?"
+                  ? "Discard unsaved changes and open linked entry?"
                   : pendingAction.type === "leave" ||
                       pendingAction.type === "open-arsip"
                     ? "Discard unsaved changes and leave?"
@@ -1018,6 +1137,12 @@ function DeskAuthoringEditorContent() {
                         ? `Discard unsaved changes and switch to ${confirmTargetTitle}?`
                         : "Discard unsaved changes and switch sticker?"}
             </h2>
+
+            {pendingAction.type === "delete" && !isNew && (
+              <p className="text-[13px] text-[#57534E]">
+                Archive entries will remain intact.
+              </p>
+            )}
 
             <div className="flex flex-wrap items-center justify-end gap-2.5">
               <button

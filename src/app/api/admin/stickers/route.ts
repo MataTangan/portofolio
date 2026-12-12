@@ -3,14 +3,17 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import {
   PROJECT_CATEGORIES,
+  type ArchiveSection,
   type CanvasSticker,
   type ProjectCategory,
   type StickerShape,
   type StickerTone,
 } from "@/data/portfolio";
 import {
+  readExperiences,
   readStickers,
-  syncStickersWithArchivePages,
+  readWorks,
+  saveStickers,
 } from "@/lib/archivePagesStore";
 
 const VALID_CATEGORIES = new Set<ProjectCategory>(PROJECT_CATEGORIES);
@@ -23,6 +26,12 @@ const VALID_SHAPES = new Set<StickerShape>([
   "pill",
   "blob",
   "custom-svg",
+]);
+
+const VALID_SECTIONS = new Set<ArchiveSection>([
+  "works",
+  "experience",
+  "community",
 ]);
 
 const VALID_TONES = new Set<StickerTone>([
@@ -88,6 +97,23 @@ function validateSticker(entry: unknown, index: number): string | null {
   ) {
     return `Sticker "${s.id}" has an invalid whiteOutlineWidth.`;
   }
+  if (s.linkedEntry !== undefined) {
+    if (
+      !s.linkedEntry ||
+      typeof s.linkedEntry !== "object" ||
+      Array.isArray(s.linkedEntry)
+    ) {
+      return `Sticker "${s.id}" has an invalid linkedEntry.`;
+    }
+    const link = s.linkedEntry as { section?: unknown; id?: unknown };
+    if (
+      typeof link.section !== "string" ||
+      !VALID_SECTIONS.has(link.section as ArchiveSection) ||
+      !isNonEmptyString(link.id)
+    ) {
+      return `Sticker "${s.id}" has an invalid linkedEntry target.`;
+    }
+  }
 
   return null;
 }
@@ -101,9 +127,28 @@ export async function GET() {
   }
 
   try {
-    const stickers = await readStickers();
+    const [stickers, works, experiences] = await Promise.all([
+      readStickers(),
+      readWorks(),
+      readExperiences(),
+    ]);
     return NextResponse.json(
-      { stickers },
+      {
+        stickers,
+        entries: {
+          works: works.map((w) => ({ id: w.id, label: w.title, meta: w.year })),
+          experience: experiences.experience.map((e) => ({
+            id: e.id,
+            label: e.role,
+            meta: e.organization,
+          })),
+          community: experiences.otherExperience.map((c) => ({
+            id: c.id,
+            label: c.role,
+            meta: c.organization,
+          })),
+        },
+      },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch {
@@ -157,9 +202,7 @@ export async function PUT(request: NextRequest) {
   }
 
   try {
-    const persisted = await syncStickersWithArchivePages(
-      stickers as CanvasSticker[]
-    );
+    const persisted = await saveStickers(stickers as CanvasSticker[]);
     revalidatePath("/");
     revalidatePath("/arsip");
     revalidatePath("/projects");

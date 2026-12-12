@@ -6,6 +6,7 @@ import {
   PROJECT_CATEGORIES,
   type CanvasSticker,
   type ProjectCategory,
+  type WorkEntry,
 } from "@/data/portfolio";
 import { isSvgUrl } from "@/lib/inlineSvg";
 import { SHAPE_LABELS } from "@/lib/stickerShapes";
@@ -13,29 +14,59 @@ import InlineSvgSticker from "./InlineSvgSticker";
 import { StickerGraphic } from "./StickerItem";
 
 interface ProjectsDirectoryProps {
+  works: WorkEntry[];
   stickers: CanvasSticker[];
 }
 
 const CATEGORIES: ("All" | ProjectCategory)[] = ["All", ...PROJECT_CATEGORIES];
 
-function SpecimenPreview({ item }: { item: CanvasSticker }) {
-  if (item.imageUrl) {
-    if (item.shape === "cutout") {
+function SpecimenPreview({
+  item,
+  sticker,
+}: {
+  item: WorkEntry;
+  sticker?: CanvasSticker;
+}) {
+  if (!sticker) {
+    return (
+      <div className="w-full h-full min-h-[210px] p-6 flex items-center justify-center desk-surface overflow-hidden">
+        <div className="w-full max-w-[260px] rounded-none border border-[#1B1917]/20 bg-[#FFFDF9] p-4 space-y-2.5 shadow-[0_2px_0_rgba(27,25,23,0.12)]">
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#57534E] border-b border-dashed border-[#1B1917]/20 pb-2">
+            <span>Piece {item.index}</span>
+            <span>
+              {item.category} · {item.year}
+            </span>
+          </div>
+          <p className="font-display text-lg font-semibold text-[#1B1917] leading-snug tracking-tight">
+            {item.title}
+          </p>
+          {item.subtitle && (
+            <p className="text-xs text-[#57534E] leading-snug">
+              {item.subtitle}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (sticker.imageUrl) {
+    if (sticker.shape === "cutout") {
       return (
         <div className="w-full h-full min-h-[210px] p-6 flex items-center justify-center desk-surface overflow-hidden">
-          {isSvgUrl(item.imageUrl) ? (
+          {isSvgUrl(sticker.imageUrl) ? (
             <InlineSvgSticker
-              url={item.imageUrl}
+              url={sticker.imageUrl}
               width={220}
               alt={item.title}
-              whiteOutline={Boolean(item.whiteOutline)}
-              outlineWidth={item.whiteOutlineWidth}
+              whiteOutline={Boolean(sticker.whiteOutline)}
+              outlineWidth={sticker.whiteOutlineWidth}
               className="max-w-full drop-shadow-[0_6px_14px_rgba(27,25,23,0.12)]"
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={item.imageUrl}
+              src={sticker.imageUrl}
               alt={item.title}
               className="object-contain max-h-48 w-auto mx-auto drop-shadow-[0_6px_14px_rgba(27,25,23,0.12)] block"
             />
@@ -47,7 +78,7 @@ function SpecimenPreview({ item }: { item: CanvasSticker }) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={item.imageUrl}
+        src={sticker.imageUrl}
         alt={item.title}
         className="w-full h-full min-h-[210px] max-h-[260px] object-cover block"
       />
@@ -63,28 +94,39 @@ function SpecimenPreview({ item }: { item: CanvasSticker }) {
             "drop-shadow(0 2px 0 rgba(27,25,23,0.12)) drop-shadow(0 8px 16px rgba(27,25,23,0.08))",
         }}
       >
-        <StickerGraphic sticker={item} />
+        <StickerGraphic sticker={sticker} />
       </div>
     </div>
   );
 }
 
 export default function ProjectsDirectory({
+  works,
   stickers,
 }: ProjectsDirectoryProps) {
   const [filterCategory, setFilterCategory] = useState<"All" | ProjectCategory>(
     "All"
   );
 
-  const filteredStickers =
+  const stickerByWorkId = new Map<string, CanvasSticker>();
+  for (const sticker of stickers) {
+    if (
+      sticker.linkedEntry?.section === "works" &&
+      !stickerByWorkId.has(sticker.linkedEntry.id)
+    ) {
+      stickerByWorkId.set(sticker.linkedEntry.id, sticker);
+    }
+  }
+
+  const filteredWorks =
     filterCategory === "All"
-      ? stickers
-      : stickers.filter((item) => item.category === filterCategory);
+      ? works
+      : works.filter((item) => item.category === filterCategory);
 
   const getCategoryCount = (category: "All" | ProjectCategory) =>
     category === "All"
-      ? stickers.length
-      : stickers.filter((item) => item.category === category).length;
+      ? works.length
+      : works.filter((item) => item.category === category).length;
 
   return (
     <div className="space-y-8">
@@ -115,7 +157,7 @@ export default function ProjectsDirectory({
         })}
       </div>
 
-      {filteredStickers.length === 0 ? (
+      {filteredWorks.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#1B1917]/30 bg-[#FFFDF9] p-10 text-center space-y-4">
           <p className="text-sm font-medium text-[#1B1917]">
             No pieces in the {filterCategory} category yet.
@@ -130,8 +172,9 @@ export default function ProjectsDirectory({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredStickers.map((item, idx) => {
+          {filteredWorks.map((item, idx) => {
             const isLead = filterCategory === "All" && idx === 0;
+            const sticker = stickerByWorkId.get(item.id);
 
             return (
               <Link
@@ -148,7 +191,7 @@ export default function ProjectsDirectory({
                       : ""
                   }`}
                 >
-                  <SpecimenPreview item={item} />
+                  <SpecimenPreview item={item} sticker={sticker} />
                 </div>
 
                 <div
@@ -161,7 +204,11 @@ export default function ProjectsDirectory({
                       <span>
                         Piece {item.index} · {item.category} · {item.year}
                       </span>
-                      <span>{SHAPE_LABELS[item.shape]}</span>
+                      <span>
+                        {sticker
+                          ? SHAPE_LABELS[sticker.shape]
+                          : "Archive Entry"}
+                      </span>
                     </div>
 
                     <div>
