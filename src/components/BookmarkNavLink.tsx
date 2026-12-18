@@ -35,19 +35,11 @@ export default function BookmarkNavLink({
             }}
             className={`inline-flex items-center justify-center min-w-[64px] sm:min-w-[76px] px-3.5 sm:px-4 pt-7 sm:pt-8 pb-6 sm:pb-[26px] text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-200 ${
               isActive
-                ? "bg-[#B83B22] text-[#FFFDF9]"
-                : "bg-[#1B1917] text-[#FFFDF9] group-hover:bg-[#2A2623]"
+                ? "bg-[#FF5500] text-[#FFFFFF]"
+                : "bg-[#111111] text-[#FFFFFF] group-hover:bg-[#262626]"
             }`}
           >
-            <span
-              className={
-                isActive
-                  ? "underline underline-offset-4 decoration-[#FFFDF9]/85 decoration-[1.5px]"
-                  : undefined
-              }
-            >
-              {label}
-            </span>
+            <span>{label}</span>
           </span>
         </span>
       </Link>

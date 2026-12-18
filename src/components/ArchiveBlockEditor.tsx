@@ -198,13 +198,13 @@ function ImageDropControl({
         }}
         className={`relative rounded-[10px] border transition-colors overflow-hidden ${
           isDraggingOver
-            ? "border-[#B83B22] bg-[#FDE7D4]/40"
-            : "border-[#1B1917]/15 bg-[#F4F0E8]/55"
+            ? "border-[#FF5500] bg-[#FFF0E5]/40"
+            : "border-[#111111]/15 bg-[#F5F5F5]/55"
         }`}
       >
         {hasUrl ? (
           aspect === "natural" ? (
-            <div className="w-full flex items-center justify-center bg-[#F4F0E8]/60">
+            <div className="w-full flex items-center justify-center bg-[#F5F5F5]/60">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={url}
@@ -226,11 +226,11 @@ function ImageDropControl({
           <div
             className={`w-full ${aspectClass || "min-h-[140px]"} flex flex-col items-center justify-center p-5 text-center gap-1.5`}
           >
-            <Upload size={20} color="#57534E" trigger="parent" />
-            <p className="text-xs font-medium text-[#1B1917]">
+            <Upload size={20} color="#666666" trigger="parent" />
+            <p className="text-xs font-medium text-[#111111]">
               Drop an image here or use Upload below
             </p>
-            <p className="text-[11px] text-[#57534E]">
+            <p className="text-[11px] text-[#666666]">
               PNG, JPG, WebP, or SVG (max 15 MB)
             </p>
           </div>
@@ -238,8 +238,8 @@ function ImageDropControl({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <label className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/70 hover:bg-[#F4F0E8] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors">
-          <Upload size={14} color="#1B1917" trigger="parent" />
+        <label className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#F5F5F5]/70 hover:bg-[#F5F5F5] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+          <Upload size={14} color="#111111" trigger="parent" />
           <span>{uploading ? "Uploading..." : "Upload Image"}</span>
           <input
             type="file"
@@ -260,13 +260,13 @@ function ImageDropControl({
           onChange={(e) => onChange({ url: e.target.value })}
           placeholder="/archive/... or https://..."
           aria-label="Image URL"
-          className="flex-1 min-w-[160px] min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 bg-[#FFFDF9] text-xs text-[#1B1917] placeholder:text-[#57534E]/60"
+          className="flex-1 min-w-[160px] min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 bg-[#FFFFFF] text-xs text-[#111111] placeholder:text-[#666666]/60"
         />
       </div>
 
       {aspect !== "natural" && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-[#57534E] mr-1">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-[#666666] mr-1">
             Crop Focus
           </span>
           {FOCAL_POINT_OPTIONS.map((opt) => {
@@ -278,8 +278,8 @@ function ImageDropControl({
                 onClick={() => onChange({ focalPoint: opt.value })}
                 className={`px-2.5 py-1 rounded-[6px] text-xs font-medium border transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#1B1917] border-[#1B1917] text-[#FFFDF9]"
-                    : "bg-[#FFFDF9] border-[#1B1917]/15 hover:border-[#1B1917] text-[#1B1917]"
+                    ? "bg-[#111111] border-[#111111] text-[#FFFFFF]"
+                    : "bg-[#FFFFFF] border-[#111111]/15 hover:border-[#111111] text-[#111111]"
                 }`}
               >
                 {opt.label}
@@ -296,7 +296,7 @@ function ImageDropControl({
           onChange={(e) => onChange({ alt: e.target.value })}
           placeholder="Alt text (describes image)"
           aria-label="Image alt text"
-          className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs text-[#1B1917] placeholder:text-[#57534E]/60"
+          className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs text-[#111111] placeholder:text-[#666666]/60"
         />
         <input
           type="text"
@@ -304,7 +304,7 @@ function ImageDropControl({
           onChange={(e) => onChange({ caption: e.target.value })}
           placeholder="Optional caption"
           aria-label="Image caption"
-          className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs text-[#1B1917] placeholder:text-[#57534E]/60"
+          className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs text-[#111111] placeholder:text-[#666666]/60"
         />
       </div>
     </div>
@@ -595,12 +595,12 @@ export default function ArchiveBlockEditor({
   return (
     <div className="space-y-6">
       {/* Sticky Editor Toolbar */}
-      <div className="sticky top-0 z-20 bg-[#FFFDF9]/95 backdrop-blur-sm border-y border-[#1B1917]/12 py-3 -mx-2 px-2 flex flex-wrap items-center justify-between gap-3">
+      <div className="sticky top-0 z-20 bg-[#FFFFFF]/95 backdrop-blur-sm border-y border-[#111111]/12 py-3 -mx-2 px-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div
             role="tablist"
             aria-label="Editor view mode"
-            className="inline-flex rounded-[8px] border border-[#1B1917]/15 bg-[#F4F0E8] p-0.5"
+            className="inline-flex rounded-[8px] border border-[#111111]/15 bg-[#F5F5F5] p-0.5"
           >
             <button
               type="button"
@@ -609,11 +609,11 @@ export default function ArchiveBlockEditor({
               onClick={() => setMode("edit")}
               className={`min-h-[36px] px-3 rounded-[6px] inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 mode === "edit"
-                  ? "bg-[#FFFDF9] text-[#1B1917] shadow-xs"
-                  : "text-[#57534E] hover:text-[#1B1917]"
+                  ? "bg-[#FFFFFF] text-[#111111] shadow-xs"
+                  : "text-[#666666] hover:text-[#111111]"
               }`}
             >
-              <Pencil size={14} color="#B83B22" trigger="parent" />
+              <Pencil size={14} color="#FF5500" trigger="parent" />
               <span>Edit</span>
             </button>
             <button
@@ -623,16 +623,16 @@ export default function ArchiveBlockEditor({
               onClick={() => setMode("preview")}
               className={`min-h-[36px] px-3 rounded-[6px] inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 mode === "preview"
-                  ? "bg-[#FFFDF9] text-[#1B1917] shadow-xs"
-                  : "text-[#57534E] hover:text-[#1B1917]"
+                  ? "bg-[#FFFFFF] text-[#111111] shadow-xs"
+                  : "text-[#666666] hover:text-[#111111]"
               }`}
             >
-              <Eye size={14} color="#B83B22" trigger="parent" />
+              <Eye size={14} color="#FF5500" trigger="parent" />
               <span>Preview</span>
             </button>
           </div>
 
-          <span className="text-xs font-mono text-[#57534E]">
+          <span className="text-xs font-mono text-[#666666]">
             {saving
               ? "Saving..."
               : uploadingCount > 0
@@ -650,15 +650,15 @@ export default function ArchiveBlockEditor({
             type="button"
             disabled={saving || uploadingCount > 0}
             onClick={() => void handleSave()}
-            className="min-h-[40px] px-4 rounded-[8px] bg-[#B83B22] hover:bg-[#9A2E18] disabled:opacity-50 text-[#FFFDF9] inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            className="min-h-[40px] px-4 rounded-[8px] bg-[#FF5500] hover:bg-[#E04800] disabled:opacity-50 text-[#FFFFFF] inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
           >
-            <Save size={15} color="#FFFDF9" trigger="parent" />
+            <Save size={15} color="#FFFFFF" trigger="parent" />
             <span>{saving ? "Saving..." : "Save"}</span>
           </button>
           <button
             type="button"
             onClick={handleDone}
-            className="min-h-[40px] px-3.5 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[#1B1917] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            className="min-h-[40px] px-3.5 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[#111111] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
           >
             Done
           </button>
@@ -668,9 +668,9 @@ export default function ArchiveBlockEditor({
             onClick={() => void handleDeleteClick()}
             aria-label={`Delete ${previewHeading}`}
             title="Delete entry"
-            className="min-h-[40px] min-w-[40px] px-2.5 rounded-[8px] border border-[#1B1917]/15 hover:border-[#B83B22] hover:bg-[#FDE7D4]/60 text-[#9A2E18] inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
+            className="min-h-[40px] min-w-[40px] px-2.5 rounded-[8px] border border-[#111111]/15 hover:border-[#FF5500] hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
           >
-            <Trash size={15} color="#9A2E18" trigger="parent" />
+            <Trash size={15} color="#E04800" trigger="parent" />
           </button>
         </div>
       </div>
@@ -678,13 +678,13 @@ export default function ArchiveBlockEditor({
       {error && (
         <div
           role="alert"
-          className="rounded-[10px] border border-[#B83B22]/40 bg-[#FDE7D4] px-4 py-3 text-xs sm:text-sm text-[#9A2E18] flex items-center justify-between gap-3"
+          className="rounded-[10px] border border-[#FF5500]/40 bg-[#FFF0E5] px-4 py-3 text-xs sm:text-sm text-[#E04800] flex items-center justify-between gap-3"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-xs font-medium underline underline-offset-2 cursor-pointer shrink-0"
+            className="text-xs font-medium hover:text-[#111111] cursor-pointer shrink-0"
           >
             Dismiss
           </button>
@@ -692,21 +692,21 @@ export default function ArchiveBlockEditor({
       )}
 
       {mode === "preview" ? (
-        <div className="rounded-[12px] border border-[#1B1917]/15 bg-[#FFFDF9] p-5 sm:p-7 space-y-6">
-          <div className="space-y-1.5 border-b border-[#1B1917]/10 pb-4">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+        <div className="rounded-[12px] border border-[#111111]/15 bg-[#FFFFFF] p-5 sm:p-7 space-y-6">
+          <div className="space-y-1.5 border-b border-[#111111]/10 pb-4">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#666666]">
               Preview
             </p>
-            <h2 className="font-display text-2xl sm:text-[30px] font-medium tracking-tight text-[#1B1917] leading-snug">
+            <h2 className="font-display text-2xl sm:text-[30px] font-medium tracking-tight text-[#111111] leading-snug">
               {previewHeading}
             </h2>
             {previewMeta && (
-              <p className="text-[14px] text-[#57534E]">{previewMeta}</p>
+              <p className="text-[14px] text-[#666666]">{previewMeta}</p>
             )}
           </div>
 
           {previewSummary && (
-            <p className="text-[15px] sm:text-[16px] text-[#1B1917] leading-[1.75]">
+            <p className="text-[15px] sm:text-[16px] text-[#111111] leading-[1.75]">
               {previewSummary}
             </p>
           )}
@@ -714,20 +714,20 @@ export default function ArchiveBlockEditor({
           {blocks.length > 0 ? (
             <ArchiveBlockRenderer blocks={blocks} />
           ) : (
-            <p className="text-sm text-[#57534E]">
+            <p className="text-sm text-[#666666]">
               No body blocks yet. Switch back to Edit to add headings,
               paragraphs, or framed images.
             </p>
           )}
 
           {isWork && (previewDeliverables.length > 0 || previewTools.length > 0) && (
-            <div className="border-t border-[#1B1917]/10 pt-5 space-y-3">
+            <div className="border-t border-[#111111]/10 pt-5 space-y-3">
               {previewDeliverables.length > 0 && (
                 <div className="space-y-1">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#666666]">
                     Deliverables
                   </p>
-                  <ul className="list-none space-y-1 text-[14px] text-[#1B1917]">
+                  <ul className="list-none space-y-1 text-[14px] text-[#111111]">
                     {previewDeliverables.map((d) => (
                       <li key={d}>{d}</li>
                     ))}
@@ -735,7 +735,7 @@ export default function ArchiveBlockEditor({
                 </div>
               )}
               {previewTools.length > 0 && (
-                <p className="text-[14px] text-[#57534E]">
+                <p className="text-[14px] text-[#666666]">
                   Tools: {previewTools.join(", ")}
                 </p>
               )}
@@ -743,7 +743,7 @@ export default function ArchiveBlockEditor({
           )}
 
           {!isWork && previewBullets.length > 0 && (
-            <ul className="list-none space-y-2 border-t border-[#1B1917]/10 pt-4 text-[15px] text-[#1B1917] leading-[1.7]">
+            <ul className="list-none space-y-2 border-t border-[#111111]/10 pt-4 text-[15px] text-[#111111] leading-[1.7]">
               {previewBullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}
@@ -753,8 +753,8 @@ export default function ArchiveBlockEditor({
       ) : (
         <div className="space-y-4">
           {/* Entry Metadata Card */}
-          <div className="rounded-[10px] border border-[#1B1917]/15 bg-[#F4F0E8]/35 p-4 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+          <div className="rounded-[10px] border border-[#111111]/15 bg-[#F5F5F5]/35 p-4 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#666666]">
               {isWork ? "Project Details" : "Entry Details"}
             </p>
 
@@ -764,7 +764,7 @@ export default function ArchiveBlockEditor({
                   <div className="sm:col-span-2 space-y-1">
                     <label
                       htmlFor="meta-work-title"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Title
                     </label>
@@ -776,13 +776,13 @@ export default function ArchiveBlockEditor({
                         setWorkTitle(e.target.value);
                         markDirty(true);
                       }}
-                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-sm font-medium text-[#1B1917]"
+                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-sm font-medium text-[#111111]"
                     />
                   </div>
                   <div className="space-y-1">
                     <label
                       htmlFor="meta-work-category"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Category
                     </label>
@@ -793,7 +793,7 @@ export default function ArchiveBlockEditor({
                         setWorkCategory(e.target.value as ProjectCategory);
                         markDirty(true);
                       }}
-                      className="w-full min-h-[38px] px-2.5 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-sm text-[#1B1917]"
+                      className="w-full min-h-[38px] px-2.5 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-sm text-[#111111]"
                     >
                       {WORK_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -808,7 +808,7 @@ export default function ArchiveBlockEditor({
                   <div className="sm:col-span-2 space-y-1">
                     <label
                       htmlFor="meta-work-role"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Role
                     </label>
@@ -821,13 +821,13 @@ export default function ArchiveBlockEditor({
                         markDirty(true);
                       }}
                       placeholder="e.g. Brand Designer"
-                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917]"
+                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111]"
                     />
                   </div>
                   <div className="space-y-1">
                     <label
                       htmlFor="meta-work-year"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Year
                     </label>
@@ -839,7 +839,7 @@ export default function ArchiveBlockEditor({
                         setWorkYear(e.target.value);
                         markDirty(true);
                       }}
-                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917]"
+                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111]"
                     />
                   </div>
                 </div>
@@ -847,7 +847,7 @@ export default function ArchiveBlockEditor({
                 <div className="space-y-1">
                   <label
                     htmlFor="meta-work-subtitle"
-                    className="block text-xs font-medium text-[#57534E]"
+                    className="block text-xs font-medium text-[#666666]"
                   >
                     Subtitle (shown on desk sticker)
                   </label>
@@ -860,14 +860,14 @@ export default function ArchiveBlockEditor({
                       markDirty(true);
                     }}
                     placeholder="Short desk subtitle"
-                    className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917]"
+                    className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111]"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label
                     htmlFor="meta-work-summary"
-                    className="block text-xs font-medium text-[#57534E]"
+                    className="block text-xs font-medium text-[#666666]"
                   >
                     Lead Summary
                   </label>
@@ -880,7 +880,7 @@ export default function ArchiveBlockEditor({
                       markDirty(true);
                     }}
                     placeholder="Short 1-2 sentence overview shown above the article blocks..."
-                    className="w-full px-3 py-2 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917] resize-y"
+                    className="w-full px-3 py-2 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111] resize-y"
                   />
                 </div>
 
@@ -888,7 +888,7 @@ export default function ArchiveBlockEditor({
                   <div className="space-y-1">
                     <label
                       htmlFor="meta-work-deliverables"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Deliverables (one per line)
                     </label>
@@ -901,14 +901,14 @@ export default function ArchiveBlockEditor({
                         markDirty(true);
                       }}
                       placeholder="Primary wordmark&#10;Print collateral"
-                      className="w-full px-3 py-2 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs text-[#1B1917] resize-y"
+                      className="w-full px-3 py-2 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs text-[#111111] resize-y"
                     />
                   </div>
                   <div className="space-y-2.5">
                     <div className="space-y-1">
                       <label
                         htmlFor="meta-work-tools"
-                        className="block text-xs font-medium text-[#57534E]"
+                        className="block text-xs font-medium text-[#666666]"
                       >
                         Tools (comma-separated)
                       </label>
@@ -921,13 +921,13 @@ export default function ArchiveBlockEditor({
                           markDirty(true);
                         }}
                         placeholder="Figma, Illustrator, Next.js"
-                        className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs text-[#1B1917]"
+                        className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs text-[#111111]"
                       />
                     </div>
                     <div className="space-y-1">
                       <label
                         htmlFor="meta-work-url"
-                        className="block text-xs font-medium text-[#57534E]"
+                        className="block text-xs font-medium text-[#666666]"
                       >
                         External Link (optional)
                       </label>
@@ -940,7 +940,7 @@ export default function ArchiveBlockEditor({
                           markDirty(true);
                         }}
                         placeholder="https://..."
-                        className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs text-[#1B1917]"
+                        className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs text-[#111111]"
                       />
                     </div>
                   </div>
@@ -952,7 +952,7 @@ export default function ArchiveBlockEditor({
                   <div className="space-y-1">
                     <label
                       htmlFor="meta-exp-role"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Role / Title
                     </label>
@@ -964,13 +964,13 @@ export default function ArchiveBlockEditor({
                         setExpRole(e.target.value);
                         markDirty(true);
                       }}
-                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-sm font-medium text-[#1B1917]"
+                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-sm font-medium text-[#111111]"
                     />
                   </div>
                   <div className="space-y-1">
                     <label
                       htmlFor="meta-exp-org"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Organization
                     </label>
@@ -983,7 +983,7 @@ export default function ArchiveBlockEditor({
                         markDirty(true);
                       }}
                       placeholder="Studio, company, or collective"
-                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917]"
+                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111]"
                     />
                   </div>
                 </div>
@@ -992,7 +992,7 @@ export default function ArchiveBlockEditor({
                   <div className="space-y-1">
                     <label
                       htmlFor="meta-exp-period"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Period
                     </label>
@@ -1005,13 +1005,13 @@ export default function ArchiveBlockEditor({
                         markDirty(true);
                       }}
                       placeholder="e.g. 2024 - Present"
-                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917]"
+                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111]"
                     />
                   </div>
                   <div className="space-y-1">
                     <label
                       htmlFor="meta-exp-location"
-                      className="block text-xs font-medium text-[#57534E]"
+                      className="block text-xs font-medium text-[#666666]"
                     >
                       Location (optional)
                     </label>
@@ -1024,7 +1024,7 @@ export default function ArchiveBlockEditor({
                         markDirty(true);
                       }}
                       placeholder="City, Country"
-                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917]"
+                      className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111]"
                     />
                   </div>
                 </div>
@@ -1032,7 +1032,7 @@ export default function ArchiveBlockEditor({
                 <div className="space-y-1">
                   <label
                     htmlFor="meta-exp-summary"
-                    className="block text-xs font-medium text-[#57534E]"
+                    className="block text-xs font-medium text-[#666666]"
                   >
                     Lead Summary
                   </label>
@@ -1045,14 +1045,14 @@ export default function ArchiveBlockEditor({
                       markDirty(true);
                     }}
                     placeholder="Concise 1-2 sentence overview of your responsibilities and impact..."
-                    className="w-full px-3 py-2 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs sm:text-sm text-[#1B1917] resize-y"
+                    className="w-full px-3 py-2 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs sm:text-sm text-[#111111] resize-y"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label
                     htmlFor="meta-exp-bullets"
-                    className="block text-xs font-medium text-[#57534E]"
+                    className="block text-xs font-medium text-[#666666]"
                   >
                     Highlights / Key Bullets (optional, one per line)
                   </label>
@@ -1065,7 +1065,7 @@ export default function ArchiveBlockEditor({
                       markDirty(true);
                     }}
                     placeholder="Led design direction for..."
-                    className="w-full px-3 py-2 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs text-[#1B1917] resize-y"
+                    className="w-full px-3 py-2 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs text-[#111111] resize-y"
                   />
                 </div>
               </div>
@@ -1073,7 +1073,7 @@ export default function ArchiveBlockEditor({
           </div>
 
           {blocks.length === 0 && (
-            <div className="rounded-[10px] border border-dashed border-[#1B1917]/25 bg-[#F4F0E8]/40 p-6 text-center text-sm text-[#57534E]">
+            <div className="rounded-[10px] border border-dashed border-[#111111]/25 bg-[#F5F5F5]/40 p-6 text-center text-sm text-[#666666]">
               No body blocks yet. Use the buttons below to add headings,
               paragraphs, or framed images.
             </div>
@@ -1082,11 +1082,11 @@ export default function ArchiveBlockEditor({
           {blocks.map((block, index) => (
             <div
               key={block.id}
-              className="rounded-[10px] border border-[#1B1917]/15 bg-[#FFFDF9] p-4 space-y-3"
+              className="rounded-[10px] border border-[#111111]/15 bg-[#FFFFFF] p-4 space-y-3"
             >
               {/* Block Card Header */}
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#1B1917]/10">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#111111]/10">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#666666]">
                   {BLOCK_TYPE_LABELS[block.type]}
                 </span>
 
@@ -1096,7 +1096,7 @@ export default function ArchiveBlockEditor({
                     disabled={index === 0}
                     onClick={() => moveBlock(index, -1)}
                     aria-label="Move block up"
-                    className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-[6px] border border-[#1B1917]/15 hover:border-[#1B1917] disabled:opacity-35 text-[#1B1917] cursor-pointer disabled:cursor-default transition-colors"
+                    className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-[6px] border border-[#111111]/15 hover:border-[#111111] disabled:opacity-35 text-[#111111] cursor-pointer disabled:cursor-default transition-colors"
                   >
                     <MoveUpIcon />
                   </button>
@@ -1105,7 +1105,7 @@ export default function ArchiveBlockEditor({
                     disabled={index === blocks.length - 1}
                     onClick={() => moveBlock(index, 1)}
                     aria-label="Move block down"
-                    className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-[6px] border border-[#1B1917]/15 hover:border-[#1B1917] disabled:opacity-35 text-[#1B1917] cursor-pointer disabled:cursor-default transition-colors"
+                    className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-[6px] border border-[#111111]/15 hover:border-[#111111] disabled:opacity-35 text-[#111111] cursor-pointer disabled:cursor-default transition-colors"
                   >
                     <MoveDownIcon />
                   </button>
@@ -1113,9 +1113,9 @@ export default function ArchiveBlockEditor({
                     type="button"
                     onClick={() => deleteBlock(block.id)}
                     aria-label={`Delete ${BLOCK_TYPE_LABELS[block.type]} block`}
-                    className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-[6px] border border-[#1B1917]/15 hover:border-[#B83B22] hover:bg-[#FDE7D4]/60 text-[#9A2E18] cursor-pointer transition-colors"
+                    className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-[6px] border border-[#111111]/15 hover:border-[#FF5500] hover:bg-[#FFF0E5]/60 text-[#E04800] cursor-pointer transition-colors"
                   >
-                    <Trash size={14} color="#9A2E18" trigger="parent" />
+                    <Trash size={14} color="#E04800" trigger="parent" />
                   </button>
                 </div>
               </div>
@@ -1133,8 +1133,8 @@ export default function ArchiveBlockEditor({
                         }
                         className={`px-2.5 py-1 rounded-[6px] text-xs font-mono border transition-colors cursor-pointer ${
                           block.level === lvl
-                            ? "bg-[#1B1917] border-[#1B1917] text-[#FFFDF9]"
-                            : "bg-[#FFFDF9] border-[#1B1917]/15 hover:border-[#1B1917] text-[#1B1917]"
+                            ? "bg-[#111111] border-[#111111] text-[#FFFFFF]"
+                            : "bg-[#FFFFFF] border-[#111111]/15 hover:border-[#111111] text-[#111111]"
                         }`}
                       >
                         H{lvl}
@@ -1148,7 +1148,7 @@ export default function ArchiveBlockEditor({
                       replaceBlock(block.id, { ...block, text: e.target.value })
                     }
                     placeholder="Section heading..."
-                    className={`w-full min-h-[42px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#F4F0E8]/35 font-display font-medium text-[#1B1917] placeholder:text-[#57534E]/60 ${
+                    className={`w-full min-h-[42px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#F5F5F5]/35 font-display font-medium text-[#111111] placeholder:text-[#666666]/60 ${
                       block.level === 2 ? "text-lg sm:text-xl" : "text-base sm:text-lg"
                     }`}
                   />
@@ -1164,9 +1164,9 @@ export default function ArchiveBlockEditor({
                         applyInlineWrap(block.id, block.text, "**", "**", "bold text")
                       }
                       aria-label="Bold selection"
-                      className="min-h-[32px] px-2.5 rounded-[6px] border border-[#1B1917]/15 hover:border-[#1B1917] bg-[#F4F0E8]/50 inline-flex items-center gap-1 text-xs text-[#1B1917] cursor-pointer"
+                      className="min-h-[32px] px-2.5 rounded-[6px] border border-[#111111]/15 hover:border-[#111111] bg-[#F5F5F5]/50 inline-flex items-center gap-1 text-xs text-[#111111] cursor-pointer"
                     >
-                      <Bold size={13} color="#1B1917" trigger="parent" />
+                      <Bold size={13} color="#111111" trigger="parent" />
                       <span>Bold</span>
                     </button>
                     <button
@@ -1175,9 +1175,9 @@ export default function ArchiveBlockEditor({
                         applyInlineWrap(block.id, block.text, "*", "*", "italic text")
                       }
                       aria-label="Italic selection"
-                      className="min-h-[32px] px-2.5 rounded-[6px] border border-[#1B1917]/15 hover:border-[#1B1917] bg-[#F4F0E8]/50 inline-flex items-center gap-1 text-xs text-[#1B1917] cursor-pointer"
+                      className="min-h-[32px] px-2.5 rounded-[6px] border border-[#111111]/15 hover:border-[#111111] bg-[#F5F5F5]/50 inline-flex items-center gap-1 text-xs text-[#111111] cursor-pointer"
                     >
-                      <Italic size={13} color="#1B1917" trigger="parent" />
+                      <Italic size={13} color="#111111" trigger="parent" />
                       <span>Italic</span>
                     </button>
                     <button
@@ -1192,9 +1192,9 @@ export default function ArchiveBlockEditor({
                         )
                       }
                       aria-label="Insert link"
-                      className="min-h-[32px] px-2.5 rounded-[6px] border border-[#1B1917]/15 hover:border-[#1B1917] bg-[#F4F0E8]/50 inline-flex items-center gap-1 text-xs text-[#1B1917] cursor-pointer"
+                      className="min-h-[32px] px-2.5 rounded-[6px] border border-[#111111]/15 hover:border-[#111111] bg-[#F5F5F5]/50 inline-flex items-center gap-1 text-xs text-[#111111] cursor-pointer"
                     >
-                      <LinkIcon size={13} color="#1B1917" trigger="parent" />
+                      <LinkIcon size={13} color="#111111" trigger="parent" />
                       <span>Link</span>
                     </button>
                   </div>
@@ -1208,7 +1208,7 @@ export default function ArchiveBlockEditor({
                       replaceBlock(block.id, { ...block, text: e.target.value })
                     }
                     placeholder="Write notes here. Pasted formatting is automatically cleaned."
-                    className="w-full px-3 py-2.5 rounded-[8px] border border-[#1B1917]/15 bg-[#F4F0E8]/35 text-[15px] text-[#1B1917] leading-relaxed placeholder:text-[#57534E]/60 resize-y"
+                    className="w-full px-3 py-2.5 rounded-[8px] border border-[#111111]/15 bg-[#F5F5F5]/35 text-[15px] text-[#111111] leading-relaxed placeholder:text-[#666666]/60 resize-y"
                   />
                 </div>
               )}
@@ -1218,7 +1218,7 @@ export default function ArchiveBlockEditor({
                   {block.items.map((itemText, itemIdx) => (
                     <div key={`${block.id}-row-${itemIdx}`} className="flex items-center gap-2">
                       <span
-                        className="w-1.5 h-1.5 rounded-full bg-[#B83B22] shrink-0"
+                        className="w-1.5 h-1.5 rounded-full bg-[#FF5500] shrink-0"
                         aria-hidden="true"
                       />
                       <input
@@ -1239,7 +1239,7 @@ export default function ArchiveBlockEditor({
                           }
                         }}
                         placeholder="Bullet point..."
-                        className="flex-1 min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#F4F0E8]/35 text-sm text-[#1B1917] placeholder:text-[#57534E]/60"
+                        className="flex-1 min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#F5F5F5]/35 text-sm text-[#111111] placeholder:text-[#666666]/60"
                       />
                       <button
                         type="button"
@@ -1251,7 +1251,7 @@ export default function ArchiveBlockEditor({
                           replaceBlock(block.id, { ...block, items: nextItems });
                         }}
                         aria-label="Remove bullet"
-                        className="min-h-[36px] px-2.5 rounded-[6px] border border-[#1B1917]/15 hover:border-[#B83B22] disabled:opacity-35 text-xs text-[#9A2E18] cursor-pointer disabled:cursor-default"
+                        className="min-h-[36px] px-2.5 rounded-[6px] border border-[#111111]/15 hover:border-[#FF5500] disabled:opacity-35 text-xs text-[#E04800] cursor-pointer disabled:cursor-default"
                       >
                         Remove
                       </button>
@@ -1265,7 +1265,7 @@ export default function ArchiveBlockEditor({
                         items: [...block.items, ""],
                       })
                     }
-                    className="min-h-[36px] px-3 rounded-[8px] border border-[#1B1917]/15 hover:border-[#1B1917] bg-[#F4F0E8]/50 text-xs font-medium text-[#1B1917] cursor-pointer"
+                    className="min-h-[36px] px-3 rounded-[8px] border border-[#111111]/15 hover:border-[#111111] bg-[#F5F5F5]/50 text-xs font-medium text-[#111111] cursor-pointer"
                   >
                     + Add bullet
                   </button>
@@ -1281,7 +1281,7 @@ export default function ArchiveBlockEditor({
                       replaceBlock(block.id, { ...block, text: e.target.value })
                     }
                     placeholder="Pull quote or design note..."
-                    className="w-full px-3 py-2.5 rounded-[8px] border border-[#1B1917]/15 bg-[#F4F0E8]/35 text-[15px] italic text-[#1B1917] leading-relaxed placeholder:text-[#57534E]/60 resize-y"
+                    className="w-full px-3 py-2.5 rounded-[8px] border border-[#111111]/15 bg-[#F5F5F5]/35 text-[15px] italic text-[#111111] leading-relaxed placeholder:text-[#666666]/60 resize-y"
                   />
                   <input
                     type="text"
@@ -1293,7 +1293,7 @@ export default function ArchiveBlockEditor({
                       })
                     }
                     placeholder="Optional attribution (e.g. Client, Creative Director)"
-                    className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] text-xs text-[#1B1917] placeholder:text-[#57534E]/60"
+                    className="w-full min-h-[38px] px-3 rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] text-xs text-[#111111] placeholder:text-[#666666]/60"
                   />
                 </div>
               )}
@@ -1301,7 +1301,7 @@ export default function ArchiveBlockEditor({
               {block.type === "image" && (
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#57534E] mr-1">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#666666] mr-1">
                       Frame Ratio
                     </span>
                     {IMAGE_ASPECT_OPTIONS.map((opt) => {
@@ -1318,8 +1318,8 @@ export default function ArchiveBlockEditor({
                           }
                           className={`px-2.5 py-1 rounded-[6px] text-xs font-medium border transition-colors cursor-pointer ${
                             active
-                              ? "bg-[#B83B22] border-[#B83B22] text-[#FFFDF9]"
-                              : "bg-[#FFFDF9] border-[#1B1917]/15 hover:border-[#1B1917] text-[#1B1917]"
+                              ? "bg-[#FF5500] border-[#FF5500] text-[#FFFFFF]"
+                              : "bg-[#FFFFFF] border-[#111111]/15 hover:border-[#111111] text-[#111111]"
                           }`}
                         >
                           {opt.label}
@@ -1351,7 +1351,7 @@ export default function ArchiveBlockEditor({
               {block.type === "image-grid" && (
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#57534E] mr-1">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#666666] mr-1">
                       Frame Ratio (shared by both images)
                     </span>
                     {GRID_ASPECT_OPTIONS.map((opt) => {
@@ -1368,8 +1368,8 @@ export default function ArchiveBlockEditor({
                           }
                           className={`px-2.5 py-1 rounded-[6px] text-xs font-medium border transition-colors cursor-pointer ${
                             active
-                              ? "bg-[#B83B22] border-[#B83B22] text-[#FFFDF9]"
-                              : "bg-[#FFFDF9] border-[#1B1917]/15 hover:border-[#1B1917] text-[#1B1917]"
+                              ? "bg-[#FF5500] border-[#FF5500] text-[#FFFFFF]"
+                              : "bg-[#FFFFFF] border-[#111111]/15 hover:border-[#111111] text-[#111111]"
                           }`}
                         >
                           {opt.label}
@@ -1384,9 +1384,9 @@ export default function ArchiveBlockEditor({
                       return (
                         <div
                           key={`${block.id}-slot-${slotIdx}`}
-                          className="rounded-[8px] border border-[#1B1917]/12 bg-[#F4F0E8]/25 p-3 space-y-2"
+                          className="rounded-[8px] border border-[#111111]/12 bg-[#F5F5F5]/25 p-3 space-y-2"
                         >
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#57534E]">
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#666666]">
                             Column {slotIdx + 1}
                           </p>
                           <ImageDropControl
@@ -1419,71 +1419,71 @@ export default function ArchiveBlockEditor({
 
               {block.type === "divider" && (
                 <div className="py-2">
-                  <hr className="border-0 border-t border-[#1B1917]/20" />
+                  <hr className="border-0 border-t border-[#111111]/20" />
                 </div>
               )}
             </div>
           ))}
 
           {/* + Add Block Palette */}
-          <div className="rounded-[10px] border border-dashed border-[#1B1917]/25 bg-[#F4F0E8]/45 p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#57534E]">
-              <PlusSquare size={15} color="#B83B22" trigger="parent" />
+          <div className="rounded-[10px] border border-dashed border-[#111111]/25 bg-[#F5F5F5]/45 p-4 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#666666]">
+              <PlusSquare size={15} color="#FF5500" trigger="parent" />
               <span>Add Block</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => appendBlock("heading")}
-                className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Heading size={14} color="#B83B22" trigger="parent" />
+                <Heading size={14} color="#FF5500" trigger="parent" />
                 <span>Heading</span>
               </button>
               <button
                 type="button"
                 onClick={() => appendBlock("paragraph")}
-                className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Type size={14} color="#B83B22" trigger="parent" />
+                <Type size={14} color="#FF5500" trigger="parent" />
                 <span>Paragraph</span>
               </button>
               <button
                 type="button"
                 onClick={() => appendBlock("image")}
-                className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <ImageIcon size={14} color="#B83B22" trigger="parent" />
+                <ImageIcon size={14} color="#FF5500" trigger="parent" />
                 <span>Single Image</span>
               </button>
               <button
                 type="button"
                 onClick={() => appendBlock("image-grid")}
-                className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Images size={14} color="#B83B22" trigger="parent" />
+                <Images size={14} color="#FF5500" trigger="parent" />
                 <span>2-Col Images</span>
               </button>
               <button
                 type="button"
                 onClick={() => appendBlock("list")}
-                className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <List size={14} color="#B83B22" trigger="parent" />
+                <List size={14} color="#FF5500" trigger="parent" />
                 <span>Bullet List</span>
               </button>
               <button
                 type="button"
                 onClick={() => appendBlock("quote")}
-                className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Quote size={14} color="#B83B22" trigger="parent" />
+                <Quote size={14} color="#FF5500" trigger="parent" />
                 <span>Quote</span>
               </button>
               <button
                 type="button"
                 onClick={() => appendBlock("divider")}
-                className="min-h-[38px] px-3 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <span>Divider</span>
               </button>

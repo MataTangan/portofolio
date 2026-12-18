@@ -10,7 +10,7 @@ import {
 } from "@/lib/inlineSvg";
 
 export const ACTIVE_CONTOUR_FILTER =
-  "drop-shadow(1.5px 0 0 #B83B22) drop-shadow(-1.5px 0 0 #B83B22) drop-shadow(0 1.5px 0 #B83B22) drop-shadow(0 -1.5px 0 #B83B22)";
+  "drop-shadow(1.5px 0 0 #FF5500) drop-shadow(-1.5px 0 0 #FF5500) drop-shadow(0 1.5px 0 #FF5500) drop-shadow(0 -1.5px 0 #FF5500)";
 
 interface InlineSvgStickerProps {
   url: string;
@@ -115,11 +115,11 @@ export default function InlineSvgSticker({
   if (failed) {
     return (
       <div
-        className={`rounded-[8px] border border-dashed border-[#1B1917]/30 bg-[#FFFDF9] px-4 py-5 text-center ${className}`.trim()}
+        className={`rounded-[8px] border border-dashed border-[#111111]/30 bg-[#FFFFFF] px-4 py-5 text-center ${className}`.trim()}
         style={{ width }}
       >
-        <p className="text-[12px] font-medium text-[#1B1917]">{alt}</p>
-        <p className="text-[11px] text-[#57534E] mt-1">SVG failed to load</p>
+        <p className="text-[12px] font-medium text-[#111111]">{alt}</p>
+        <p className="text-[11px] text-[#666666] mt-1">SVG failed to load</p>
       </div>
     );
   }

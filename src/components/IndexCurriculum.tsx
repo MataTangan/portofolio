@@ -8,13 +8,11 @@ import {
   AppWindow,
   Briefcase,
   Calendar,
-  Desktop,
   ExternalLink,
   Folder,
   FolderOpen,
   Home,
   Layers,
-  LayoutGrid,
   Pencil,
   Sidebar,
   Trash,
@@ -71,11 +69,11 @@ function WorkCategoryIcon({
 }) {
   switch (category) {
     case "Branding":
-      return <Layers size={size} color="#B83B22" trigger="parent" />;
+      return <Layers size={size} color="#FF5500" trigger="parent" />;
     case "UI":
-      return <AppWindow size={size} color="#B83B22" trigger="parent" />;
+      return <AppWindow size={size} color="#FF5500" trigger="parent" />;
     case "Event":
-      return <Calendar size={size} color="#B83B22" trigger="parent" />;
+      return <Calendar size={size} color="#FF5500" trigger="parent" />;
   }
 }
 
@@ -87,7 +85,7 @@ function FolderChevron({ expanded }: { expanded: boolean }) {
       viewBox="0 0 10 10"
       fill="none"
       aria-hidden="true"
-      className={`shrink-0 text-[#57534E] transition-transform duration-200 ${
+      className={`shrink-0 text-[#666666] transition-transform duration-200 ${
         expanded ? "rotate-90" : "rotate-0"
       }`}
     >
@@ -126,7 +124,7 @@ function TreeBranchLine({ isLast }: { isLast: boolean }) {
     return (
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[44px] top-0 h-[calc(50%+1px)] w-[10px] border-l border-b border-[#1B1917]/20"
+        className="pointer-events-none absolute z-10 left-[44px] top-0 h-[calc(50%+1px)] w-[10px] border-l border-b border-[#111111]/20"
       />
     );
   }
@@ -135,11 +133,11 @@ function TreeBranchLine({ isLast }: { isLast: boolean }) {
     <>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[44px] top-0 bottom-0 w-px bg-[#1B1917]/20"
+        className="pointer-events-none absolute z-10 left-[44px] top-0 bottom-0 w-px bg-[#111111]/20"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[45px] top-1/2 w-[9px] h-px bg-[#1B1917]/20"
+        className="pointer-events-none absolute z-10 left-[45px] top-1/2 w-[9px] h-px bg-[#111111]/20"
       />
     </>
   );
@@ -245,9 +243,28 @@ export default function IndexCurriculum({
     }
   }
 
+  const panelEase = [0.22, 1, 0.36, 1] as const;
+
   const folderSlideTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const };
+    : { duration: 0.3, ease: panelEase };
+
+  const sidebarEnterTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { duration: 0.42, ease: panelEase };
+
+  const mainEnterTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { duration: 0.56, delay: 0.08, ease: panelEase };
+
+  const entryKey =
+    currentNode.kind === "folder"
+      ? "empty"
+      : `${currentNode.kind}:${currentNode.id}`;
+
+  const entrySlideTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { duration: 0.34, ease: panelEase };
 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
@@ -442,19 +459,15 @@ export default function IndexCurriculum({
 
   const rowClass = (isActive: boolean, nested = false) =>
     `min-h-[44px] w-full ${
-      nested ? "pl-2.5 pr-4" : "px-4"
+      nested ? "pl-[64px] pr-4" : "px-4"
     } rounded-none flex items-center gap-2.5 text-[14px] text-left transition-colors cursor-pointer focus-visible:outline-offset-[-2px] ${
       isActive
-        ? `bg-[#FDE7D4] ${
-            nested ? "border-y border-l" : "border-y"
-          } border-[#B83B22]/20 text-[#9A2E18] font-medium`
-        : `${
-            nested ? "border-y border-l" : "border-y"
-          } border-transparent text-[#1B1917] hover:bg-[#1B1917]/[0.045]`
+        ? "bg-[#FFF0E5] border-y border-[#FF5500]/20 text-[#E04800] font-medium"
+        : "border-y border-transparent text-[#111111] hover:bg-[#111111]/[0.045]"
     }`;
 
   const renderSidebarContent = (isMobileDrawer: boolean) => (
-    <div className="h-full flex flex-col bg-gradient-to-b from-[#F7F3EC] via-[#F4EFE5] to-[#EFE8DA] border-r border-[#1B1917]/10 select-none">
+    <div className="h-full flex flex-col bg-gradient-to-b from-[#F7F7F7] via-[#F4F4F4] to-[#EFEFEF] border-r border-[#111111]/10 select-none">
       {isMobileDrawer && (
         <div className="shrink-0 px-3 pt-3 flex justify-end">
           <button
@@ -464,9 +477,9 @@ export default function IndexCurriculum({
               mobileOpenBtnRef.current?.focus();
             }}
             aria-label="Close folder list"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] hover:bg-[#F4F0E8] text-[#1B1917] transition-colors cursor-pointer shrink-0 focus-visible:outline-offset-[-2px]"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#111111] transition-colors cursor-pointer shrink-0 focus-visible:outline-offset-[-2px]"
           >
-            <Sidebar size={18} color="#1B1917" trigger="parent" />
+            <Sidebar size={18} color="#111111" trigger="parent" />
           </button>
         </div>
       )}
@@ -489,8 +502,23 @@ export default function IndexCurriculum({
           }}
           className={`${rowClass(false)} relative z-10`}
         >
-          <Home size={18} color="#B83B22" trigger="parent" />
+          <Home size={18} color="#FF5500" trigger="parent" />
           <span className="truncate min-w-0">Home</span>
+        </Link>
+
+        <Link
+          href="/profil"
+          onClick={(event) => {
+            if (!confirmLeaveEditor()) {
+              event.preventDefault();
+              return;
+            }
+            setMobileSidebarOpen(false);
+          }}
+          className={`${rowClass(false)} relative z-10`}
+        >
+          <UserRound size={18} color="#FF5500" trigger="parent" />
+          <span className="truncate min-w-0">Profil</span>
         </Link>
 
         {FOLDER_ORDER.map((folderId) => {
@@ -503,8 +531,8 @@ export default function IndexCurriculum({
               <div
                 className={`relative z-10 flex items-center border-y transition-colors ${
                   isFolderSelected
-                    ? "bg-[#FDE7D4] border-[#B83B22]/20 text-[#9A2E18]"
-                    : "border-transparent text-[#1B1917] hover:bg-[#1B1917]/[0.045]"
+                    ? "bg-[#FFF0E5] border-[#FF5500]/20 text-[#E04800]"
+                    : "border-transparent text-[#111111] hover:bg-[#111111]/[0.045]"
                 }`}
               >
                 <button
@@ -521,9 +549,9 @@ export default function IndexCurriculum({
                 >
                   <FolderChevron expanded={isOpen} />
                   {isOpen ? (
-                    <FolderOpen size={18} color="#B83B22" trigger="parent" />
+                    <FolderOpen size={18} color="#FF5500" trigger="parent" />
                   ) : (
-                    <Folder size={18} color="#B83B22" trigger="parent" />
+                    <Folder size={18} color="#FF5500" trigger="parent" />
                   )}
                   <span className="font-medium truncate min-w-0">
                     {FOLDER_LABELS[folderId]}
@@ -537,7 +565,7 @@ export default function IndexCurriculum({
                     onClick={() => void handleCreateEntry(folderId)}
                     aria-label={`Add new ${FOLDER_LABELS[folderId]} entry`}
                     title={`Add new ${FOLDER_LABELS[folderId]} entry`}
-                    className="print:hidden min-h-[34px] min-w-[34px] mr-2 rounded-[6px] inline-flex items-center justify-center text-[#57534E] hover:text-[#B83B22] hover:bg-[#1B1917]/[0.07] disabled:opacity-40 transition-colors cursor-pointer shrink-0 focus-visible:outline-offset-[-2px]"
+                    className="print:hidden min-h-[34px] min-w-[34px] mr-2 rounded-[6px] inline-flex items-center justify-center text-[#666666] hover:text-[#FF5500] hover:bg-[#111111]/[0.07] disabled:opacity-40 transition-colors cursor-pointer shrink-0 focus-visible:outline-offset-[-2px]"
                   >
                     <PlusIcon />
                   </button>
@@ -570,7 +598,7 @@ export default function IndexCurriculum({
                           return (
                             <li
                               key={item.id}
-                              className="relative py-[1px] pl-[54px]"
+                              className="relative py-[1px]"
                             >
                               <TreeBranchLine isLast={idx === works.length - 1} />
                               <button
@@ -598,7 +626,7 @@ export default function IndexCurriculum({
                           return (
                             <li
                               key={entry.id}
-                              className="relative py-[1px] pl-[54px]"
+                              className="relative py-[1px]"
                             >
                               <TreeBranchLine
                                 isLast={idx === experiences.length - 1}
@@ -613,7 +641,7 @@ export default function IndexCurriculum({
                               >
                                 <Briefcase
                                   size={17}
-                                  color="#B83B22"
+                                  color="#FF5500"
                                   trigger="parent"
                                 />
                                 <span className="truncate min-w-0">
@@ -632,7 +660,7 @@ export default function IndexCurriculum({
                           return (
                             <li
                               key={entry.id}
-                              className="relative py-[1px] pl-[54px]"
+                              className="relative py-[1px]"
                             >
                               <TreeBranchLine
                                 isLast={idx === communities.length - 1}
@@ -647,7 +675,7 @@ export default function IndexCurriculum({
                               >
                                 <Users
                                   size={17}
-                                  color="#B83B22"
+                                  color="#FF5500"
                                   trigger="parent"
                                 />
                                 <span className="truncate min-w-0">
@@ -661,7 +689,7 @@ export default function IndexCurriculum({
                       {getFolderEntriesCount(folderId) === 0 && (
                         <li className="relative py-[1px] pl-[54px]">
                           <TreeBranchLine isLast />
-                          <span className="block pl-2.5 pr-4 py-2 text-[14px] text-[#57534E]">
+                          <span className="block pl-2.5 pr-4 py-2 text-[14px] text-[#666666]">
                             Empty folder
                           </span>
                         </li>
@@ -675,54 +703,33 @@ export default function IndexCurriculum({
         })}
       </nav>
 
-      {/* Bottom Site Destination Links */}
-      <div className="shrink-0 border-t border-[#1B1917]/10 py-2 px-0 space-y-0.5">
-        <Link
-          href="/"
-          className="min-h-[44px] w-full px-4 rounded-none flex items-center gap-2.5 text-[14px] text-[#1B1917] hover:bg-[#1B1917]/[0.045] transition-colors focus-visible:outline-offset-[-2px]"
-        >
-          <Desktop size={17} color="#B83B22" trigger="parent" />
-          <span className="truncate min-w-0">Studio Desk</span>
-        </Link>
-        <Link
-          href="/profil"
-          className="min-h-[44px] w-full px-4 rounded-none flex items-center gap-2.5 text-[14px] text-[#1B1917] hover:bg-[#1B1917]/[0.045] transition-colors focus-visible:outline-offset-[-2px]"
-        >
-          <UserRound size={17} color="#B83B22" trigger="parent" />
-          <span className="truncate min-w-0">Profil</span>
-        </Link>
-        <Link
-          href="/projects"
-          className="min-h-[44px] w-full px-4 rounded-none flex items-center gap-2.5 text-[14px] text-[#1B1917] hover:bg-[#1B1917]/[0.045] transition-colors focus-visible:outline-offset-[-2px]"
-        >
-          <LayoutGrid size={17} color="#B83B22" trigger="parent" />
-          <span className="truncate min-w-0">Projects</span>
-        </Link>
-        {isDev && (
+      {/* Bottom Dev-Only Destination Link */}
+      {isDev && (
+        <div className="print:hidden shrink-0 border-t border-[#111111]/10 py-2 px-0 space-y-0.5">
           <Link
             href="/admin/editor"
-            className="print:hidden min-h-[44px] w-full px-4 rounded-none flex items-center gap-2.5 text-[14px] text-[#1B1917] hover:bg-[#1B1917]/[0.045] transition-colors focus-visible:outline-offset-[-2px]"
+            className="min-h-[44px] w-full px-4 rounded-none flex items-center gap-2.5 text-[14px] text-[#111111] hover:bg-[#111111]/[0.045] transition-colors focus-visible:outline-offset-[-2px]"
           >
-            <Pencil size={17} color="#B83B22" trigger="parent" />
+            <Pencil size={17} color="#FF5500" trigger="parent" />
             <span className="truncate min-w-0">Sticker Editor</span>
           </Link>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 
   const renderMissingState = () => (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#1B1917] leading-snug">
+      <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#111111] leading-snug">
         Entry not found
       </h1>
-      <p className="text-[15px] sm:text-[16px] text-[#57534E] leading-[1.7]">
+      <p className="text-[15px] sm:text-[16px] text-[#666666] leading-[1.7]">
         This entry could not be found in the archive.
       </p>
       <button
         type="button"
         onClick={() => navigate({ kind: "folder", folderId: "works" })}
-        className="min-h-[44px] px-4 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer"
+        className="min-h-[44px] px-4 rounded-none border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] transition-colors cursor-pointer"
       >
         Return to Works
       </button>
@@ -753,11 +760,11 @@ export default function IndexCurriculum({
       <div className="space-y-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
-            <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#1B1917] leading-snug">
+            <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#111111] leading-snug">
               {entry.role}
             </h1>
             {metaParts && (
-              <p className="text-[15px] text-[#57534E] leading-relaxed">
+              <p className="text-[15px] text-[#666666] leading-relaxed">
                 {metaParts}
               </p>
             )}
@@ -768,9 +775,9 @@ export default function IndexCurriculum({
               {linkedSticker && (
                 <Link
                   href={`/admin/editor?sticker=${encodeURIComponent(linkedSticker.id)}`}
-                  className="min-h-[40px] px-3.5 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors"
+                  className="min-h-[40px] px-3.5 rounded-none border border-[#111111]/20 hover:border-[#111111] bg-[#F5F5F5]/75 hover:bg-[#F5F5F5] text-[#111111] inline-flex items-center gap-2 text-[13px] font-medium transition-colors"
                 >
-                  <Layers size={15} color="#B83B22" trigger="parent" />
+                  <Layers size={15} color="#FF5500" trigger="parent" />
                   <span>Edit Sticker</span>
                 </Link>
               )}
@@ -780,9 +787,9 @@ export default function IndexCurriculum({
                   setEditorDirty(false);
                   setEditingTarget({ section, id: entry.id });
                 }}
-                className="min-h-[40px] px-3.5 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer"
+                className="min-h-[40px] px-3.5 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#F5F5F5]/75 hover:bg-[#F5F5F5] text-[#111111] inline-flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer"
               >
-                <Pencil size={15} color="#B83B22" trigger="parent" />
+                <Pencil size={15} color="#FF5500" trigger="parent" />
                 <span>Edit Page</span>
               </button>
               <button
@@ -793,9 +800,9 @@ export default function IndexCurriculum({
                 }
                 aria-label={`Delete ${entry.role}`}
                 title="Delete entry"
-                className="min-h-[40px] min-w-[40px] px-2.5 rounded-[8px] border border-[#1B1917]/15 hover:border-[#B83B22] hover:bg-[#FDE7D4]/60 text-[#9A2E18] inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
+                className="min-h-[40px] min-w-[40px] px-2.5 rounded-[8px] border border-[#111111]/15 hover:border-[#FF5500] hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
               >
-                <Trash size={15} color="#9A2E18" trigger="parent" />
+                <Trash size={15} color="#E04800" trigger="parent" />
               </button>
             </div>
           )}
@@ -833,7 +840,7 @@ export default function IndexCurriculum({
         ) : (
           <>
             {entry.summary && (
-              <p className="text-[15px] sm:text-[16px] text-[#1B1917] leading-[1.75]">
+              <p className="text-[15px] sm:text-[16px] text-[#111111] leading-[1.75]">
                 {entry.summary}
               </p>
             )}
@@ -842,14 +849,14 @@ export default function IndexCurriculum({
               <ArchiveBlockRenderer blocks={entryBlocks} />
             ) : (
               isDev && (
-                <div className="print:hidden rounded-[10px] border border-dashed border-[#1B1917]/25 bg-[#F4F0E8]/40 p-6 text-center space-y-2">
-                  <p className="text-sm text-[#57534E]">
+                <div className="print:hidden rounded-[10px] border border-dashed border-[#111111]/25 bg-[#F5F5F5]/40 p-6 text-center space-y-2">
+                  <p className="text-sm text-[#666666]">
                     No editorial blocks on this page yet.
                   </p>
                   <button
                     type="button"
                     onClick={() => setEditingTarget({ section, id: entry.id })}
-                    className="min-h-[38px] px-3.5 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] cursor-pointer transition-colors"
+                    className="min-h-[38px] px-3.5 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] cursor-pointer transition-colors"
                   >
                     Start Writing in Edit Page
                   </button>
@@ -858,7 +865,7 @@ export default function IndexCurriculum({
             )}
 
             {entry.bullets && entry.bullets.length > 0 && (
-              <ul className="list-none space-y-2.5 border-t border-[#1B1917]/10 pt-5 text-[15px] text-[#1B1917] leading-[1.7]">
+              <ul className="list-none space-y-2.5 border-t border-[#111111]/10 pt-5 text-[15px] text-[#111111] leading-[1.7]">
                 {entry.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
@@ -872,6 +879,16 @@ export default function IndexCurriculum({
 
   const renderReadingPane = () => {
     if (currentNode.kind === "folder") {
+      return (
+        <div className="min-h-[50vh] flex items-center">
+          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-[#A3A3A3] leading-[0.95] select-none">
+            select an entry
+          </h1>
+        </div>
+      );
+    }
+
+    if (false && currentNode.kind === "folder") {
       const folderId = currentNode.folderId;
       const folderTitle = FOLDER_LABELS[folderId];
       const count = getFolderEntriesCount(folderId);
@@ -879,7 +896,7 @@ export default function IndexCurriculum({
       return (
         <div className="space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#1B1917] leading-snug">
+            <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#111111] leading-snug">
               {folderTitle}
             </h1>
 
@@ -888,7 +905,7 @@ export default function IndexCurriculum({
                 type="button"
                 disabled={creatingSection !== null}
                 onClick={() => void handleCreateEntry(folderId)}
-                className="print:hidden min-h-[40px] px-3.5 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-40"
+                className="print:hidden min-h-[40px] px-3.5 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#F5F5F5]/75 hover:bg-[#F5F5F5] text-[#111111] inline-flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-40"
               >
                 <PlusIcon />
                 <span>
@@ -902,7 +919,7 @@ export default function IndexCurriculum({
 
           {count === 0 ? (
             <div className="space-y-5">
-              <p className="text-[15px] sm:text-[16px] text-[#57534E] leading-[1.7]">
+              <p className="text-[15px] sm:text-[16px] text-[#666666] leading-[1.7]">
                 No entries in this folder yet.
               </p>
               <Link
@@ -914,28 +931,28 @@ export default function IndexCurriculum({
                   }
                   setMobileSidebarOpen(false);
                 }}
-                className="inline-flex items-center min-h-[44px] px-4 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors"
+                className="inline-flex items-center min-h-[44px] px-4 rounded-none border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] transition-colors"
               >
                 Return to Home
               </Link>
             </div>
           ) : (
-            <ul className="divide-y divide-[#1B1917]/10 border-t border-[#1B1917]/10">
+            <ul className="divide-y divide-[#111111]/10 border-t border-[#111111]/10">
               {folderId === "works" &&
                 works.map((item) => (
                   <li key={item.id} className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => navigate({ kind: "work", id: item.id })}
-                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F4F0E8]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
+                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F5F5F5]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
                     >
                       <span className="flex items-center gap-3 min-w-0">
                         <WorkCategoryIcon category={item.category} size={18} />
-                        <span className="text-[15px] sm:text-[16px] text-[#1B1917] truncate">
+                        <span className="text-[15px] sm:text-[16px] text-[#111111] truncate">
                           {item.title}
                         </span>
                       </span>
-                      <span className="text-[15px] text-[#57534E] shrink-0">
+                      <span className="text-[15px] text-[#666666] shrink-0">
                         {item.year}
                       </span>
                     </button>
@@ -949,9 +966,9 @@ export default function IndexCurriculum({
                         }
                         aria-label={`Delete ${item.title}`}
                         title={`Delete ${item.title}`}
-                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#B83B22]/40 hover:bg-[#FDE7D4]/60 text-[#9A2E18] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
+                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#FF5500]/40 hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
                       >
-                        <Trash size={15} color="#9A2E18" trigger="parent" />
+                        <Trash size={15} color="#E04800" trigger="parent" />
                       </button>
                     )}
                   </li>
@@ -965,15 +982,15 @@ export default function IndexCurriculum({
                       onClick={() =>
                         navigate({ kind: "experience", id: entry.id })
                       }
-                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F4F0E8]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
+                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F5F5F5]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
                     >
                       <span className="flex items-center gap-3 min-w-0">
-                        <Briefcase size={18} color="#B83B22" trigger="parent" />
-                        <span className="text-[15px] sm:text-[16px] text-[#1B1917] truncate">
+                        <Briefcase size={18} color="#FF5500" trigger="parent" />
+                        <span className="text-[15px] sm:text-[16px] text-[#111111] truncate">
                           {entry.role}
                         </span>
                       </span>
-                      <span className="text-[15px] text-[#57534E] shrink-0">
+                      <span className="text-[15px] text-[#666666] shrink-0">
                         {entry.period}
                       </span>
                     </button>
@@ -991,9 +1008,9 @@ export default function IndexCurriculum({
                         }
                         aria-label={`Delete ${entry.role}`}
                         title={`Delete ${entry.role}`}
-                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#B83B22]/40 hover:bg-[#FDE7D4]/60 text-[#9A2E18] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
+                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#FF5500]/40 hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
                       >
-                        <Trash size={15} color="#9A2E18" trigger="parent" />
+                        <Trash size={15} color="#E04800" trigger="parent" />
                       </button>
                     )}
                   </li>
@@ -1007,15 +1024,15 @@ export default function IndexCurriculum({
                       onClick={() =>
                         navigate({ kind: "community", id: entry.id })
                       }
-                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F4F0E8]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
+                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F5F5F5]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
                     >
                       <span className="flex items-center gap-3 min-w-0">
-                        <Users size={18} color="#B83B22" trigger="parent" />
-                        <span className="text-[15px] sm:text-[16px] text-[#1B1917] truncate">
+                        <Users size={18} color="#FF5500" trigger="parent" />
+                        <span className="text-[15px] sm:text-[16px] text-[#111111] truncate">
                           {entry.role}
                         </span>
                       </span>
-                      <span className="text-[15px] text-[#57534E] shrink-0">
+                      <span className="text-[15px] text-[#666666] shrink-0">
                         {entry.period}
                       </span>
                     </button>
@@ -1033,9 +1050,9 @@ export default function IndexCurriculum({
                         }
                         aria-label={`Delete ${entry.role}`}
                         title={`Delete ${entry.role}`}
-                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#B83B22]/40 hover:bg-[#FDE7D4]/60 text-[#9A2E18] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
+                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#FF5500]/40 hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
                       >
-                        <Trash size={15} color="#9A2E18" trigger="parent" />
+                        <Trash size={15} color="#E04800" trigger="parent" />
                       </button>
                     )}
                   </li>
@@ -1057,10 +1074,10 @@ export default function IndexCurriculum({
         <div className="space-y-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2 min-w-0">
-              <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#1B1917] leading-snug">
+              <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#111111] leading-snug">
                 {item.title}
               </h1>
-              <p className="text-[15px] text-[#57534E] leading-relaxed">
+              <p className="text-[15px] text-[#666666] leading-relaxed">
                 {[item.category, item.role, item.year]
                   .filter(Boolean)
                   .join(" · ")}
@@ -1072,9 +1089,9 @@ export default function IndexCurriculum({
                 {linkedSticker && (
                   <Link
                     href={`/admin/editor?sticker=${encodeURIComponent(linkedSticker.id)}`}
-                    className="min-h-[40px] px-3.5 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors"
+                    className="min-h-[40px] px-3.5 rounded-none border border-[#111111]/20 hover:border-[#111111] bg-[#F5F5F5]/75 hover:bg-[#F5F5F5] text-[#111111] inline-flex items-center gap-2 text-[13px] font-medium transition-colors"
                   >
-                    <Layers size={15} color="#B83B22" trigger="parent" />
+                    <Layers size={15} color="#FF5500" trigger="parent" />
                     <span>Edit Sticker</span>
                   </Link>
                 )}
@@ -1084,9 +1101,9 @@ export default function IndexCurriculum({
                     setEditorDirty(false);
                     setEditingTarget({ section: "works", id: item.id });
                   }}
-                  className="min-h-[40px] px-3.5 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer"
+                  className="min-h-[40px] px-3.5 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#F5F5F5]/75 hover:bg-[#F5F5F5] text-[#111111] inline-flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer"
                 >
-                  <Pencil size={15} color="#B83B22" trigger="parent" />
+                  <Pencil size={15} color="#FF5500" trigger="parent" />
                   <span>Edit Page</span>
                 </button>
                 <button
@@ -1097,9 +1114,9 @@ export default function IndexCurriculum({
                   }
                   aria-label={`Delete ${item.title}`}
                   title="Delete entry"
-                  className="min-h-[40px] min-w-[40px] px-2.5 rounded-[8px] border border-[#1B1917]/15 hover:border-[#B83B22] hover:bg-[#FDE7D4]/60 text-[#9A2E18] inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
+                  className="min-h-[40px] min-w-[40px] px-2.5 rounded-[8px] border border-[#111111]/15 hover:border-[#FF5500] hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
                 >
-                  <Trash size={15} color="#9A2E18" trigger="parent" />
+                  <Trash size={15} color="#E04800" trigger="parent" />
                 </button>
               </div>
             )}
@@ -1131,7 +1148,7 @@ export default function IndexCurriculum({
           ) : (
             <>
               {item.summary && (
-                <p className="text-[15px] sm:text-[16px] text-[#1B1917] leading-[1.75]">
+                <p className="text-[15px] sm:text-[16px] text-[#111111] leading-[1.75]">
                   {item.summary}
                 </p>
               )}
@@ -1140,8 +1157,8 @@ export default function IndexCurriculum({
                 <ArchiveBlockRenderer blocks={workBlocks} />
               ) : (
                 isDev && (
-                  <div className="print:hidden rounded-[10px] border border-dashed border-[#1B1917]/25 bg-[#F4F0E8]/40 p-6 text-center space-y-2">
-                    <p className="text-sm text-[#57534E]">
+                  <div className="print:hidden rounded-[10px] border border-dashed border-[#111111]/25 bg-[#F5F5F5]/40 p-6 text-center space-y-2">
+                    <p className="text-sm text-[#666666]">
                       No editorial blocks on this page yet.
                     </p>
                     <button
@@ -1149,7 +1166,7 @@ export default function IndexCurriculum({
                       onClick={() =>
                         setEditingTarget({ section: "works", id: item.id })
                       }
-                      className="min-h-[38px] px-3.5 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-xs font-medium text-[#1B1917] cursor-pointer transition-colors"
+                      className="min-h-[38px] px-3.5 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-xs font-medium text-[#111111] cursor-pointer transition-colors"
                     >
                       Start Writing in Edit Page
                     </button>
@@ -1160,13 +1177,13 @@ export default function IndexCurriculum({
               {(item.deliverables.length > 0 ||
                 item.tools.length > 0 ||
                 Boolean(item.externalUrl)) && (
-                <div className="border-t border-[#1B1917]/10 pt-6 space-y-4">
+                <div className="border-t border-[#111111]/10 pt-6 space-y-4">
                   {item.deliverables.length > 0 && (
                     <div className="space-y-1.5">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#666666]">
                         Deliverables
                       </p>
-                      <ul className="list-none space-y-1.5 text-[14px] text-[#1B1917] leading-[1.65]">
+                      <ul className="list-none space-y-1.5 text-[14px] text-[#111111] leading-[1.65]">
                         {item.deliverables.map((deliverable) => (
                           <li key={deliverable}>{deliverable}</li>
                         ))}
@@ -1176,10 +1193,10 @@ export default function IndexCurriculum({
 
                   {item.tools.length > 0 && (
                     <div className="space-y-1.5">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#666666]">
                         Tools
                       </p>
-                      <p className="text-[14px] text-[#57534E] leading-relaxed">
+                      <p className="text-[14px] text-[#666666] leading-relaxed">
                         {item.tools.join(", ")}
                       </p>
                     </div>
@@ -1191,11 +1208,11 @@ export default function IndexCurriculum({
                         href={item.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[#1B1917] inline-flex items-center gap-2 text-[14px] font-medium transition-colors"
+                        className="min-h-[44px] px-4 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[#111111] inline-flex items-center gap-2 text-[14px] font-medium transition-colors"
                       >
                         <ExternalLink
                           size={17}
-                          color="#1B1917"
+                          color="#111111"
                           trigger="parent"
                         />
                         <span>Visit Link</span>
@@ -1231,17 +1248,22 @@ export default function IndexCurriculum({
   return (
     <>
       {/* Interactive File-App Shell */}
-      <div className="print:hidden min-h-[100dvh] md:h-[100dvh] flex bg-[#FFFDF9] text-[#1B1917] overflow-x-hidden">
+      <div className="print:hidden relative min-h-[100dvh] md:h-[100dvh] flex bg-[#F5F5F5] text-[#111111] overflow-x-hidden">
         {/* Desktop & Tablet Sidebar */}
-        <aside className="hidden md:block md:w-[228px] lg:w-[272px] shrink-0 h-full">
+        <motion.aside
+          initial={{ x: "-100%" }}
+          animate={{ x: "0%" }}
+          transition={sidebarEnterTransition}
+          className="hidden md:block relative z-20 md:w-[228px] lg:w-[272px] shrink-0 h-full will-change-transform"
+        >
           {renderSidebarContent(false)}
-        </aside>
+        </motion.aside>
 
         {/* Mobile Slide-Over Sidebar Drawer */}
         {mobileSidebarOpen && (
           <div className="fixed inset-0 z-50 flex md:hidden">
             <div
-              className="fixed inset-0 bg-[#1B1917]/25"
+              className="fixed inset-0 bg-[#111111]/25"
               aria-hidden="true"
               onClick={() => {
                 setMobileSidebarOpen(false);
@@ -1260,7 +1282,15 @@ export default function IndexCurriculum({
         )}
 
         {/* Right Reading Workspace */}
-        <main className="flex-1 min-w-0 overflow-y-auto bg-[#FFFDF9]">
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={entryKey}
+            initial={{ x: "-100%" }}
+            animate={{ x: "0%" }}
+            exit={{ x: "-100%" }}
+            transition={entrySlideTransition}
+            className="relative z-10 flex-1 min-w-0 overflow-y-auto desk-surface bg-local shadow-[1px_0_0_rgba(27,25,23,0.12)] will-change-transform"
+          >
           <div
             className={`${
               isEntryView ? "max-w-2xl" : "max-w-xl"
@@ -1272,9 +1302,9 @@ export default function IndexCurriculum({
                 type="button"
                 onClick={() => setMobileSidebarOpen(true)}
                 aria-label="Open folder list"
-                className="min-h-[44px] px-3.5 rounded-[8px] border border-[#1B1917]/15 bg-[#F4F0E8]/75 hover:bg-[#F4F0E8] text-[#1B1917] inline-flex items-center gap-2 text-[14px] font-medium transition-colors cursor-pointer"
+                className="min-h-[44px] px-3.5 rounded-[8px] border border-[#111111]/15 bg-[#F5F5F5]/75 hover:bg-[#F5F5F5] text-[#111111] inline-flex items-center gap-2 text-[14px] font-medium transition-colors cursor-pointer"
               >
-                <Sidebar size={17} color="#B83B22" trigger="parent" />
+                <Sidebar size={17} color="#FF5500" trigger="parent" />
                 <span>Folders</span>
               </button>
             </div>
@@ -1282,13 +1312,13 @@ export default function IndexCurriculum({
             {actionError && (
               <div
                 role="alert"
-                className="mb-6 rounded-[10px] border border-[#B83B22]/40 bg-[#FDE7D4] px-4 py-3 text-xs sm:text-sm text-[#9A2E18] flex items-center justify-between gap-3"
+                className="mb-6 rounded-[10px] border border-[#FF5500]/40 bg-[#FFF0E5] px-4 py-3 text-xs sm:text-sm text-[#E04800] flex items-center justify-between gap-3"
               >
                 <span>{actionError}</span>
                 <button
                   type="button"
                   onClick={() => setActionError(null)}
-                  className="text-xs font-medium underline underline-offset-2 cursor-pointer shrink-0"
+                  className="text-xs font-medium hover:text-[#111111] cursor-pointer shrink-0"
                 >
                   Dismiss
                 </button>
@@ -1297,60 +1327,61 @@ export default function IndexCurriculum({
 
             {renderReadingPane()}
           </div>
-        </main>
+          </motion.main>
+        </AnimatePresence>
       </div>
 
       {/* Print-Only ATS Document */}
-      <article className="hidden print:block max-w-4xl mx-auto bg-white text-[#1B1917] space-y-8 p-4">
-        <header className="space-y-3 border-b border-[#1B1917]/15 pb-6">
-          <h1 className="font-display text-3xl font-semibold text-[#1B1917]">
+      <article className="hidden print:block max-w-4xl mx-auto bg-white text-[#111111] space-y-8 p-4">
+        <header className="space-y-3 border-b border-[#111111]/15 pb-6">
+          <h1 className="font-display text-3xl font-semibold text-[#111111]">
             {profile.brandName}
           </h1>
-          <p className="text-[16px] text-[#1B1917]">{profile.headline}</p>
-          <p className="text-[14px] text-[#57534E]">
+          <p className="text-[16px] text-[#111111]">{profile.headline}</p>
+          <p className="text-[14px] text-[#666666]">
             {profile.location} / {profile.email} / {profile.availability}
           </p>
-          <p className="text-[15px] text-[#1B1917] leading-relaxed">
+          <p className="text-[15px] text-[#111111] leading-relaxed">
             {profile.bio}
           </p>
-          <p className="text-[14px] text-[#57534E]">
+          <p className="text-[14px] text-[#666666]">
             Capabilities: {profile.capabilities.join(", ")}
           </p>
         </header>
 
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-semibold text-[#1B1917]">
+          <h2 className="font-display text-xl font-semibold text-[#111111]">
             Works
           </h2>
           <ol className="space-y-4">
             {works.map((item) => (
               <li
                 key={item.id}
-                className="print-avoid-break pb-4 border-b border-[#1B1917]/10 last:border-b-0 space-y-1.5"
+                className="print-avoid-break pb-4 border-b border-[#111111]/10 last:border-b-0 space-y-1.5"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-[16px] font-semibold text-[#1B1917]">
+                  <h3 className="font-display text-[16px] font-semibold text-[#111111]">
                     {item.title}
                   </h3>
-                  <span className="text-[14px] text-[#57534E]">
+                  <span className="text-[14px] text-[#666666]">
                     {item.year}
                   </span>
                 </div>
                 {item.role && (
-                  <p className="text-[14px] text-[#57534E]">{item.role}</p>
+                  <p className="text-[14px] text-[#666666]">{item.role}</p>
                 )}
                 {item.summary && (
-                  <p className="text-[15px] text-[#1B1917] leading-relaxed">
+                  <p className="text-[15px] text-[#111111] leading-relaxed">
                     {item.summary}
                   </p>
                 )}
                 {item.deliverables.length > 0 && (
-                  <p className="text-[14px] text-[#57534E]">
+                  <p className="text-[14px] text-[#666666]">
                     Deliverables: {item.deliverables.join("; ")}
                   </p>
                 )}
                 {item.tools.length > 0 && (
-                  <p className="text-[14px] text-[#57534E]">
+                  <p className="text-[14px] text-[#666666]">
                     Tools: {item.tools.join(", ")}
                   </p>
                 )}
@@ -1360,28 +1391,28 @@ export default function IndexCurriculum({
         </section>
 
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-semibold text-[#1B1917]">
+          <h2 className="font-display text-xl font-semibold text-[#111111]">
             Experience
           </h2>
           <ol className="space-y-4">
             {experiences.map((entry) => (
               <li
                 key={entry.id}
-                className="print-avoid-break pb-4 border-b border-[#1B1917]/10 last:border-b-0 space-y-1.5"
+                className="print-avoid-break pb-4 border-b border-[#111111]/10 last:border-b-0 space-y-1.5"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-[16px] font-semibold text-[#1B1917]">
+                  <h3 className="font-display text-[16px] font-semibold text-[#111111]">
                     {entry.role}
                   </h3>
-                  <span className="text-[14px] text-[#57534E]">
+                  <span className="text-[14px] text-[#666666]">
                     {entry.period}
                   </span>
                 </div>
-                <p className="text-[14px] text-[#57534E]">
+                <p className="text-[14px] text-[#666666]">
                   {entry.organization}
                   {entry.location ? `, ${entry.location}` : ""}
                 </p>
-                <p className="text-[15px] text-[#1B1917] leading-relaxed">
+                <p className="text-[15px] text-[#111111] leading-relaxed">
                   {entry.summary}
                 </p>
               </li>
@@ -1390,32 +1421,32 @@ export default function IndexCurriculum({
         </section>
 
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-semibold text-[#1B1917]">
+          <h2 className="font-display text-xl font-semibold text-[#111111]">
             Community
           </h2>
           <ol className="space-y-4">
             {communities.map((entry) => (
               <li
                 key={entry.id}
-                className="print-avoid-break pb-4 border-b border-[#1B1917]/10 last:border-b-0 space-y-1.5"
+                className="print-avoid-break pb-4 border-b border-[#111111]/10 last:border-b-0 space-y-1.5"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-[16px] font-semibold text-[#1B1917]">
+                  <h3 className="font-display text-[16px] font-semibold text-[#111111]">
                     {entry.role}
                   </h3>
-                  <span className="text-[14px] text-[#57534E]">
+                  <span className="text-[14px] text-[#666666]">
                     {entry.period}
                   </span>
                 </div>
-                <p className="text-[14px] text-[#57534E]">
+                <p className="text-[14px] text-[#666666]">
                   {entry.organization}
                   {entry.location ? `, ${entry.location}` : ""}
                 </p>
-                <p className="text-[15px] text-[#1B1917] leading-relaxed">
+                <p className="text-[15px] text-[#111111] leading-relaxed">
                   {entry.summary}
                 </p>
                 {entry.bullets && entry.bullets.length > 0 && (
-                  <ul className="list-none space-y-1 text-[14px] text-[#1B1917]">
+                  <ul className="list-none space-y-1 text-[14px] text-[#111111]">
                     {entry.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}

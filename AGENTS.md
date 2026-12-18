@@ -11,4 +11,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## UI & Visual Design Rules
 
 - **NEVER use rounded containers** (no `border-radius` / `rounded-*` classes on containers, cards, panels, buttons, inputs, modals, etc.) unless explicitly stated by the user.
+- **NEVER underline text** (no `underline` / `text-decoration: underline` on any text, links, or active nav items) unless explicitly stated by the user.
 - Follow a sharp, utilitarian aesthetic inspired by the **Zed IDE** UI (0px corners, crisp borders, high-utility layout).

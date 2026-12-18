@@ -14,7 +14,7 @@ export default function DeskHeader({ onResetFocus }: DeskHeaderProps) {
         <button
           type="button"
           onClick={onResetFocus}
-          className="pointer-events-auto mt-1.5 sm:mt-2 inline-flex items-center min-h-[44px] px-1 text-[#1B1917] hover:text-[#B83B22] font-display text-base sm:text-lg font-semibold tracking-tight transition-colors shrink-0 cursor-pointer"
+          className="pointer-events-auto mt-1.5 sm:mt-2 inline-flex items-center min-h-[44px] px-1 text-[#111111] hover:text-[#FF5500] font-display text-base sm:text-lg font-semibold tracking-tight transition-colors shrink-0 cursor-pointer"
         >
           {SITE_PROFILE.brandName}
         </button>
@@ -23,6 +23,7 @@ export default function DeskHeader({ onResetFocus }: DeskHeaderProps) {
           aria-label="Primary desk navigation"
           className="pointer-events-none flex items-start gap-2 sm:gap-3"
         >
+          <BookmarkNavLink href="/" label="Desk" isActive />
           <BookmarkNavLink href="/arsip" label="Arsip" />
           <BookmarkNavLink href="/profil" label="Profil" />
         </nav>

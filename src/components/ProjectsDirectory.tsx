@@ -30,18 +30,18 @@ function SpecimenPreview({
   if (!sticker) {
     return (
       <div className="w-full h-full min-h-[210px] p-6 flex items-center justify-center desk-surface overflow-hidden">
-        <div className="w-full max-w-[260px] rounded-none border border-[#1B1917]/20 bg-[#FFFDF9] p-4 space-y-2.5 shadow-[0_2px_0_rgba(27,25,23,0.12)]">
-          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#57534E] border-b border-dashed border-[#1B1917]/20 pb-2">
+        <div className="w-full max-w-[260px] rounded-none border border-[#111111]/20 bg-[#FFFFFF] p-4 space-y-2.5 shadow-[0_2px_0_rgba(27,25,23,0.12)]">
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#666666] border-b border-dashed border-[#111111]/20 pb-2">
             <span>Piece {item.index}</span>
             <span>
               {item.category} · {item.year}
             </span>
           </div>
-          <p className="font-display text-lg font-semibold text-[#1B1917] leading-snug tracking-tight">
+          <p className="font-display text-lg font-semibold text-[#111111] leading-snug tracking-tight">
             {item.title}
           </p>
           {item.subtitle && (
-            <p className="text-xs text-[#57534E] leading-snug">
+            <p className="text-xs text-[#666666] leading-snug">
               {item.subtitle}
             </p>
           )}
@@ -147,8 +147,8 @@ export default function ProjectsDirectory({
               onClick={() => setFilterCategory(category)}
               className={`min-h-[44px] px-4 rounded-lg text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#B83B22] border-[#B83B22] text-[#FFFDF9]"
-                  : "bg-[#FFFDF9] border-[#1B1917]/20 hover:border-[#1B1917] text-[#1B1917]"
+                  ? "bg-[#FF5500] border-[#FF5500] text-[#FFFFFF]"
+                  : "bg-[#FFFFFF] border-[#111111]/20 hover:border-[#111111] text-[#111111]"
               }`}
             >
               {category} ({count})
@@ -158,14 +158,14 @@ export default function ProjectsDirectory({
       </div>
 
       {filteredWorks.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#1B1917]/30 bg-[#FFFDF9] p-10 text-center space-y-4">
-          <p className="text-sm font-medium text-[#1B1917]">
+        <div className="rounded-xl border border-dashed border-[#111111]/30 bg-[#FFFFFF] p-10 text-center space-y-4">
+          <p className="text-sm font-medium text-[#111111]">
             No pieces in the {filterCategory} category yet.
           </p>
           <button
             type="button"
             onClick={() => setFilterCategory("All")}
-            className="min-h-[44px] px-5 rounded-lg bg-[#1B1917] hover:bg-[#332F2B] text-[#FFFDF9] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            className="min-h-[44px] px-5 rounded-lg bg-[#111111] hover:bg-[#333333] text-[#FFFFFF] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
           >
             Show all pieces
           </button>
@@ -180,14 +180,14 @@ export default function ProjectsDirectory({
               <Link
                 key={item.id}
                 href={`/arsip?work=${encodeURIComponent(item.id)}`}
-                className={`group rounded-xl border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-[#B83B22] flex flex-col ${
+                className={`group rounded-xl border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-[#FF5500] flex flex-col ${
                   isLead ? "md:col-span-2 md:grid md:grid-cols-12" : ""
                 }`}
               >
                 <div
-                  className={`min-w-0 border-b border-[#1B1917]/15 ${
+                  className={`min-w-0 border-b border-[#111111]/15 ${
                     isLead
-                      ? "md:col-span-5 md:border-b-0 md:border-r md:border-[#1B1917]/15"
+                      ? "md:col-span-5 md:border-b-0 md:border-r md:border-[#111111]/15"
                       : ""
                   }`}
                 >
@@ -200,7 +200,7 @@ export default function ProjectsDirectory({
                   }`}
                 >
                   <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#57534E]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#666666]">
                       <span>
                         Piece {item.index} · {item.category} · {item.year}
                       </span>
@@ -212,26 +212,26 @@ export default function ProjectsDirectory({
                     </div>
 
                     <div>
-                      <h2 className="font-display text-2xl font-semibold text-[#1B1917] group-hover:text-[#B83B22] transition-colors tracking-tight">
+                      <h2 className="font-display text-2xl font-semibold text-[#111111] group-hover:text-[#FF5500] transition-colors tracking-tight">
                         {item.title}
                       </h2>
                       {item.subtitle && (
-                        <p className="text-sm text-[#57534E] mt-1">
+                        <p className="text-sm text-[#666666] mt-1">
                           {item.subtitle}
                         </p>
                       )}
                     </div>
 
                     {item.summary && (
-                      <p className="text-sm text-[#1B1917] leading-relaxed line-clamp-3">
+                      <p className="text-sm text-[#111111] leading-relaxed line-clamp-3">
                         {item.summary}
                       </p>
                     )}
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-[#1B1917]/10">
+                  <div className="space-y-3 pt-3 border-t border-[#111111]/10">
                     {item.role && (
-                      <p className="font-mono text-xs text-[#57534E]">
+                      <p className="font-mono text-xs text-[#666666]">
                         Role: {item.role}
                       </p>
                     )}
@@ -241,7 +241,7 @@ export default function ProjectsDirectory({
                           {item.tools.map((tool) => (
                             <span
                               key={tool}
-                              className="px-2.5 py-1 rounded-[6px] text-xs font-medium bg-[#F4F0E8] border border-[#1B1917]/15 text-[#1B1917]"
+                              className="px-2.5 py-1 rounded-[6px] text-xs font-medium bg-[#F5F5F5] border border-[#111111]/15 text-[#111111]"
                             >
                               {tool}
                             </span>
@@ -250,7 +250,7 @@ export default function ProjectsDirectory({
                       ) : (
                         <span />
                       )}
-                      <span className="text-xs font-medium text-[#B83B22] group-hover:underline underline-offset-4">
+                      <span className="text-xs font-medium text-[#FF5500]">
                         Open brief
                       </span>
                     </div>

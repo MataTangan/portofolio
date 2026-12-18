@@ -687,11 +687,11 @@ function DeskAuthoringEditorContent() {
       : "";
 
   return (
-    <div className="min-h-[100dvh] md:h-[100dvh] w-full flex flex-col md:flex-row md:overflow-hidden bg-[#FFFDF9] text-[#1B1917]">
+    <div className="min-h-[100dvh] md:h-[100dvh] w-full flex flex-col md:flex-row md:overflow-hidden bg-[#FFFFFF] text-[#111111]">
       {/* Utilitarian Sidebar (aligned with /arsip) */}
-      <aside className="w-full md:w-[300px] lg:w-[320px] shrink-0 md:h-full bg-gradient-to-b from-[#F7F3EC] via-[#F4EFE5] to-[#EFE8DA] border-b md:border-b-0 md:border-r border-[#1B1917]/10 flex flex-col z-30">
-        <div className="px-5 pt-5 pb-4 border-b border-[#1B1917]/10">
-          <h1 className="font-display text-xl font-medium tracking-tight text-[#1B1917] leading-snug">
+      <aside className="w-full md:w-[300px] lg:w-[320px] shrink-0 md:h-full bg-gradient-to-b from-[#F7F7F7] via-[#F4F4F4] to-[#EFEFEF] border-b md:border-b-0 md:border-r border-[#111111]/10 flex flex-col z-30">
+        <div className="px-5 pt-5 pb-4 border-b border-[#111111]/10">
+          <h1 className="font-display text-xl font-medium tracking-tight text-[#111111] leading-snug">
             Sticker Editor
           </h1>
         </div>
@@ -702,24 +702,24 @@ function DeskAuthoringEditorContent() {
             type="button"
             onClick={requestAddNewSticker}
             disabled={loading || deleting}
-            className="w-full min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            className="w-full min-h-[44px] px-4 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
           >
             Add New Sticker
           </button>
 
           {loading ? (
-            <div className="pt-4 border-t border-[#1B1917]/10">
-              <p className="text-[14px] text-[#57534E]">Loading stickers...</p>
+            <div className="pt-4 border-t border-[#111111]/10">
+              <p className="text-[14px] text-[#666666]">Loading stickers...</p>
             </div>
           ) : loadError ? (
-            <div className="pt-4 border-t border-[#1B1917]/10 space-y-3">
-              <p role="alert" className="text-[14px] text-[#9A2E18]">
+            <div className="pt-4 border-t border-[#111111]/10 space-y-3">
+              <p role="alert" className="text-[14px] text-[#E04800]">
                 {loadError}
               </p>
               <button
                 type="button"
                 onClick={handleRetryLoad}
-                className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer"
+                className="min-h-[44px] px-4 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] transition-colors cursor-pointer"
               >
                 Retry
               </button>
@@ -727,11 +727,11 @@ function DeskAuthoringEditorContent() {
           ) : activeDraft ? (
             <form
               onSubmit={handleSave}
-              className="pt-5 border-t border-[#1B1917]/10 space-y-4"
+              className="pt-5 border-t border-[#111111]/10 space-y-4"
             >
               {/* 2. Add SVG */}
               <div className="space-y-1.5">
-                <label className="min-h-[44px] w-full px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] inline-flex items-center justify-center transition-colors cursor-pointer">
+                <label className="min-h-[44px] w-full px-4 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] inline-flex items-center justify-center transition-colors cursor-pointer">
                   <input
                     type="file"
                     accept=".svg,image/svg+xml"
@@ -751,7 +751,7 @@ function DeskAuthoringEditorContent() {
                       : "Add SVG"}
                 </label>
                 {activeDraft.imageUrl && (
-                  <p className="text-[13px] text-[#57534E] truncate">
+                  <p className="text-[13px] text-[#666666] truncate">
                     {getFilenameFromUrl(activeDraft.imageUrl)}
                   </p>
                 )}
@@ -761,7 +761,7 @@ function DeskAuthoringEditorContent() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="sticker-title"
-                  className="block text-[13px] font-medium text-[#57534E]"
+                  className="block text-[13px] font-medium text-[#666666]"
                 >
                   Title
                 </label>
@@ -771,7 +771,7 @@ function DeskAuthoringEditorContent() {
                   placeholder="Project title"
                   value={activeDraft.title}
                   onChange={(e) => updateDraft({ title: e.target.value })}
-                  className="w-full min-h-[44px] rounded-[8px] border border-[#1B1917]/20 focus:border-[#1B1917] bg-[#FFFDF9] px-3.5 text-[14px] text-[#1B1917] placeholder:text-[#57534E]/70"
+                  className="w-full min-h-[44px] rounded-[8px] border border-[#111111]/20 focus:border-[#111111] bg-[#FFFFFF] px-3.5 text-[14px] text-[#111111] placeholder:text-[#666666]/70"
                 />
               </div>
 
@@ -780,7 +780,7 @@ function DeskAuthoringEditorContent() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="sticker-category"
-                    className="block text-[13px] font-medium text-[#57534E]"
+                    className="block text-[13px] font-medium text-[#666666]"
                   >
                     Category
                   </label>
@@ -792,7 +792,7 @@ function DeskAuthoringEditorContent() {
                         category: e.target.value as ProjectCategory,
                       })
                     }
-                    className="w-full min-h-[44px] rounded-[8px] border border-[#1B1917]/20 focus:border-[#1B1917] bg-[#FFFDF9] px-3 text-[14px] text-[#1B1917]"
+                    className="w-full min-h-[44px] rounded-[8px] border border-[#111111]/20 focus:border-[#111111] bg-[#FFFFFF] px-3 text-[14px] text-[#111111]"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -805,7 +805,7 @@ function DeskAuthoringEditorContent() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="sticker-year"
-                    className="block text-[13px] font-medium text-[#57534E]"
+                    className="block text-[13px] font-medium text-[#666666]"
                   >
                     Year
                   </label>
@@ -816,7 +816,7 @@ function DeskAuthoringEditorContent() {
                     placeholder="2026"
                     value={activeDraft.year}
                     onChange={(e) => updateDraft({ year: e.target.value })}
-                    className="w-full min-h-[44px] rounded-[8px] border border-[#1B1917]/20 focus:border-[#1B1917] bg-[#FFFDF9] px-3.5 text-[14px] text-[#1B1917] placeholder:text-[#57534E]/70 tabular-nums"
+                    className="w-full min-h-[44px] rounded-[8px] border border-[#111111]/20 focus:border-[#111111] bg-[#FFFFFF] px-3.5 text-[14px] text-[#111111] placeholder:text-[#666666]/70 tabular-nums"
                   />
                 </div>
               </div>
@@ -825,7 +825,7 @@ function DeskAuthoringEditorContent() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="sticker-linked-entry"
-                  className="block text-[13px] font-medium text-[#57534E]"
+                  className="block text-[13px] font-medium text-[#666666]"
                 >
                   Linked Entry
                 </label>
@@ -835,7 +835,7 @@ function DeskAuthoringEditorContent() {
                   onChange={(e) =>
                     updateDraft({ linkedEntry: parseLink(e.target.value) })
                   }
-                  className="w-full min-h-[44px] rounded-none border border-[#1B1917]/20 focus:border-[#1B1917] bg-[#FFFDF9] px-3 text-[14px] text-[#1B1917]"
+                  className="w-full min-h-[44px] rounded-none border border-[#111111]/20 focus:border-[#111111] bg-[#FFFFFF] px-3 text-[14px] text-[#111111]"
                 >
                   <option value="">None (Desk sticker only)</option>
                   {archiveEntries.works.length > 0 && (
@@ -878,7 +878,7 @@ function DeskAuthoringEditorContent() {
                   )}
                 </select>
                 {hasMissingLinkedEntry && (
-                  <p className="text-[12px] text-[#57534E]">
+                  <p className="text-[12px] text-[#666666]">
                     Previously linked entry was removed from archive.
                   </p>
                 )}
@@ -889,11 +889,11 @@ function DeskAuthoringEditorContent() {
                 <div className="flex items-center justify-between text-[13px]">
                   <label
                     htmlFor="sticker-size"
-                    className="font-medium text-[#57534E]"
+                    className="font-medium text-[#666666]"
                   >
                     Size
                   </label>
-                  <span className="font-medium text-[#1B1917] tabular-nums">
+                  <span className="font-medium text-[#111111] tabular-nums">
                     {activeDraft.width ?? 220}px
                   </span>
                 </div>
@@ -907,17 +907,17 @@ function DeskAuthoringEditorContent() {
                   onChange={(e) =>
                     updateDraft({ width: Number(e.target.value) })
                   }
-                  className="w-full accent-[#B83B22] cursor-pointer"
+                  className="w-full accent-[#FF5500] cursor-pointer"
                 />
               </div>
 
               {/* 6. White Outline Toggle & Thickness Slider */}
               {(isNew || activeDraft.shape === "cutout") && (
-                <div className="rounded-none border border-[#1B1917]/20 bg-[#FFFDF9] p-3 space-y-3">
+                <div className="rounded-none border border-[#111111]/20 bg-[#FFFFFF] p-3 space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor="sticker-white-outline"
-                      className="text-[13px] font-medium text-[#57534E] cursor-pointer select-none"
+                      className="text-[13px] font-medium text-[#666666] cursor-pointer select-none"
                     >
                       White Outline
                     </label>
@@ -936,13 +936,13 @@ function DeskAuthoringEditorContent() {
                       }
                       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-none border transition-colors cursor-pointer ${
                         activeDraft.whiteOutline
-                          ? "bg-[#B83B22] border-[#B83B22]"
-                          : "bg-[#EFE8DA] border-[#1B1917]/25"
+                          ? "bg-[#FF5500] border-[#FF5500]"
+                          : "bg-[#EFEFEF] border-[#111111]/25"
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`inline-block h-4 w-4 rounded-none bg-[#FFFDF9] border border-[#1B1917]/20 transition-transform ${
+                        className={`inline-block h-4 w-4 rounded-none bg-[#FFFFFF] border border-[#111111]/20 transition-transform ${
                           activeDraft.whiteOutline
                             ? "translate-x-[24px]"
                             : "translate-x-[2px]"
@@ -952,15 +952,15 @@ function DeskAuthoringEditorContent() {
                   </div>
 
                   {activeDraft.whiteOutline && (
-                    <div className="pt-3 border-t border-[#1B1917]/10 space-y-2">
+                    <div className="pt-3 border-t border-[#111111]/10 space-y-2">
                       <div className="flex items-center justify-between text-[13px]">
                         <label
                           htmlFor="sticker-outline-thickness"
-                          className="font-medium text-[#57534E]"
+                          className="font-medium text-[#666666]"
                         >
                           Outline Thickness
                         </label>
-                        <span className="font-medium text-[#1B1917] tabular-nums">
+                        <span className="font-medium text-[#111111] tabular-nums">
                           {activeDraft.whiteOutlineWidth ??
                             DEFAULT_WHITE_OUTLINE_WIDTH}
                           px
@@ -991,12 +991,12 @@ function DeskAuthoringEditorContent() {
               {/* 7. Save & Delete Actions */}
               <div className="space-y-2.5 pt-1">
                 {editorError && (
-                  <p role="alert" className="text-[13px] text-[#9A2E18]">
+                  <p role="alert" className="text-[13px] text-[#E04800]">
                     {editorError}
                   </p>
                 )}
                 {!editorError && statusMessage && (
-                  <p role="status" className="text-[13px] text-[#57534E]">
+                  <p role="status" className="text-[13px] text-[#666666]">
                     {statusMessage}
                   </p>
                 )}
@@ -1004,7 +1004,7 @@ function DeskAuthoringEditorContent() {
                 <button
                   type="submit"
                   disabled={saving || uploading || deleting || !hasUnsavedChanges}
-                  className="w-full min-h-[44px] px-4 rounded-[8px] bg-[#B83B22] hover:bg-[#9A2E18] disabled:opacity-45 disabled:cursor-not-allowed text-[#FFFDF9] text-[14px] font-medium transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-4 rounded-[8px] bg-[#FF5500] hover:bg-[#E04800] disabled:opacity-45 disabled:cursor-not-allowed text-[#FFFFFF] text-[14px] font-medium transition-colors cursor-pointer"
                 >
                   {saving ? "Saving..." : "Save"}
                 </button>
@@ -1014,7 +1014,7 @@ function DeskAuthoringEditorContent() {
                     type="button"
                     onClick={() => requestOpenLinkedEntry(activeLinkedEntry)}
                     disabled={saving || uploading || deleting}
-                    className="w-full min-h-[44px] px-4 rounded-none border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[#1B1917] text-[14px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                    className="w-full min-h-[44px] px-4 rounded-none border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[#111111] text-[14px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     Open Linked Entry
                   </button>
@@ -1024,25 +1024,25 @@ function DeskAuthoringEditorContent() {
                   type="button"
                   onClick={() => setPendingAction({ type: "delete" })}
                   disabled={saving || uploading || deleting}
-                  className="w-full min-h-[44px] px-4 rounded-[8px] border border-[#9A2E18]/30 hover:border-[#9A2E18] bg-[#FFFDF9] text-[#9A2E18] text-[14px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  className="w-full min-h-[44px] px-4 rounded-[8px] border border-[#E04800]/30 hover:border-[#E04800] bg-[#FFFFFF] text-[#E04800] text-[14px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   {isNew ? "Discard Draft" : "Delete Sticker"}
                 </button>
               </div>
             </form>
           ) : (
-            <div className="pt-4 border-t border-[#1B1917]/10 space-y-2">
+            <div className="pt-4 border-t border-[#111111]/10 space-y-2">
               {editorError && (
-                <p role="alert" className="text-[13px] text-[#9A2E18]">
+                <p role="alert" className="text-[13px] text-[#E04800]">
                   {editorError}
                 </p>
               )}
               {!editorError && statusMessage && (
-                <p role="status" className="text-[13px] text-[#57534E]">
+                <p role="status" className="text-[13px] text-[#666666]">
                   {statusMessage}
                 </p>
               )}
-              <p className="text-[14px] text-[#57534E]">
+              <p className="text-[14px] text-[#666666]">
                 No stickers yet. Select Add New Sticker to create one.
               </p>
             </div>
@@ -1050,21 +1050,21 @@ function DeskAuthoringEditorContent() {
         </div>
 
         {/* Bottom Site Destination Link (matching /arsip) */}
-        <div className="shrink-0 border-t border-[#1B1917]/10 py-2 px-0 space-y-0.5">
+        <div className="shrink-0 border-t border-[#111111]/10 py-2 px-0 space-y-0.5">
           <button
             type="button"
             onClick={requestLeaveEditor}
-            className="min-h-[44px] w-full px-5 rounded-none flex items-center gap-2.5 text-[14px] text-[#1B1917] hover:bg-[#1B1917]/[0.045] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]"
+            className="min-h-[44px] w-full px-5 rounded-none flex items-center gap-2.5 text-[14px] text-[#111111] hover:bg-[#111111]/[0.045] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]"
           >
-            <Desktop size={17} color="#B83B22" trigger="parent" />
+            <Desktop size={17} color="#FF5500" trigger="parent" />
             <span className="truncate min-w-0">Studio Desk</span>
           </button>
           <button
             type="button"
             onClick={requestOpenArsip}
-            className="min-h-[44px] w-full px-5 rounded-none flex items-center gap-2.5 text-[14px] text-[#1B1917] hover:bg-[#1B1917]/[0.045] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]"
+            className="min-h-[44px] w-full px-5 rounded-none flex items-center gap-2.5 text-[14px] text-[#111111] hover:bg-[#111111]/[0.045] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]"
           >
-            <FolderOpen size={17} color="#B83B22" trigger="parent" />
+            <FolderOpen size={17} color="#FF5500" trigger="parent" />
             <span className="truncate min-w-0">Arsip</span>
           </button>
         </div>
@@ -1080,7 +1080,7 @@ function DeskAuthoringEditorContent() {
             <button
               type="button"
               onClick={requestAddNewSticker}
-              className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] transition-colors cursor-pointer"
             >
               Add New Sticker
             </button>
@@ -1106,7 +1106,7 @@ function DeskAuthoringEditorContent() {
       {pendingAction && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-5">
           <div
-            className="fixed inset-0 bg-[#1B1917]/25"
+            className="fixed inset-0 bg-[#111111]/25"
             aria-hidden="true"
             onClick={() => {
               if (!deleting) setPendingAction(null);
@@ -1116,11 +1116,11 @@ function DeskAuthoringEditorContent() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="unsaved-confirm-title"
-            className="relative z-10 w-full max-w-sm rounded-[8px] border border-[#1B1917]/15 bg-[#FFFDF9] p-6 space-y-5"
+            className="relative z-10 w-full max-w-sm rounded-[8px] border border-[#111111]/15 bg-[#FFFFFF] p-6 space-y-5"
           >
             <h2
               id="unsaved-confirm-title"
-              className="font-display text-lg font-medium tracking-tight text-[#1B1917] leading-snug"
+              className="font-display text-lg font-medium tracking-tight text-[#111111] leading-snug"
             >
               {pendingAction.type === "delete"
                 ? isNew
@@ -1139,7 +1139,7 @@ function DeskAuthoringEditorContent() {
             </h2>
 
             {pendingAction.type === "delete" && !isNew && (
-              <p className="text-[13px] text-[#57534E]">
+              <p className="text-[13px] text-[#666666]">
                 Archive entries will remain intact.
               </p>
             )}
@@ -1149,7 +1149,7 @@ function DeskAuthoringEditorContent() {
                 type="button"
                 disabled={deleting}
                 onClick={() => setPendingAction(null)}
-                className="min-h-[44px] px-4 rounded-[8px] border border-[#1B1917]/20 hover:border-[#1B1917] bg-[#FFFDF9] text-[14px] font-medium text-[#1B1917] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                className="min-h-[44px] px-4 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 {pendingAction.type === "delete" ? "Cancel" : "Keep Editing"}
               </button>
@@ -1157,7 +1157,7 @@ function DeskAuthoringEditorContent() {
                 type="button"
                 disabled={deleting}
                 onClick={handleConfirmAction}
-                className="min-h-[44px] px-4 rounded-[8px] bg-[#B83B22] hover:bg-[#9A2E18] text-[#FFFDF9] text-[14px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                className="min-h-[44px] px-4 rounded-[8px] bg-[#FF5500] hover:bg-[#E04800] text-[#FFFFFF] text-[14px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 {pendingAction.type === "delete"
                   ? deleting
@@ -1182,7 +1182,7 @@ function DeskAuthoringEditorContent() {
 
 export default function DeskAuthoringEditorPage() {
   return (
-    <Suspense fallback={<div className="min-h-[100dvh] bg-[#FFFDF9]" />}>
+    <Suspense fallback={<div className="min-h-[100dvh] bg-[#FFFFFF]" />}>
       <DeskAuthoringEditorContent />
     </Suspense>
   );

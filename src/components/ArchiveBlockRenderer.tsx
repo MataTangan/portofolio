@@ -43,7 +43,7 @@ function renderInlineText(text: string): ReactNode[] {
 
     if (token.startsWith("**") && token.endsWith("**")) {
       nodes.push(
-        <strong key={key} className="font-semibold text-[#1B1917]">
+        <strong key={key} className="font-semibold text-[#111111]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -67,7 +67,7 @@ function renderInlineText(text: string): ReactNode[] {
               href={href}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
-              className="text-[#B83B22] underline underline-offset-4 hover:text-[#9A2E18] transition-colors"
+              className="text-[#FF5500] hover:text-[#E04800] transition-colors"
             >
               {label}
             </a>
@@ -103,7 +103,7 @@ function ImageSlotFigure({
     <figure className="space-y-2 min-w-0">
       {hasUrl ? (
         <div
-          className={`w-full ${aspectClass} rounded-[10px] border border-[#1B1917]/10 bg-[#F4F0E8]/60 overflow-hidden`}
+          className={`w-full ${aspectClass} rounded-[10px] border border-[#111111]/10 bg-[#F5F5F5]/60 overflow-hidden`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -114,16 +114,16 @@ function ImageSlotFigure({
         </div>
       ) : (
         <div
-          className={`w-full ${aspectClass} rounded-[10px] border border-dashed border-[#1B1917]/20 bg-[#F4F0E8]/40 flex items-center justify-center p-4 text-center`}
+          className={`w-full ${aspectClass} rounded-[10px] border border-dashed border-[#111111]/20 bg-[#F5F5F5]/40 flex items-center justify-center p-4 text-center`}
         >
-          <span className="text-[13px] text-[#57534E]">
+          <span className="text-[13px] text-[#666666]">
             Image slot — add an image in Edit mode
           </span>
         </div>
       )}
 
       {slot.caption && (
-        <figcaption className="text-[13px] text-[#57534E] leading-relaxed">
+        <figcaption className="text-[13px] text-[#666666] leading-relaxed">
           {slot.caption}
         </figcaption>
       )}
@@ -143,7 +143,7 @@ export default function ArchiveBlockRenderer({
               return (
                 <h3
                   key={block.id}
-                  className="font-display text-lg font-medium tracking-tight text-[#1B1917] pt-2"
+                  className="font-display text-lg font-medium tracking-tight text-[#111111] pt-2"
                 >
                   {block.text}
                 </h3>
@@ -152,7 +152,7 @@ export default function ArchiveBlockRenderer({
             return (
               <h2
                 key={block.id}
-                className="font-display text-xl sm:text-2xl font-medium tracking-tight text-[#1B1917] pt-3"
+                className="font-display text-xl sm:text-2xl font-medium tracking-tight text-[#111111] pt-3"
               >
                 {block.text}
               </h2>
@@ -162,7 +162,7 @@ export default function ArchiveBlockRenderer({
             return (
               <p
                 key={block.id}
-                className="text-[15px] sm:text-[16px] text-[#1B1917] leading-[1.75] whitespace-pre-line"
+                className="text-[15px] sm:text-[16px] text-[#111111] leading-[1.75] whitespace-pre-line"
               >
                 {renderInlineText(block.text)}
               </p>
@@ -172,7 +172,7 @@ export default function ArchiveBlockRenderer({
             return (
               <ul
                 key={block.id}
-                className="space-y-2 text-[15px] text-[#1B1917] leading-[1.7]"
+                className="space-y-2 text-[15px] text-[#111111] leading-[1.7]"
               >
                 {block.items
                   .filter((item) => item.trim().length > 0)
@@ -182,7 +182,7 @@ export default function ArchiveBlockRenderer({
                       className="flex items-start gap-2.5"
                     >
                       <span
-                        className="w-1.5 h-1.5 rounded-full bg-[#B83B22] mt-2.5 shrink-0"
+                        className="w-1.5 h-1.5 rounded-full bg-[#FF5500] mt-2.5 shrink-0"
                         aria-hidden="true"
                       />
                       <span className="min-w-0">{renderInlineText(item)}</span>
@@ -195,13 +195,13 @@ export default function ArchiveBlockRenderer({
             return (
               <blockquote
                 key={block.id}
-                className="border-l-2 border-[#B83B22] pl-4 py-1.5 bg-[#F4F0E8]/50 rounded-r-[8px] space-y-1.5"
+                className="border-l-2 border-[#FF5500] pl-4 py-1.5 bg-[#F5F5F5]/50 rounded-r-[8px] space-y-1.5"
               >
-                <p className="text-[15px] sm:text-[16px] italic text-[#1B1917] leading-[1.7] whitespace-pre-line">
+                <p className="text-[15px] sm:text-[16px] italic text-[#111111] leading-[1.7] whitespace-pre-line">
                   {renderInlineText(block.text)}
                 </p>
                 {block.attribution && (
-                  <footer className="text-[13px] text-[#57534E]">
+                  <footer className="text-[13px] text-[#666666]">
                     — {block.attribution}
                   </footer>
                 )}
@@ -216,14 +216,14 @@ export default function ArchiveBlockRenderer({
               <figure key={block.id} className="space-y-2">
                 {!hasUrl ? (
                   <div
-                    className={`w-full ${aspectClass || "min-h-[180px]"} rounded-[10px] border border-dashed border-[#1B1917]/20 bg-[#F4F0E8]/40 flex items-center justify-center p-6 text-center`}
+                    className={`w-full ${aspectClass || "min-h-[180px]"} rounded-[10px] border border-dashed border-[#111111]/20 bg-[#F5F5F5]/40 flex items-center justify-center p-6 text-center`}
                   >
-                    <span className="text-[13px] text-[#57534E]">
+                    <span className="text-[13px] text-[#666666]">
                       Image slot — add an image in Edit mode
                     </span>
                   </div>
                 ) : block.aspect === "natural" ? (
-                  <div className="w-full rounded-[10px] border border-[#1B1917]/10 bg-[#F4F0E8]/60 overflow-hidden flex items-center justify-center">
+                  <div className="w-full rounded-[10px] border border-[#111111]/10 bg-[#F5F5F5]/60 overflow-hidden flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={block.url}
@@ -233,7 +233,7 @@ export default function ArchiveBlockRenderer({
                   </div>
                 ) : (
                   <div
-                    className={`w-full ${aspectClass} rounded-[10px] border border-[#1B1917]/10 bg-[#F4F0E8]/60 overflow-hidden`}
+                    className={`w-full ${aspectClass} rounded-[10px] border border-[#111111]/10 bg-[#F5F5F5]/60 overflow-hidden`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -245,7 +245,7 @@ export default function ArchiveBlockRenderer({
                 )}
 
                 {block.caption && (
-                  <figcaption className="text-[13px] text-[#57534E] leading-relaxed">
+                  <figcaption className="text-[13px] text-[#666666] leading-relaxed">
                     {block.caption}
                   </figcaption>
                 )}
@@ -276,7 +276,7 @@ export default function ArchiveBlockRenderer({
             return (
               <hr
                 key={block.id}
-                className="border-0 border-t border-[#1B1917]/12 my-2"
+                className="border-0 border-t border-[#111111]/12 my-2"
               />
             );
         }

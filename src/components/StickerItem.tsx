@@ -53,7 +53,7 @@ export function StickerGraphic({
   const filterId = `diecut-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const activeRing = isActive
-    ? "ring-2 ring-[#B83B22] ring-offset-2 ring-offset-[#F4F0E8]"
+    ? "ring-2 ring-[#FF5500] ring-offset-2 ring-offset-[#F5F5F5]"
     : "";
 
   if (sticker.shape === "cutout") {
@@ -88,7 +88,7 @@ export function StickerGraphic({
         <div
           className={`relative inline-block ${
             isActive
-              ? "outline-2 outline-dashed outline-[#B83B22]/80 outline-offset-4 rounded-[8px]"
+              ? "outline-2 outline-dashed outline-[#FF5500]/80 outline-offset-4 rounded-[8px]"
               : ""
           }`}
           style={{
@@ -125,7 +125,7 @@ export function StickerGraphic({
                     <feFuncA type="linear" slope="18" intercept="-2.2" />
                   </feComponentTransfer>
                   <feFlood
-                    floodColor={useWhiteOutline ? "#FFFFFF" : "#FFFDF9"}
+                    floodColor={useWhiteOutline ? "#FFFFFF" : "#FFFFFF"}
                     floodOpacity="1"
                     result="rimColor"
                   />
@@ -141,7 +141,7 @@ export function StickerGraphic({
                     radius="1"
                     result="outerEdgeMask"
                   />
-                  <feFlood floodColor="#1B1917" floodOpacity="0.22" result="edgeColor" />
+                  <feFlood floodColor="#111111" floodOpacity="0.22" result="edgeColor" />
                   <feComposite
                     in="edgeColor"
                     in2="outerEdgeMask"
@@ -172,16 +172,16 @@ export function StickerGraphic({
 
     return (
       <div
-        className={`rounded-[8px] border border-dashed border-[#1B1917]/30 bg-[#FFFDF9] px-4 py-5 text-center ${activeRing}`}
+        className={`rounded-[8px] border border-dashed border-[#111111]/30 bg-[#FFFFFF] px-4 py-5 text-center ${activeRing}`}
         style={{ width: displayWidth }}
       >
-        <p className="font-mono text-[10px] uppercase tracking-wider text-[#57534E]">
+        <p className="font-mono text-[10px] uppercase tracking-wider text-[#666666]">
           {sticker.category} · {sticker.year}
         </p>
-        <h3 className="font-display text-base font-semibold text-[#1B1917] mt-1">
+        <h3 className="font-display text-base font-semibold text-[#111111] mt-1">
           {sticker.title || "Untitled Sticker"}
         </h3>
-        <p className="text-[11px] text-[#57534E] mt-1">
+        <p className="text-[11px] text-[#666666] mt-1">
           No SVG attached
         </p>
       </div>
@@ -191,7 +191,7 @@ export function StickerGraphic({
   if (sticker.shape === "ticket") {
     return (
       <div
-        className={`bg-[#FFFDF9] p-[5px] rounded-[12px] border border-[#1B1917]/20 ${activeRing}`}
+        className={`bg-[#FFFFFF] p-[5px] rounded-[12px] border border-[#111111]/20 ${activeRing}`}
         style={{ width: sticker.width ?? 238 }}
       >
         <div
@@ -240,7 +240,7 @@ export function StickerGraphic({
 
     return (
       <div
-        className={`bg-[#FFFDF9] p-2.5 pb-3.5 rounded-[10px] border-[1.5px] border-[#1B1917] ${activeRing}`}
+        className={`bg-[#FFFFFF] p-2.5 pb-3.5 rounded-[10px] border-[1.5px] border-[#111111] ${activeRing}`}
         style={{
           width: sticker.width ?? 228,
           backgroundColor: tone.bg,
@@ -252,7 +252,7 @@ export function StickerGraphic({
           style={{
             borderColor: tone.divider,
             backgroundColor:
-              sticker.tone === "charcoal" ? "#2A2724" : "#EDE5D4",
+              sticker.tone === "charcoal" ? "#262626" : "#EAEAEA",
           }}
         >
           {showImage ? (
@@ -277,7 +277,7 @@ export function StickerGraphic({
                   className="w-3 h-3 rounded-full border"
                   style={{
                     borderColor: tone.fg,
-                    backgroundColor: "#B83B22",
+                    backgroundColor: "#FF5500",
                   }}
                 />
               </div>
@@ -341,7 +341,7 @@ export function StickerGraphic({
           shapeHitbox ? "svg-shape-hitbox" : ""
         } ${
           !shapeHitbox && isActive
-            ? "rounded-[8px] ring-2 ring-[#B83B22] ring-offset-4 ring-offset-[#F4F0E8]"
+            ? "rounded-[8px] ring-2 ring-[#FF5500] ring-offset-4 ring-offset-[#F5F5F5]"
             : ""
         }`.trim()}
         style={{
@@ -431,7 +431,7 @@ export function StickerGraphic({
         shapeHitbox ? "svg-shape-hitbox" : ""
       } ${
         !shapeHitbox && isActive
-          ? "rounded-[8px] ring-2 ring-[#B83B22] ring-offset-4 ring-offset-[#F4F0E8]"
+          ? "rounded-[8px] ring-2 ring-[#FF5500] ring-offset-4 ring-offset-[#F5F5F5]"
           : ""
       }`.trim()}
       style={{
@@ -1120,7 +1120,7 @@ export default function StickerItem({
       data-sticker-item="true"
       aria-label={`${sticker.title}, ${sticker.category} (${sticker.year}). Drag to move or press Enter to ${actionLabel}.`}
       aria-describedby={hasTooltip && isClient ? tooltipId : undefined}
-      className={`absolute select-none touch-none rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#B83B22] ${
+      className={`absolute select-none touch-none rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#FF5500] ${
         isHeld ? "cursor-grabbing" : "cursor-grab active:cursor-grabbing"
       } ${usesShapeHitbox ? "pointer-events-none" : ""}`.trim()}
       style={{
@@ -1181,7 +1181,7 @@ export default function StickerItem({
                     {tooltipTitle}
                   </span>
                   {tooltipCategory && (
-                    <span className="text-[13px] sm:text-[14px] tracking-[0.01em] leading-none text-[#1B1917]">
+                    <span className="text-[13px] sm:text-[14px] tracking-[0.01em] leading-none text-[#111111]">
                       {tooltipCategory}
                     </span>
                   )}
@@ -1202,10 +1202,10 @@ export default function StickerItem({
               ? hoverRotate
               : sticker.rotation,
           filter: isHeld
-            ? "drop-shadow(0 24px 32px rgba(27, 25, 23, 0.24)) drop-shadow(0 6px 10px rgba(27, 25, 23, 0.12))"
+            ? "drop-shadow(0 24px 32px rgba(17, 17, 17, 0.24)) drop-shadow(0 6px 10px rgba(17, 17, 17, 0.12))"
             : isHighlighted
               ? "drop-shadow(0 14px 24px rgba(184, 59, 34, 0.28))"
-              : "drop-shadow(0 2px 0 rgba(27, 25, 23, 0.12)) drop-shadow(0 7px 14px rgba(27, 25, 23, 0.08))",
+              : "drop-shadow(0 2px 0 rgba(17, 17, 17, 0.12)) drop-shadow(0 7px 14px rgba(17, 17, 17, 0.08))",
         }}
         transition={
           isHeld

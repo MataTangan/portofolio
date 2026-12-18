@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-katagami-sans), system-ui, sans-serif;
-  --font-sans: var(--font-katagami-text), system-ui, sans-serif;
-  --font-round: var(--font-katagami-round), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-allo), system-ui, sans-serif;
+  --font-sans: var(--font-allo), system-ui, sans-serif;
+  --font-round: var(--font-allo-friendly), system-ui, sans-serif;
+  --font-mono: var(--font-allo), ui-monospace, monospace;
 }
 
 :root {
@@ -30,8 +30,8 @@ html {
 
 /* Tactile drafting-mat dot grid surface marking the interactive sticker boundary */
 .desk-surface {
-  background-color: #F4F0E8;
-  background-image: radial-gradient(circle, #CBC2B3 1.2px, transparent 1.2px);
+  background-color: #F5F5F5;
+  background-image: radial-gradient(circle, #D4D4D4 1.2px, transparent 1.2px);
   background-size: 26px 26px;
 }
 
@@ -63,7 +63,7 @@ html {
 
 /* High-contrast keyboard focus indicator across all interactive controls */
 :focus-visible {
-  outline: 2px solid #B83B22;
+  outline: 2px solid #FF5500;
   outline-offset: 3px;
 }
 
@@ -79,8 +79,8 @@ html {
 
 .desk-zoom-slider::-webkit-slider-runnable-track {
   height: 2px;
-  background: rgba(27, 25, 23, 0.34);
-  box-shadow: 0 0 0 1px rgba(244, 240, 232, 0.7);
+  background: rgba(17, 17, 17, 0.34);
+  box-shadow: 0 0 0 1px rgba(245, 245, 245, 0.7);
   border-radius: 0;
   border: none;
 }
@@ -92,22 +92,22 @@ html {
   height: 20px;
   margin-top: -9px;
   border-radius: 0;
-  background: #1B1917;
-  border: 1.5px solid #FFFDF9;
-  box-shadow: 0 1px 3px rgba(27, 25, 23, 0.28);
+  background: #111111;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.28);
   cursor: pointer;
   transition: background-color 140ms ease;
 }
 
 .desk-zoom-slider:hover::-webkit-slider-thumb,
 .desk-zoom-slider:active::-webkit-slider-thumb {
-  background: #B83B22;
+  background: #FF5500;
 }
 
 .desk-zoom-slider::-moz-range-track {
   height: 2px;
-  background: rgba(27, 25, 23, 0.34);
-  box-shadow: 0 0 0 1px rgba(244, 240, 232, 0.7);
+  background: rgba(17, 17, 17, 0.34);
+  box-shadow: 0 0 0 1px rgba(245, 245, 245, 0.7);
   border-radius: 0;
   border: none;
 }
@@ -116,69 +116,69 @@ html {
   width: 10px;
   height: 20px;
   border-radius: 0;
-  background: #1B1917;
-  border: 1.5px solid #FFFDF9;
-  box-shadow: 0 1px 3px rgba(27, 25, 23, 0.28);
+  background: #111111;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.28);
   cursor: pointer;
   transition: background-color 140ms ease;
 }
 
 .desk-zoom-slider:hover::-moz-range-thumb,
 .desk-zoom-slider:active::-moz-range-thumb {
-  background: #B83B22;
+  background: #FF5500;
 }
 
 .desk-zoom-slider:focus-visible {
-  outline: 2px solid #B83B22;
+  outline: 2px solid #FF5500;
   outline-offset: 3px;
 }
 
 /* Floating Katagami Round tooltip: thick rounded die-cut stroke + silhouette drop shadow, no container shape */
 .katagami-tooltip-shadow {
-  filter: drop-shadow(0 0 0.75px rgba(27, 25, 23, 0.34))
-    drop-shadow(0 3px 0 rgba(27, 25, 23, 0.22))
-    drop-shadow(0 7px 14px rgba(27, 25, 23, 0.22));
+  filter: drop-shadow(0 0 0.75px rgba(17, 17, 17, 0.34))
+    drop-shadow(0 3px 0 rgba(17, 17, 17, 0.22))
+    drop-shadow(0 7px 14px rgba(17, 17, 17, 0.22));
 }
 
 .katagami-tooltip-stroke {
-  color: #FFFDF9;
+  color: #FFFFFF;
   text-shadow:
-    3.8px 0 0 #FFFDF9,
-    3.67px 0.98px 0 #FFFDF9,
-    3.29px 1.9px 0 #FFFDF9,
-    2.69px 2.69px 0 #FFFDF9,
-    1.9px 3.29px 0 #FFFDF9,
-    0.98px 3.67px 0 #FFFDF9,
-    0 3.8px 0 #FFFDF9,
-    -0.98px 3.67px 0 #FFFDF9,
-    -1.9px 3.29px 0 #FFFDF9,
-    -2.69px 2.69px 0 #FFFDF9,
-    -3.29px 1.9px 0 #FFFDF9,
-    -3.67px 0.98px 0 #FFFDF9,
-    -3.8px 0 0 #FFFDF9,
-    -3.67px -0.98px 0 #FFFDF9,
-    -3.29px -1.9px 0 #FFFDF9,
-    -2.69px -2.69px 0 #FFFDF9,
-    -1.9px -3.29px 0 #FFFDF9,
-    -0.98px -3.67px 0 #FFFDF9,
-    0 -3.8px 0 #FFFDF9,
-    0.98px -3.67px 0 #FFFDF9,
-    1.9px -3.29px 0 #FFFDF9,
-    2.69px -2.69px 0 #FFFDF9,
-    3.29px -1.9px 0 #FFFDF9,
-    3.67px -0.98px 0 #FFFDF9,
-    2px 0 0 #FFFDF9,
-    1.73px 1px 0 #FFFDF9,
-    1px 1.73px 0 #FFFDF9,
-    0 2px 0 #FFFDF9,
-    -1px 1.73px 0 #FFFDF9,
-    -1.73px 1px 0 #FFFDF9,
-    -2px 0 0 #FFFDF9,
-    -1.73px -1px 0 #FFFDF9,
-    -1px -1.73px 0 #FFFDF9,
-    0 -2px 0 #FFFDF9,
-    1px -1.73px 0 #FFFDF9,
-    1.73px -1px 0 #FFFDF9;
+    3.8px 0 0 #FFFFFF,
+    3.67px 0.98px 0 #FFFFFF,
+    3.29px 1.9px 0 #FFFFFF,
+    2.69px 2.69px 0 #FFFFFF,
+    1.9px 3.29px 0 #FFFFFF,
+    0.98px 3.67px 0 #FFFFFF,
+    0 3.8px 0 #FFFFFF,
+    -0.98px 3.67px 0 #FFFFFF,
+    -1.9px 3.29px 0 #FFFFFF,
+    -2.69px 2.69px 0 #FFFFFF,
+    -3.29px 1.9px 0 #FFFFFF,
+    -3.67px 0.98px 0 #FFFFFF,
+    -3.8px 0 0 #FFFFFF,
+    -3.67px -0.98px 0 #FFFFFF,
+    -3.29px -1.9px 0 #FFFFFF,
+    -2.69px -2.69px 0 #FFFFFF,
+    -1.9px -3.29px 0 #FFFFFF,
+    -0.98px -3.67px 0 #FFFFFF,
+    0 -3.8px 0 #FFFFFF,
+    0.98px -3.67px 0 #FFFFFF,
+    1.9px -3.29px 0 #FFFFFF,
+    2.69px -2.69px 0 #FFFFFF,
+    3.29px -1.9px 0 #FFFFFF,
+    3.67px -0.98px 0 #FFFFFF,
+    2px 0 0 #FFFFFF,
+    1.73px 1px 0 #FFFFFF,
+    1px 1.73px 0 #FFFFFF,
+    0 2px 0 #FFFFFF,
+    -1px 1.73px 0 #FFFFFF,
+    -1.73px 1px 0 #FFFFFF,
+    -2px 0 0 #FFFFFF,
+    -1.73px -1px 0 #FFFFFF,
+    -1px -1.73px 0 #FFFFFF,
+    0 -2px 0 #FFFFFF,
+    1px -1.73px 0 #FFFFFF,
+    1.73px -1px 0 #FFFFFF;
 }
 
 @media (prefers-reduced-motion: reduce) {

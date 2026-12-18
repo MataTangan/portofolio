@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ProfilPage() {
   return (
-    <div className="min-h-[100dvh] bg-[#F4F0E8] text-[#1B1917]">
+    <div className="min-h-[100dvh] desk-surface text-[#111111]">
       <SiteSubHeader activeRoute="profil" />
 
       <main>

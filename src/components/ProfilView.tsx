@@ -1,4 +1,5 @@
 import type { ContactPlatform, SiteProfile } from "@/data/portfolio";
+import ProfileSticker from "./ProfileSticker";
 
 interface ProfilViewProps {
   profile: SiteProfile;
@@ -124,15 +125,10 @@ export default function ProfilView({ profile }: ProfilViewProps) {
         <h1 className="sr-only">Profil {profile.fullName}</h1>
 
         <div className="flex flex-col md:flex-row items-start md:items-center gap-8 sm:gap-12">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={profile.photoUrl}
-            alt={profile.photoAlt}
-            className="w-full max-w-[260px] sm:max-w-[280px] md:w-[290px] aspect-[4/5] object-cover object-top block shrink-0"
-          />
+          <ProfileSticker imageUrl={profile.photoUrl} alt={profile.photoAlt} />
 
           <div className="flex-1 min-w-0 space-y-6">
-            <p className="text-[15px] sm:text-[17px] leading-[1.75] text-[#1B1917] max-w-xl">
+            <p className="text-[15px] sm:text-[17px] leading-[1.75] text-[#111111] max-w-xl">
               {profile.bio}
             </p>
 
@@ -154,7 +150,7 @@ export default function ProfilView({ profile }: ProfilViewProps) {
                     rel={contact.external ? "noopener noreferrer" : undefined}
                     aria-label={`${contact.platform}: ${contact.accountLabel}`}
                     aria-describedby={`contact-tooltip-${contact.id}`}
-                    className="group relative inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] text-[#1B1917] hover:text-[#B83B22] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                    className="group relative inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] text-[#111111] hover:text-[#FF5500] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                   >
                     <PlatformIcon platform={contact.id} />
 
@@ -170,7 +166,7 @@ export default function ProfilView({ profile }: ProfilViewProps) {
                         >
                           {contact.accountLabel}
                         </span>
-                        <span className="absolute inset-0 text-[#1B1917]">
+                        <span className="absolute inset-0 text-[#111111]">
                           {contact.accountLabel}
                         </span>
                       </span>

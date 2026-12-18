@@ -15,19 +15,19 @@ export default async function ProjectsPage() {
   const [works, stickers] = await Promise.all([readWorks(), readStickers()]);
 
   return (
-    <div className="min-h-[100dvh] bg-[#F4F0E8] text-[#1B1917]">
+    <div className="min-h-[100dvh] bg-[#F5F5F5] text-[#111111]">
       <SiteSubHeader />
 
       <main className="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-10">
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#1B1917]/15">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#111111]/15">
           <div className="space-y-2.5 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#57534E]">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#666666]">
               {SITE_PROFILE.deskLabel} · Selected Works
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#1B1917] leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#111111] leading-[1.12]">
               Project Archive
             </h1>
-            <p className="text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-[#666666] leading-relaxed">
               All {works.length} selected works in the portfolio archive. Select
               any card to read its full project brief, deliverables, and tools.
             </p>
@@ -36,7 +36,7 @@ export default async function ProjectsPage() {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href="/arsip"
-              className="inline-flex items-center min-h-[44px] px-4 rounded-lg border border-[#1B1917]/25 hover:border-[#1B1917] bg-[#FFFDF9] text-xs sm:text-sm font-medium text-[#1B1917] transition-colors"
+              className="inline-flex items-center min-h-[44px] px-4 rounded-lg border border-[#111111]/25 hover:border-[#111111] bg-[#FFFFFF] text-xs sm:text-sm font-medium text-[#111111] transition-colors"
             >
               Open Arsip &amp; Experience
             </Link>

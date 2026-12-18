@@ -1,58 +1,28 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const katagamiSans = localFont({
+const allo = localFont({
   src: [
     {
-      path: "./fonts/KatagamiSans.ttf",
-      weight: "100 900",
-      style: "normal",
-    },
-    {
-      path: "./fonts/KatagamiSans-Italic.ttf",
-      weight: "100 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-katagami-sans",
-  display: "swap",
-});
-
-const katagamiText = localFont({
-  src: [
-    {
-      path: "./fonts/KatagamiText.ttf",
-      weight: "100 900",
-      style: "normal",
-    },
-    {
-      path: "./fonts/KatagamiText-Italic.ttf",
-      weight: "100 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-katagami-text",
-  display: "swap",
-});
-
-const katagamiRound = localFont({
-  src: [
-    {
-      path: "./fonts/KatagamiRound.ttf",
+      path: "./fonts/AlloVariable.woff2",
       weight: "100 900",
       style: "normal",
     },
   ],
-  variable: "--font-katagami-round",
+  variable: "--font-allo",
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
+const alloFriendly = localFont({
+  src: [
+    {
+      path: "./fonts/AlloVariableFriendly.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-allo-friendly",
   display: "swap",
 });
 
@@ -68,11 +38,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${katagamiSans.variable} ${katagamiText.variable} ${katagamiRound.variable} ${ibmPlexMono.variable}`}
+      className={`${allo.variable} ${alloFriendly.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#F4F0E8] text-[#1B1917] font-sans antialiased min-h-[100dvh] selection:bg-[#B83B22] selection:text-[#FFFDF9]"
+        className="bg-[#F5F5F5] text-[#111111] font-sans antialiased min-h-[100dvh] selection:bg-[#FF5500] selection:text-[#FFFFFF]"
       >
         {children}
       </body>

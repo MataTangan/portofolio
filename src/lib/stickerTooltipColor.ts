@@ -10,8 +10,8 @@ export interface StickerTooltipColor {
 const SAMPLE_CANVAS_SIZE = 64;
 
 const ACHROMATIC_SHINY_COLOR: StickerTooltipColor = {
-  solid: "#57534E",
-  gradient: "linear-gradient(180deg, #8A8279 0%, #57534E 54%, #3D3935 100%)",
+  solid: "#666666",
+  gradient: "linear-gradient(180deg, #888888 0%, #666666 54%, #404040 100%)",
 };
 
 const tooltipColorCache = new Map<string, StickerTooltipColor>();

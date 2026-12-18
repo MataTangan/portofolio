@@ -681,7 +681,7 @@ export default function StudioDesk({
           onPointerMove={handleCanvasPointerMove}
           onPointerUp={(e) => finishCanvasPan(e, true)}
           onPointerCancel={(e) => finishCanvasPan(e, false)}
-          className={`hidden md:block relative w-full h-[100dvh] overflow-hidden bg-[#EBE4D6] select-none touch-none ${
+          className={`hidden md:block relative w-full h-[100dvh] overflow-hidden bg-[#E8E8E8] select-none touch-none ${
             canPan
               ? isPanning
                 ? "cursor-grabbing"
@@ -692,7 +692,7 @@ export default function StudioDesk({
           {/* Large Pannable World Canvas (centered at 0,0 offset) */}
           <motion.div
             ref={canvasRef}
-            className="absolute desk-surface will-change-transform shadow-[0_0_0_1px_rgba(27,25,23,0.14),0_28px_72px_rgba(27,25,23,0.12)]"
+            className="absolute desk-surface shadow-[0_0_0_1px_rgba(27,25,23,0.14),0_28px_72px_rgba(27,25,23,0.12)]"
             style={{
               transform: canvasTransform,
               transformOrigin: "50% 50%",
@@ -704,14 +704,14 @@ export default function StudioDesk({
           >
             {/* Centered Printed Editorial Statement anchored in world space */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none px-12 z-[1]">
-              <div className="max-w-xl text-center">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#57534E] mb-3">
-                  {SITE_PROFILE.deskLabel} · Portfolio Template
+              <div className="max-w-3xl text-center">
+                <p className="font-mono text-base lg:text-lg font-black tracking-[0.08em] text-[#111111] mb-3">
+                  Hi, I&apos;m Afza
                 </p>
-                <h1 className="font-display text-4xl lg:text-5xl font-normal tracking-tight text-[#1B1917] leading-[1.12]">
+                <h1 className="font-display text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111111] leading-[1.12] whitespace-pre-line">
                   {SITE_PROFILE.headline}
                 </h1>
-                <p className="text-sm lg:text-[15px] text-[#57534E] mt-4 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm lg:text-[15px] text-[#666666] mt-4 max-w-md mx-auto leading-relaxed">
                   {SITE_PROFILE.subline}
                 </p>
               </div>
@@ -753,7 +753,7 @@ export default function StudioDesk({
           </motion.div>
         </div>
 
-        {/* Bottom Camera Zoom Slider (containerless, decoupled from pannable viewport) */}
+        {/* Bottom Camera Zoom Slider (containerless, decoupled from pannable viewport)
         <div className="hidden md:flex fixed bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-none items-center">
           <div
             role="group"
@@ -766,7 +766,7 @@ export default function StudioDesk({
               disabled={isAtMinZoom}
               aria-label="Zoom out"
               title="Zoom out (-)"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-none text-[#1B1917] hover:text-[#B83B22] disabled:opacity-30 disabled:hover:text-[#1B1917] disabled:cursor-not-allowed transition-colors cursor-pointer drop-shadow-[0_0_2px_rgba(244,240,232,0.95)]"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-none text-[#111111] hover:text-[#FF5500] disabled:opacity-30 disabled:hover:text-[#111111] disabled:cursor-not-allowed transition-colors cursor-pointer drop-shadow-[0_0_2px_rgba(244,240,232,0.95)]"
             >
               <Minus size={16} strokeWidth={2} trigger="parent" />
             </button>
@@ -778,13 +778,13 @@ export default function StudioDesk({
                 style={{
                   left: `calc(${sliderValue}% + ${(50 - sliderValue) * 0.1}px)`,
                 }}
-                className={`pointer-events-none absolute bottom-full -translate-x-1/2 mb-2 z-20 inline-flex items-center gap-1.5 px-2 py-1 rounded-none bg-[#1B1917] text-[#FFFDF9] border border-[#1B1917] shadow-[0_2px_0_rgba(27,25,23,0.16),0_6px_14px_rgba(27,25,23,0.14)] whitespace-nowrap select-none transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`pointer-events-none absolute bottom-full -translate-x-1/2 mb-2 z-20 inline-flex items-center gap-1.5 px-2 py-1 rounded-none bg-[#111111] text-[#FFFFFF] border border-[#111111] shadow-[0_2px_0_rgba(27,25,23,0.16),0_6px_14px_rgba(27,25,23,0.14)] whitespace-nowrap select-none transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   showZoomPopup
                     ? "opacity-100 translate-y-0 scale-100"
                     : "opacity-0 translate-y-1.5 scale-95"
                 }`}
               >
-                <Search size={13} strokeWidth={2} color="#FFFDF9" trigger="none" />
+                <Search size={13} strokeWidth={2} color="#FFFFFF" trigger="none" />
                 <span className="font-mono text-[11px] font-medium tabular-nums leading-none">
                   {zoomPercent}%
                 </span>
@@ -793,7 +793,7 @@ export default function StudioDesk({
               <span
                 aria-hidden="true"
                 className={`pointer-events-none absolute left-1/2 -translate-x-1/2 w-[1px] h-3 transition-colors ${
-                  isDefaultZoom ? "bg-[#B83B22]" : "bg-[#1B1917]/35"
+                  isDefaultZoom ? "bg-[#FF5500]" : "bg-[#111111]/35"
                 }`}
               />
 
@@ -818,37 +818,25 @@ export default function StudioDesk({
               disabled={isAtMaxZoom}
               aria-label="Zoom in"
               title="Zoom in (+)"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-none text-[#1B1917] hover:text-[#B83B22] disabled:opacity-30 disabled:hover:text-[#1B1917] disabled:cursor-not-allowed transition-colors cursor-pointer drop-shadow-[0_0_2px_rgba(244,240,232,0.95)]"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-none text-[#111111] hover:text-[#FF5500] disabled:opacity-30 disabled:hover:text-[#111111] disabled:cursor-not-allowed transition-colors cursor-pointer drop-shadow-[0_0_2px_rgba(244,240,232,0.95)]"
             >
               <Plus size={16} strokeWidth={2} trigger="parent" />
             </button>
           </div>
         </div>
-
-        {/* Bottom Recenter Action (decoupled from pannable viewport) */}
-        {hasPanned && (
-          <div className="hidden md:flex fixed bottom-4 right-6 z-30 pointer-events-none items-center justify-end">
-            <button
-              type="button"
-              onClick={recenterCanvas}
-              className="pointer-events-auto min-h-[44px] px-4 rounded-none text-xs sm:text-sm font-medium border bg-[#FFFDF9] border-[#1B1917] text-[#1B1917] hover:bg-[#1B1917] hover:text-[#FFFDF9] transition-colors cursor-pointer"
-            >
-              Recenter
-            </button>
-          </div>
-        )}
+        */}
 
         {/* Mobile: Reflowed Tactile Sticker Showcase (no overlap or horizontal overflow) */}
         <div className="block md:hidden min-h-[100dvh] w-full desk-surface pt-22 pb-12 px-5">
           <div className="max-w-lg mx-auto space-y-8">
             <header className="space-y-3 pt-2">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#57534E]">
-                {SITE_PROFILE.deskLabel} · Template
+              <p className="font-mono text-base font-black tracking-[0.08em] text-[#111111]">
+                Hi, I&apos;m Afza
               </p>
-              <h1 className="font-display text-[2rem] font-normal tracking-tight text-[#1B1917] leading-[1.12]">
+              <h1 className="font-display text-[2rem] font-extrabold tracking-tight text-[#111111] leading-[1.12] whitespace-pre-line">
                 {SITE_PROFILE.headline}
               </h1>
-              <p className="text-sm text-[#57534E] leading-relaxed">
+              <p className="text-sm text-[#666666] leading-relaxed">
                 Tap any sticker below to open its project page. Switch to a
                 larger screen to drag pieces freely across the desk.
               </p>
@@ -882,7 +870,7 @@ export default function StudioDesk({
                   <Link
                     key={sticker.id}
                     href={href}
-                    className="block text-left rounded-2xl p-1 focus-visible:outline-2 focus-visible:outline-[#B83B22]"
+                    className="block text-left rounded-2xl p-1 focus-visible:outline-2 focus-visible:outline-[#FF5500]"
                   >
                     {graphic}
                   </Link>
@@ -894,7 +882,7 @@ export default function StudioDesk({
               })}
             </section>
 
-            <footer className="pt-4 border-t border-[#1B1917]/15 text-xs text-[#57534E] flex items-center justify-between gap-2">
+            <footer className="pt-4 border-t border-[#111111]/15 text-xs text-[#666666] flex items-center justify-between gap-2">
               <span>{SITE_PROFILE.brandName}</span>
               <span>Edit data in src/data/portfolio.ts</span>
             </footer>
