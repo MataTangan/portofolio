@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -888,180 +888,6 @@ export default function IndexCurriculum({
       );
     }
 
-    if (false && currentNode.kind === "folder") {
-      const folderId = currentNode.folderId;
-      const folderTitle = FOLDER_LABELS[folderId];
-      const count = getFolderEntriesCount(folderId);
-
-      return (
-        <div className="space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="font-display text-2xl sm:text-[32px] font-medium tracking-tight text-[#111111] leading-snug">
-              {folderTitle}
-            </h1>
-
-            {isDev && (
-              <button
-                type="button"
-                disabled={creatingSection !== null}
-                onClick={() => void handleCreateEntry(folderId)}
-                className="print:hidden min-h-[40px] px-3.5 rounded-[8px] border border-[#111111]/20 hover:border-[#111111] bg-[#F5F5F5]/75 hover:bg-[#F5F5F5] text-[#111111] inline-flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-40"
-              >
-                <PlusIcon />
-                <span>
-                  {creatingSection === folderId
-                    ? "Creating..."
-                    : `New ${folderTitle} Entry`}
-                </span>
-              </button>
-            )}
-          </div>
-
-          {count === 0 ? (
-            <div className="space-y-5">
-              <p className="text-[15px] sm:text-[16px] text-[#666666] leading-[1.7]">
-                No entries in this folder yet.
-              </p>
-              <Link
-                href="/"
-                onClick={(event) => {
-                  if (!confirmLeaveEditor()) {
-                    event.preventDefault();
-                    return;
-                  }
-                  setMobileSidebarOpen(false);
-                }}
-                className="inline-flex items-center min-h-[44px] px-4 rounded-none border border-[#111111]/20 hover:border-[#111111] bg-[#FFFFFF] text-[14px] font-medium text-[#111111] transition-colors"
-              >
-                Return to Home
-              </Link>
-            </div>
-          ) : (
-            <ul className="divide-y divide-[#111111]/10 border-t border-[#111111]/10">
-              {folderId === "works" &&
-                works.map((item) => (
-                  <li key={item.id} className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => navigate({ kind: "work", id: item.id })}
-                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F5F5F5]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3 min-w-0">
-                        <WorkCategoryIcon category={item.category} size={18} />
-                        <span className="text-[15px] sm:text-[16px] text-[#111111] truncate">
-                          {item.title}
-                        </span>
-                      </span>
-                      <span className="text-[15px] text-[#666666] shrink-0">
-                        {item.year}
-                      </span>
-                    </button>
-
-                    {isDev && (
-                      <button
-                        type="button"
-                        disabled={deletingId === item.id}
-                        onClick={() =>
-                          void handleDeleteEntry("works", item.id, item.title)
-                        }
-                        aria-label={`Delete ${item.title}`}
-                        title={`Delete ${item.title}`}
-                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#FF5500]/40 hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
-                      >
-                        <Trash size={15} color="#E04800" trigger="parent" />
-                      </button>
-                    )}
-                  </li>
-                ))}
-
-              {folderId === "experience" &&
-                experiences.map((entry) => (
-                  <li key={entry.id} className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        navigate({ kind: "experience", id: entry.id })
-                      }
-                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F5F5F5]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3 min-w-0">
-                        <Briefcase size={18} color="#FF5500" trigger="parent" />
-                        <span className="text-[15px] sm:text-[16px] text-[#111111] truncate">
-                          {entry.role}
-                        </span>
-                      </span>
-                      <span className="text-[15px] text-[#666666] shrink-0">
-                        {entry.period}
-                      </span>
-                    </button>
-
-                    {isDev && (
-                      <button
-                        type="button"
-                        disabled={deletingId === entry.id}
-                        onClick={() =>
-                          void handleDeleteEntry(
-                            "experience",
-                            entry.id,
-                            entry.role
-                          )
-                        }
-                        aria-label={`Delete ${entry.role}`}
-                        title={`Delete ${entry.role}`}
-                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#FF5500]/40 hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
-                      >
-                        <Trash size={15} color="#E04800" trigger="parent" />
-                      </button>
-                    )}
-                  </li>
-                ))}
-
-              {folderId === "community" &&
-                communities.map((entry) => (
-                  <li key={entry.id} className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        navigate({ kind: "community", id: entry.id })
-                      }
-                      className="flex-1 min-w-0 min-h-[48px] py-3 px-2 -ml-2 rounded-[8px] hover:bg-[#F5F5F5]/70 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3 min-w-0">
-                        <Users size={18} color="#FF5500" trigger="parent" />
-                        <span className="text-[15px] sm:text-[16px] text-[#111111] truncate">
-                          {entry.role}
-                        </span>
-                      </span>
-                      <span className="text-[15px] text-[#666666] shrink-0">
-                        {entry.period}
-                      </span>
-                    </button>
-
-                    {isDev && (
-                      <button
-                        type="button"
-                        disabled={deletingId === entry.id}
-                        onClick={() =>
-                          void handleDeleteEntry(
-                            "community",
-                            entry.id,
-                            entry.role
-                          )
-                        }
-                        aria-label={`Delete ${entry.role}`}
-                        title={`Delete ${entry.role}`}
-                        className="print:hidden min-h-[36px] min-w-[36px] rounded-[6px] border border-transparent hover:border-[#FF5500]/40 hover:bg-[#FFF0E5]/60 text-[#E04800] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40"
-                      >
-                        <Trash size={15} color="#E04800" trigger="parent" />
-                      </button>
-                    )}
-                  </li>
-                ))}
-            </ul>
-          )}
-        </div>
-      );
-    }
 
     if (currentNode.kind === "work") {
       const item = works.find((s) => s.id === currentNode.id);
@@ -1080,7 +906,7 @@ export default function IndexCurriculum({
               <p className="text-[15px] text-[#666666] leading-relaxed">
                 {[item.category, item.role, item.year]
                   .filter(Boolean)
-                  .join(" · ")}
+                  .join(" Â· ")}
               </p>
             </div>
 
